@@ -71,4 +71,15 @@ The initial real-data execution audited 976,065 rows and produced 338 PASS, 2 FA
 | `03_quota_grain_diagnostics.csv` | Show date, surrogate key and quota amount for records in repeated employee-quarter groups. |
 | `03_inventory_balance_diagnostics.csv` | Group negative stock balances by ProductKey, with count, minimum balance and observed date range. |
 
-The parser-safe revision of the main checker uses pandas' Python parser rather than the C parser, which can truncate embedded NUL characters. A synthetic regression test verified the difference and confirmed that the revised checker retains a genuine date chronology failure and the two business-review conditions. This does not confirm the real DimProduct discrepancy has the same cause: rerun on the actual data and inspect the diagnostic files. Preserve the initial audit snapshot separately if required for a before/after comparison. No source dates, quota values, inventory values or product text are changed.
+The parser-safe revision of the main checker uses pandas' Python parser rather than the C parser, which can truncate embedded NUL characters. A synthetic regression test verified the difference and confirmed that the revised checker retains a genuine date chronology failure and the two business-review conditions. The subsequent actual-data run and diagnostic comparison confirmed the same cause: 287 NUL-containing values in each of SpanishProductName and FrenchProductName. All 574 extra blanks disappear when the text-preserving Python parser is used. All 21 table profiles reconcile to Stage 02. Preserve the initial audit snapshot separately if required for a before/after comparison. No source dates, quota values, inventory values or product text are changed.
+
+## Latest executed results and downstream policy
+
+The revised run reports 339 PASS, 1 FAIL, 2 REVIEW and 0 SKIP across 342 checks. All 21 reporting keys and 39 relationships pass, with no orphan, required blank or fan-out occurrences.
+
+- Completeness: resolved. Warehouse-wide empty fields reconcile to 191,656.
+- Product dates: all 200 reversed intervals match the original CSV; every evaluated closed interval is invalid. Keep the chronology rule as FAIL, preserve source values and avoid as-of joins on these intervals.
+- Quota: 20 unique records within ten repeated employee-quarter groups, all in 2011 Q3. The two dates are July 1 and September 29; seven later targets increase, two decrease and one is unchanged. Target versioning remains unconfirmed.
+- Inventory: 3,319 negative balances, 115 ProductKey values, minimum -494. The five largest affected groups account for 43.87% of negative record occurrences.
+
+The investigative stage is complete, but the strict audit remains FAIL. The committed Stage 04 load has status PASS and explicitly retains business_quality_status OPEN_FINDINGS. Do not treat this as a quality waiver for historical product intervals, quota attainment or inventory interpretation. Use validated reporting keys and carry the restrictions into the appropriate analytical stages.

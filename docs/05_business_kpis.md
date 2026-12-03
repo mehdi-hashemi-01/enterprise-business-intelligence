@@ -4,7 +4,7 @@
 
 This stage turns the deployed AdventureWorksDW reporting model into reproducible management measures. SQL Server performs the aggregation; Python orchestrates the queries, reconciles the results against the base facts and exports compact, traceable reports.
 
-**Implementation status:** the queries, validation and figure scripts are implemented. The actual Stage 04 deployment and Stage 05 execution results have not yet been supplied. No synthetic results are published as project findings.
+**Execution status:** Stage 05 completed on the local SQL Server database EnterpriseBI_Portfolio. All 684 configured checks passed across 976,065 warehouse records. The nine real CSV reports and four actual-data figures are available. For business findings and interpretation, see [the project README](../README.md#stage-05--sql-analytics--business-kpi-development).
 
 ## Reporting grains and periods
 
@@ -101,10 +101,10 @@ The plotting script exports these figures to `assets/figures/`:
 - `05_sales_margin_common_period.png` — gross margin within each recorded currency group.
 - `05_currency_rate_coverage.png` — exact rate-key coverage by channel and currency.
 
-These report and figure files are not included in the update because the actual SQL Server data must be queried before the results can be interpreted.
+The reports and figures accompanying this update come from the supplied local SQL Server run. The figures were regenerated from those CSV exports.
 
 ## Implementation verification
 
 The procedural Python pipeline and SQL query logic were exercised using a 21-table, 279-column synthetic fixture containing 50,656 records. The query logic was tested through a DuckDB translation of the SQL Server dialect, with simulated model metadata. The test passed 275 configured validation checks, including overlapping order identifiers across channels, date and currency splits, missing rates and an undefined margin/discount rate for zero sales amounts. A deliberately modified sales amount failed reconciliation as expected. All four figure exports were also exercised using the fixture.
 
-This is not a native SQL Server execution test: SQL Server, its catalog and the Windows ODBC connection need to be verified on the local deployment. The test outputs are not business findings from AdventureWorksDW.
+The synthetic test was not a native SQL Server execution test. The subsequent local run supplied the actual SQL Server results: all 684 configured checks passed. An independent review of the nine CSV exports passed 186 additional consistency checks. The review did not query the live database again. A later review of the six supplied Stage 04 reports also reconciled all technical load controls; business-quality exceptions remain documented.

@@ -9,7 +9,7 @@
 ![SQL Server](https://img.shields.io/badge/SQL_Server-Reporting_Model-CC2927?logo=microsoftsqlserver&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power_BI-Planned-F2C811?logo=powerbi&logoColor=black)
 [![Dataset](https://img.shields.io/badge/Dataset-AdventureWorksDW-087E8B)](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure)
-![Status](https://img.shields.io/badge/Analysis-Stage_03_Audit_Findings_Open-D49B48)
+![Status](https://img.shields.io/badge/Analysis-Stage_05_Validated-158A87)
 
 [Overview](#overview) · [Results](#results) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
@@ -19,7 +19,7 @@
 
 Sales, finance and inventory reports are only useful when their numbers refer to the same business definitions. A sales report can be correct on its own and still disagree with another report if currencies, date filters or relationships are handled differently. I wanted to explore how these problems can be addressed through a dimensional reporting model rather than building a collection of unrelated charts.
 
-This project uses Microsoft's AdventureWorksDW sample data warehouse. It covers online and reseller sales, financial accounts and scenarios, employee sales quotas, exchange rates and product inventory. Python is used for source inspection and data preparation. The SQL Server dimensional model and first business KPI queries are implemented; their execution on the local warehouse is pending. Power BI is the planned semantic-model layer.
+This project uses Microsoft's AdventureWorksDW sample data warehouse. It covers online and reseller sales, financial accounts and scenarios, employee sales quotas, exchange rates and product inventory. Python is used for source inspection and data preparation. The SQL Server dimensional model and first business KPI queries have been executed and validated against the local warehouse. Power BI is the planned semantic-model layer.
 
 The first two stages are complete. Source inspection covered **21 tables, 282 column definitions and 976,065 source records**. Data preparation retained all rows, excluded three unused binary image columns and produced 21 compressed reporting tables with 279 analytical columns. All 21 tables passed the preparation checks, with zero reported conversion errors. Six CSV reports and six figures document the first two stages.
 
@@ -27,7 +27,9 @@ Of 9,694,775 inspected fields, **191,657 (1.98%)** are empty or contain only whi
 
 The preparation reduced the reported file volume from 83.762 MB to 8.675 MB. It also exposed a more important reporting issue: online sales, reseller sales, finance, quotas and inventory end on different dates, so unrestricted totals across business areas may describe different periods.
 
-The initial Stage 03 audit examined every prepared record: **338 of 342 checks passed**, all 21 expected reporting keys were unique, and all 39 configured relationships had complete matches for their populated keys. Two failed checks in the product dimension and two business-review items remain open. The additional validation reports make these issues explicit rather than silently changing the data.
+The initial Stage 03 audit passed 338 of 342 checks. The follow-up resolved the 574-field parser discrepancy and confirmed that the 200 reversed product date intervals already exist in the source. The latest result is **339 of 342 checks passed**, with one source-related FAIL and two documented REVIEW observations. All 21 expected reporting keys and 39 relationships pass. The Stage 04 load has independently reconciled all 976,065 rows, 279 columns and 191,656 empty fields.
+
+The first SQL-based analysis reconciled all 976,065 warehouse records and passed **684 of 684 validation checks**. Across the two channels, 121,253 sales lines represent 31,455 distinct channel-orders and 274,776 units. Resellers account for 78.02% of the units despite only 12.07% of the orders. In the shared reporting window, internet gross margins exceed 40% in every recorded currency group, while reseller margins range from -6.82% to 1.24%.
 
 ## Results
 
@@ -50,7 +52,14 @@ The initial Stage 03 audit examined every prepared record: **338 of 342 checks p
 | Are the reporting keys valid? | All **21 of 21** expected keys were complete and unique; no complete duplicate records. | [Key validation](reports/tables/03_key_validation.csv) · [Table quality](reports/tables/03_table_quality.csv) |
 | Are the configured dimension relationships safe to join? | **39 of 39** passed; 2,830,344 populated references matched with zero orphans and zero projected left-join fan-out. | [Relationship validation](reports/tables/03_relationship_validation.csv) |
 | Do the sales calculations reconcile? | All eight sales formula checks pass over 121,253 order lines across both channels. | [Business rules](reports/tables/03_business_rule_validation.csv) |
-| Is the warehouse ready for all analytical uses? | Not yet. The initial audit passed 338 of 342 checks, with two product failures and two review items. | [Quality summary](reports/tables/03_quality_summary.csv) |
+| Is the warehouse ready for all analytical uses? | The revised audit passed **339 of 342** checks. The parser discrepancy is resolved; one source chronology failure and two documented review findings remain. | [Quality summary](reports/tables/03_quality_summary.csv) |
+| Did the warehouse load reconcile? | **PASS**: all 21 tables, 279 columns, 38 numeric controls, 60 constraints and five views; business-quality findings remain open. | [SQL load summary](reports/tables/04_sql_load_summary.csv) |
+| Did the SQL model and KPI checks pass? | **684 of 684** configured checks passed, covering 976,065 SQL records and the deployed model. | [KPI validation](reports/tables/05_kpi_validation.csv) |
+| How many distinct orders and units were recorded? | **31,455 orders and 274,776 units**; reseller orders contain about 26 times as many units. | [Order quality](reports/tables/05_sales_order_quality.csv) |
+| Which channel has higher gross margins in the shared date window? | Internet: 40.13–42.18%; reseller: -6.82–1.24%, by recorded currency group. | [Common-period KPIs](reports/tables/05_sales_kpis_common_period.csv) |
+| Are exchange-rate keys complete? | All **121,253** sales lines matched a positive rate pair; no conversion applied. | [Rate coverage](reports/tables/05_currency_rate_coverage.csv) |
+| Are targets ready for attainment reporting? | 149 of 153 employee-quarter groups match reseller activity; 10 repeated groups remain under review. | [Quota readiness](reports/tables/05_quota_readiness.csv) |
+| Is the latest inventory snapshot complete? | 606 of 606 observed product dimension members have positive recorded balances on 2014-06-30; 3,319 historical negative balances remain. | [Inventory KPIs](reports/tables/05_inventory_kpis.csv) |
 
 
 ### Source warehouse coverage
@@ -355,26 +364,26 @@ These aggregate ranges do not establish that individual records follow a valid o
 
 The four stage 02 reports were cross-checked against the two stage 01 reports. Every source table and column matched its previous profile, and the reported prepared field counts reconcile exactly after excluding the three images. The prepared-file publication status is taken from the execution report; the aggregate reports do not independently verify every byte of the generated files.
 
-Preparation success was not evidence of business-data integrity. Stage 03 independently re-read the prepared files to check reporting keys, relationships and business rules; its initial results follow.
+Preparation success was not evidence of business-data integrity. Stage 03 independently re-read the prepared files to check reporting keys, relationships and business rules; its revised results and follow-up diagnostics follow.
 
 
 ### Stage 03 — Data quality and referential integrity
 
-The first quality audit examined the published Stage 02 files rather than relying solely on the conversion reports. It ran 342 checks across all 21 tables and retained every record. The result was **338 PASS, 2 FAIL and 2 REVIEW (98.83% of checks passed)**. Both failed checks concern the product dimension. The warehouse is not yet fully cleared for unrestricted reporting, despite complete reporting-key and relationship coverage.
+The quality audit independently checked all 21 prepared tables, including 976,065 rows and 279 retained columns. The initial run reported 338 PASS, 2 FAIL and 2 REVIEW. After correcting the text-reading issue and running the source diagnostics, the revised audit reports **339 PASS, 1 FAIL and 2 REVIEW (99.12% of checks passed)**. No records were changed or removed. The single remaining failure concerns source product date intervals; its provenance is confirmed.
 
 | Validation area | Checks | Passed | Failed | Review |
 |:--|--:|--:|--:|--:|
-| Table profile reconciliation | 21 | 20 | 1 | 0 |
+| Table profile reconciliation | 21 | 21 | 0 | 0 |
 | Full-record duplicates | 21 | 21 | 0 | 0 |
 | Expected reporting keys | 21 | 21 | 0 | 0 |
 | Additional business grains | 2 | 1 | 0 | 1 |
 | Dimension and fact relationships | 39 | 39 | 0 | 0 |
 | Logical types and business rules | 238 | 236 | 1 | 1 |
-| **Total** | **342** | **338** | **2** | **2** |
+| **Total** | **342** | **339** | **1** | **2** |
 
 ![Validation outcomes by category](assets/figures/03_validation_overview.png)
 
-All result totals were independently reconciled against the five Stage 03 CSV reports and the Stage 02 baseline. The percentage describes checks, not the percentage of clean records. The overall status of the first run was FAIL; no checks were fully skipped, although individual rules may exclude rows without the relevant operands.
+All result totals were independently reconciled against the five Stage 03 CSV reports and the Stage 02 baseline. The percentage describes checks, not the percentage of clean records. The revised overall audit remains FAIL under the strict configured rule; no checks were fully skipped, although individual rules may exclude rows without the relevant operands.
 
 #### Key uniqueness and join safety
 
@@ -403,33 +412,37 @@ All eight sales arithmetic checks passed: extended amount, net sales amount, tot
 
 The 161 logical-type checks reported zero invalid populated values across 8,904,064 numeric, bit and temporal field evaluations. All 11 date-key checks also passed, covering 1,197,533 date-field/key pairs. These results validate internal arithmetic and date-key representations, but do not determine the exchange-rate convention or which sales and finance totals are comparable.
 
-#### Findings requiring investigation
+#### Findings and resolution
 
 ![Four focused quality findings](assets/figures/03_quality_findings.png)
 
-| Finding | Evidence from the initial audit | Treatment |
-|:--|:--|:--|
-| Product field completeness — FAIL | 6,236 blank fields read vs 5,662 expected; a net difference of 574 across two columns. | Compare the actual compressed file using a text-preserving parser and reconcile to the raw source. |
-| Product effective-date chronology — FAIL | All 200 records with populated start and end dates have an end date earlier than their start date; 406 records have no end date. | Compare intervals to original records by ProductKey. Do not repair dates by guessing or use unverified intervals for historical validity joins. |
-| Quota grain — REVIEW | 163 unique quota IDs but 153 employee-year-quarter combinations; 20 records in 10 two-record groups. | Inspect each group and establish the target-period aggregation or versioning convention before calculating attainment. |
-| Inventory balance — REVIEW | 3,319 of 776,286 inventory records (0.43%) have a negative balance. | Keep these records and investigate when and for which products they occur. Do not silently clamp balances to zero. |
+| Finding | Initial audit | Latest evidence | Reporting decision |
+|:--|:--|:--|:--|
+| Product field completeness | FAIL: 574 extra blanks | PASS: both affected columns reconcile to the raw source and Stage 02 | Use the text-preserving Python parser; do not strip source characters. |
+| Product effective-date chronology | FAIL: 200 reversed intervals | FAIL: all 200 match the original CSV | Retain and flag the intervals; do not use them in historical validity joins. |
+| Quota grain | REVIEW: 20 records in 10 repeated groups | REVIEW: two dated targets per employee in 2011 Q3 | Do not sum target versions or calculate attainment without a documented policy. |
+| Inventory balance | REVIEW: 3,319 negative records | REVIEW: 115 ProductKey values affected | Preserve balances; investigate movement and snapshot conventions in the inventory analysis. |
 
-The initial completeness difference increased the observed warehouse blank count from the Stage 02 reported 191,656 to 192,230. The difference is confined to DimProduct. As a follow-up, a reproducible parser experiment showed that pandas' C engine can truncate text fields at an embedded NUL character. The revised Stage 03 script reads the files with the Python engine to preserve text, and a separate diagnostic compares both parsers against the Stage 02 profile. This is a plausible explanation, not a confirmed diagnosis of the actual product file.
+**Product text.** The actual parser comparison confirms the original cause of the completeness discrepancy. The C parser reads 287 extra blanks in SpanishProductName and 287 in FrenchProductName. All 574 differing fields contain an embedded NUL character. The Python parser reports no empty-count difference for any retained product column, and all 21 table profiles now reconcile. DimProduct has 5,662 empty fields, not the earlier erroneous count of 6,236. Warehouse-wide blanks reconcile to 191,656.
 
-The date interval finding affects 33.00% of product records and every evaluated closed interval. An open-ended date is not itself a violation. If the reversed intervals are also present in the original CSV, they should be documented as a source limitation; fact-to-product reporting through ProductKey can be evaluated independently of historical effective-date joins.
+**Effective-date intervals.** The diagnostic matches all 200 reversed intervals to their original source records. They represent 33.00% of the 606 product dimension rows and all 200 evaluated closed intervals; the remaining 406 rows have no end date. The start dates run from 2011-07-01 to 2012-07-01, while the corresponding end dates are in 2007–2008. The issue therefore predates the preparation process. Do not silently swap or impute dates. Historical sales can still join to the validated ProductKey, but as-of joins and historical dimension validity checks must exclude or explicitly flag invalid intervals.
 
-The remaining review items represent different grains and measurement units. The repeated employee-quarter quota combinations are not complete duplicate records, and a negative inventory balance is not automatically proof of corruption. Their counts cannot be combined into a count of defective warehouse records.
+**Quota grain.** The repeated groups are not duplicate full records. Each of the 10 employees has two unique quota IDs, recorded on 2011-07-01 and 2011-09-29. Seven later targets are higher, two lower, and one unchanged. This is consistent with possible target revisions, not proof of their intended meaning. The employee-quarter target policy remains open for the quota analysis.
+
+**Inventory balance.** There are 3,319 negative balance records (0.4275%) across 115 of the 606 observed ProductKey values. The minimum recorded balance is -494 and negative records occur between 2010-12-29 and 2014-01-28. Five ProductKey values account for 43.87% of the negative records. This is a concentrated historical exception, not evidence that every affected record is incorrect or that a stockout occurred.
+
+[Product profile diagnostics](reports/tables/03_product_profile_diagnostics.csv) · [Product date diagnostics](reports/tables/03_product_date_diagnostics.csv) · [Quota grain diagnostics](reports/tables/03_quota_grain_diagnostics.csv) · [Inventory balance diagnostics](reports/tables/03_inventory_balance_diagnostics.csv)
 
 #### Reporting readiness
 
-The first audit confirms strong key integrity, join cardinality and consistency of recorded sales calculations across the selected tables. The quality gate remains open until the product profile and date anomaly have been traced. Sales quota and inventory review cases also need explicit analytical policies.
+The Stage 03 investigation is complete: the parser-induced issue is resolved and the remaining FAIL and two REVIEW findings are traced and documented. The strict audit still returns FAIL (339 passed, one failed, two to review); it has not been reclassified merely to obtain a pass. All reporting keys and in-scope relationships pass. The Stage 04 transfer checks show that the loaded model meets the defined reconciliation controls. Analyses using the validated grains can proceed under the documented restrictions, while the remaining source limitations are carried to product-history, quota and inventory reporting.
 
-The repository includes the initial audit reports and figures, together with the parser-safe revision and a diagnostic script. The revised code was tested with synthetic NUL-containing descriptions and reversed date intervals: the parser-induced completeness discrepancy was eliminated while the actual date-rule failure remained visible. A new run on the original prepared files is still required; none of the initial reported findings has been silently reclassified.
+The latest charts were regenerated from the latest Stage 03 CSVs; the initial 338/342 result is retained in the before/after narrative rather than being presented as the current audit.
 
 
 ### Stage 04 — Dimensional Modeling & SQL Server
 
-The SQL Server design and loading scripts are implemented. The warehouse model keeps the 15 dimensions and six facts at their validated reporting grains. It is designed to deploy 279 typed columns, 21 enforced primary keys, 39 checked foreign keys and six supporting nonclustered indexes in a dedicated project database.
+The SQL Server design and loading scripts were executed on the local warehouse. The warehouse model keeps the 15 dimensions and six facts at their validated reporting grains. The committed deployment reports 279 typed columns, 21 primary keys, 39 enabled and trusted foreign keys, six supporting indexes and five reporting views in the dedicated project database.
 
 ![Enterprise BI dimensional bus matrix](assets/figures/04_dimensional_bus_matrix.png)
 
@@ -445,29 +458,151 @@ The loader streams the prepared gzip CSV files into SQL Server in batches, recon
 | `bi.vInventory` | ProductKey + DateKey | Movements, balance and negative balance flag |
 | `bi.vFinance` | FinanceKey | Signed finance amounts with organization-currency context |
 
-The first-stage audit remains open: the product completeness discrepancy must reconcile on a text-preserving re-read before the SQL transaction can commit. Reversed dates, repeated employee-quarter quota records and negative inventory balances are preserved as flagged observations, not guessed corrections. A technical load pass does not close those business-quality findings.
+#### Executed load reconciliation
 
-The [Stage 04 model guide](docs/04_dimensional_model.md) documents the SQL schema, reporting grains, local setup, reconciliation rules and deployment safety. Actual SQL Server deployment results are pending a local run; the Python code has been tested on a synthetic fixture and the SQL model has been checked statically.
+| Load control | Result |
+|:--|:--|
+| Tables reconciled | 21 / 21 |
+| Rows: Stage 02, prepared, SQL | 976,065 each |
+| Columns reconciled | 279 / 279 |
+| Blank fields / SQL NULLs | 191,656 each |
+| Product text fields verified | 13,938 |
+| Technical numeric controls | 38 / 38 |
+| Primary keys / trusted foreign keys | 21 / 39 |
+| Supporting indexes reported | 6 |
+| Reporting views | 5 / 5 |
+| Technical load status | PASS |
+| Business quality status | OPEN_FINDINGS |
+
+The six supplied Stage 04 reports were independently cross-checked. All 403 detail rows in the table, column, constraint, numeric-control and view reports passed. The two product name columns have zero SQL NULLs and their prepared and SQL UTF-16 byte totals agree. All five view row counts reconcile, including the 200 flagged reversed intervals, 20 quota records in repeated grains and 3,319 negative inventory records. The load pass confirms faithful transfer rather than correction of those source observations.
+
+[Load summary](reports/tables/04_sql_load_summary.csv) · [Model guide](docs/04_dimensional_model.md)
 
 ### Stage 05 — SQL Analytics & Business KPI Development
 
-The initial SQL analytical layer is implemented on top of the Stage 04 reporting views. Instead of assuming that similar sales-line counts imply similar revenue, it calculates recorded net sales, gross profit, margin, order volume, quantities, buyer coverage, average order value and discount rate separately by sales channel and recorded currency key.
+The first SQL analysis is complete. The queries ran against the dedicated `EnterpriseBI_Portfolio` database and checked the results against the base fact tables. All **684 configured validations passed**, covering the deployed model, row counts, order grain, sales calculations, currency-rate matches and reporting readiness.
 
-Two reporting scopes are defined: each channel's full observed history and the intersection of their observed order-date bounds. The common-period analysis uses the same dates for both channels without assuming that every day or boundary year is complete. Distinct orders retain their channel identity. Average order value is withheld for groups containing orders split across currencies or cut by the selected dates.
+#### Sales activity and order size
 
-| Analytical area | Implemented output |
-|:--|:--|
-| Sales activity | Distinct orders, sales lines, units, observed buyers and product dimension members |
-| Sales profitability | Recorded net sales, transaction product cost, gross profit and margin by channel and currency key |
-| Pricing and discounts | Average selling price, complete-order AOV, discount rate and separately recorded tax and freight |
-| Currency coverage | Exact sales-line currency/date rate-key matches and missing or nonpositive rate counts |
-| Quota readiness | Repeated employee-quarter grain and matched reseller activity, without premature attainment ratios |
-| Finance readiness | Scenario and organization-currency coverage with signed-amount record counts, without premature P&L totals |
-| Inventory readiness | Latest observed date snapshot, product coverage and negative balance history |
+![Recorded sales activity by channel](assets/figures/05_sales_activity.png)
 
-The queries reconcile grouped sales values against the independent base fact tables and recheck the deployed table counts and key metadata against Stage 04. No currency conversion is assumed and no amounts across currency groups are combined. Distinct buyers, orders and products must not be added across overlapping groups. The quota and finance reports describe reporting readiness, not target attainment or budget variance.
+The two channels generate almost the same number of sales lines, but they serve very different order patterns.
 
-The [Stage 05 KPI guide](docs/05_business_kpis.md) defines the measures, date scopes, validation rules and output files. The query logic and Python workflow passed 275 checks on a synthetic fixture using a SQL-dialect translation, including an intentional negative reconciliation test conducted separately. Native SQL Server execution and actual KPI results remain pending. The nine CSV reports and four figures will be added only after the successful local execution.
+| Metric (full observed history) | Internet | Reseller | Total |
+|:--|--:|--:|--:|
+| Sales lines | 60,398 | 60,855 | 121,253 |
+| Distinct channel-orders | 27,659 | 3,796 | 31,455 |
+| Units sold | 60,398 | 214,378 | 274,776 |
+| Lines per order | 2.18 | 16.03 | 3.85 |
+| Units per order | 2.18 | 56.47 | 8.74 |
+| Share of orders | 87.93% | 12.07% | 100% |
+| Share of units | 21.98% | 78.02% | 100% |
+
+Internet sales account for most orders, whereas resellers account for most units. A reseller order contains approximately 26 times as many units as an internet order. Counting sales lines alone would conceal that difference. These full-history totals describe the recorded dataset, not an equal-length comparison.
+
+All orders have a single recorded currency key and a single order date. None is split across dates or currencies, and no incomplete order groups were detected in either reporting scope. Average order value is therefore available for all 11 channel-currency groups in both exports.
+
+[Order quality report](reports/tables/05_sales_order_quality.csv) · [All-time KPIs](reports/tables/05_sales_kpis_all_time.csv)
+
+#### Comparable sales periods
+
+![Comparable sales date bounds](assets/figures/05_common_period_coverage.png)
+
+The shared observed date bounds are **2010-12-29 to 2013-11-29**, covering 113,623 sales lines (93.71% of the full history). All reseller records are included; 7,630 later internet lines fall outside the shared window.
+
+| Metric (common period) | Internet | Reseller | Total |
+|:--|--:|--:|--:|
+| Sales lines | 52,768 | 60,855 | 113,623 |
+| Distinct channel-orders | 24,536 | 3,796 | 28,332 |
+| Units sold | 52,768 | 214,378 | 267,146 |
+| Units per order | 2.15 | 56.47 | 9.43 |
+| Share of units | 19.75% | 80.25% | 100% |
+
+The difference in order size persists within the shared window. Another important distinction is date granularity: the internet fact has 1,124 observed order dates across 1,127 calendar days, whereas reseller orders are concentrated on 40 dates across 1,067 days. This may reflect periodic order recording or aggregation, but its cause has not been established. A daily comparison would risk mistaking recording frequency for business activity. Monthly aggregation and matched-month coverage checks are better starting points; even these require validation before calculating growth.
+
+[Common-period KPIs](reports/tables/05_sales_kpis_common_period.csv)
+
+#### Gross margin and profitability
+
+![Gross margin by recorded currency group](assets/figures/05_sales_margin_common_period.png)
+
+| Recorded currency key label | Internet margin | Reseller margin |
+|:--|--:|--:|
+| AUD | 40.70% | -6.82% |
+| CAD | 42.18% | 1.24% |
+| DEM | 40.19% | — |
+| EUR | — | -5.24% |
+| FRF | 40.13% | — |
+| GBP | 40.89% | 0.15% |
+| USD | 41.31% | 0.91% |
+
+All six internet groups have gross margins above 40%, while none of the five reseller groups exceeds 1.24%. In the AUD and EUR reseller groups, recorded product costs exceed net sales. The small DEM and FRF internet groups have only 76 and 59 sales lines respectively, so their margins should not be given the same commercial weight as larger groups. A dash indicates no observed group, not a zero margin.
+
+The USD-labeled group illustrates the trade-off particularly clearly. The reseller group records 57.72 million in net sales and approximately 0.52 million in gross profit, compared with 13.60 million and 5.62 million for internet sales. Its average order value (21,965.29) is about 20.60 times the internet figure (1,066.06), yet its margin is only 0.91% versus 41.31%. These are recorded amounts within the same currency-key group; the underlying monetary denomination has not been confirmed.
+
+Discounts are zero in all internet groups. Reseller discount rates range from 0.59% to 1.76%. However, discounts alone do not account for the losses. Comparing recorded extended amount with product cost before discount, the AUD and EUR reseller groups already have margins of -4.94% and -3.70%, respectively. Discounts deepen those losses. Product mix, pricing and transaction-level cost should therefore be examined together rather than treating discounts as the sole cause. This is gross product profit, not operating or net income.
+
+No monetary values are summed across currency keys, and no exchange-rate conversion has been applied.
+
+[Common-period profitability and pricing](reports/tables/05_sales_kpis_common_period.csv)
+
+#### Exchange-rate coverage
+
+![Exchange-rate key coverage](assets/figures/05_currency_rate_coverage.png)
+
+All **121,253 sales lines** match a rate record on the recorded currency key and order-date key. There are no unmatched lines, and both recorded rate fields are positive for every matched line. Coverage is 100% in all 11 groups. The presence of 135 internet lines associated with legacy DEM and FRF currency labels also warrants checking the source currency conventions before any conversion is applied.
+
+Complete rate-key coverage is not proof of a correct exchange-rate conversion. The direction of each rate, monetary basis of sales and costs, and handling of historical currency labels still need to be established.
+
+[Exchange-rate coverage](reports/tables/05_currency_rate_coverage.csv)
+
+#### Sales quota readiness
+
+There are 163 quota records covering 153 employee-quarter groups. Reseller sales activity matches 149 groups (97.39%), while four have no observed sales. Of 143 groups containing a single quota record, 139 have matched reseller activity.
+
+All 10 repeated groups occur in 2011 Q3, accounting for 20 quota records. No quota records are present for 2011 Q2 in the exported coverage. These patterns must be checked before interpreting the targets: the repeated rows are not automatically additive, and a missing quota is not a zero target. The analysis deliberately does not publish attainment percentages until the period definitions, repeated target semantics and compatible monetary basis are confirmed.
+
+[Quota readiness](reports/tables/05_quota_readiness.csv)
+
+#### Financial reporting readiness
+
+| Recorded scenario | Records | Organization currency groups | Observed date bounds |
+|:--|--:|:--|:--|
+| Actual | 34,563 | AUD, CAD, EUR, USD | 2010-12-29 to 2013-12-28 (overall) |
+| Budget | 4,846 | CAD, USD | 2010-12-29 to 2011-11-29 |
+
+All 39,409 finance records reconcile. Actuals account for 87.70% of the records. The budget covers only two organization currency groups and ends more than two years before the last actual entry. A full-history actual-versus-budget comparison would be misleading. A future variance report must align the available account, organization, department and period combinations and establish the account sign and currency policies. The 1,039 negative and 18 zero finance records are retained; their signs are not interpreted as errors or losses without account context.
+
+[Finance readiness](reports/tables/05_finance_readiness.csv)
+
+#### Inventory snapshot and historical exceptions
+
+The latest observed inventory date is 2014-06-30. All 606 observed product dimension members have a balance on that date, giving 100% snapshot coverage. Each of the 606 recorded balances is positive; none is zero or negative.
+
+Across the full history, 3,319 of 776,286 inventory records have negative balances (0.4275%). The positive latest snapshot does not erase those historical exceptions, and neither a zero balance nor a negative balance alone establishes a stockout event. Inventory balances are not summed across dates, and the snapshot is separate from movement quantities and inventory valuation.
+
+[Inventory KPIs](reports/tables/05_inventory_kpis.csv)
+
+#### SQL validation and remaining decisions
+
+| Validation area | Passed checks |
+|:--|--:|
+| SQL model metadata | 8 |
+| Source table counts | 21 |
+| Channel-order statistics | 15 |
+| Full-history sales | 256 |
+| Common-period sales | 268 |
+| Exchange-rate coverage | 57 |
+| Quota readiness | 46 |
+| Finance readiness | 7 |
+| Inventory readiness | 6 |
+| **Total** | **684 / 684** |
+
+The SQL results reconcile with the source-backed warehouse counts and the sales fact control totals. A further review of the exported CSVs recomputed ratios, gross-profit identities, discount residuals, row totals, coverage partitions and summary checks: all 186 additional consistency checks passed. This review verifies agreement among exports, not a second direct audit of the SQL database. The largest observed absolute discount reconciliation residual within a group is 0.0234, below its configured 8.3766 tolerance.
+
+The earlier product history findings, monetary basis, quota policy and historical inventory exceptions remain business-quality considerations. Stage 05 establishes a reproducible measurement layer rather than resolving all those decisions. The strongest business finding is the difference between high-volume, thin-margin reseller orders and smaller, higher-margin internet orders. Product/category mix, net sales and costs within matched reporting periods are the next priorities.
+
+[Stage 05 summary](reports/tables/05_kpi_summary.csv) · [Complete validation](reports/tables/05_kpi_validation.csv) · [KPI guide](docs/05_business_kpis.md)
 
 ## Business questions
 
@@ -500,11 +635,11 @@ The [Stage 05 KPI guide](docs/05_business_kpis.md) defines the measures, date sc
 | All 21 tables passed conversion, with 24 money columns preserving exact decimal representations. | Use the logical schema when loading SQL Server and reconcile financial formulas separately. |
 | The calendar extends beyond the observed facts. | Distinguish dates without source coverage from genuine periods with zero business activity. |
 | All checked reporting keys and in-scope relationships passed. | Build separate fact grains with shared dimensions; preserve optional classifications and hierarchy roots. |
-| Product effective-date intervals are reversed in the initial audit. | Do not use these intervals for an as-of or historical dimension join until source provenance is confirmed. |
+| Product effective-date intervals are reversed in the initial audit. | Do not use these intervals for an as-of or historical dimension join unless the invalid source intervals are resolved or excluded by a documented policy. |
 | Repeated employee-quarter quota grains affect 20 records. | Clarify retained quota versions or additive targets before reporting attainment. |
 | Negative units balance affects 0.43% of inventory records. | Flag and interpret the records instead of discarding them or assigning a zero balance. |
 
-The first three stages define what can be investigated and where additional reporting rules are needed. It does not yet identify the best-performing sales channel, quantify budget variance, establish stockouts or measure profitability.
+The first five stages establish validated sales activity and gross profitability measures by channel and recorded currency key. They do not yet establish a consolidated currency total, budget variance, target attainment or stockout events.
 
 ## Definitions and limitations
 
@@ -520,7 +655,7 @@ The first three stages define what can be investigated and where additional repo
 - **Financial data:** use the correct account, scenario, organization, reporting period and currency before comparing amounts. Finance and sales fact values are not automatically additive.
 - **Inventory:** `UnitsIn` and `UnitsOut` are movement quantities, while `UnitsBalance` is a balance. Balances should not be summed across dates. Product-date uniqueness passed the initial audit; period coverage, negative balances and stock movement conventions still require interpretation.
 - **Historical coverage:** stage 02 reports valid minimum and maximum dates, but not continuous daily or monthly coverage. Different fact grains, unequal end dates, incomplete boundary years and missing periods must be accounted for before comparing performance.
-- **Audit scope:** all 39 configured relationships passed, but they are reporting-model assumptions rather than a complete inventory of source SQL constraints. The initial failed product profile and effective-date checks remain open pending source-level diagnostics. A pass rate counts configured checks, not clean records.
+- **Audit scope:** all 39 configured relationships passed, but they are reporting-model assumptions rather than a complete inventory of source SQL constraints. The product profile discrepancy is resolved. The reversed source date intervals remain a configured FAIL and the quota and inventory findings remain REVIEW. The technical load and KPI pass do not change the business-quality status. A pass rate counts configured checks, not clean records.
 - **Sample data:** AdventureWorks is a fictional business. This project demonstrates a reporting and analysis workflow rather than making claims about a real company's performance.
 
 ## Dataset
@@ -623,7 +758,14 @@ The 21 prepared `*.csv.gz` files are written to `data/processed/` but are not co
 | [03_relationship_validation.csv](reports/tables/03_relationship_validation.csv) | Referential integrity, parent key uniqueness and projected joins |
 | [03_business_rule_validation.csv](reports/tables/03_business_rule_validation.csv) | Type, date, monetary, range and hierarchy rules |
 
-These files contain the initial executed audit. See [Stage 03 validation notes](docs/03_data_quality.md) for interpretation and diagnostic instructions. The follow-up script produces four additional CSV files when run locally; those diagnostic findings are not yet available.
+These files contain the revised executed audit. See [Stage 03 validation notes](docs/03_data_quality.md) for interpretation.
+
+| Follow-up report | Contents |
+|:--|:--|
+| [03_product_profile_diagnostics.csv](reports/tables/03_product_profile_diagnostics.csv) | Parser comparison and source completeness |
+| [03_product_date_diagnostics.csv](reports/tables/03_product_date_diagnostics.csv) | Original and prepared reversed intervals |
+| [03_quota_grain_diagnostics.csv](reports/tables/03_quota_grain_diagnostics.csv) | Repeated employee-quarter quota records |
+| [03_inventory_balance_diagnostics.csv](reports/tables/03_inventory_balance_diagnostics.csv) | Historical negative balances by ProductKey |
 
 ### Stage 03 — Figures
 
@@ -647,11 +789,41 @@ These files contain the initial executed audit. See [Stage 03 validation notes](
 | [04_validate_warehouse.sql](sql/04_validate_warehouse.sql) | Read-only SQL Client inspection |
 | [04_dimensional_bus_matrix.png](assets/figures/04_dimensional_bus_matrix.png) | Designed fact-to-dimension coverage |
 
-The Stage 04 load exports six reconciliation reports after a successful database commit. They are described in [the model guide](docs/04_dimensional_model.md) and will be added to the repository after the real deployment.
+The six actual Stage 04 reconciliation reports are available:
+
+| Output | Contents |
+|:--|:--|
+| [04_sql_load_summary.csv](reports/tables/04_sql_load_summary.csv) | Committed deployment and open findings |
+| [04_sql_table_reconciliation.csv](reports/tables/04_sql_table_reconciliation.csv) | Source, prepared and SQL row/NULL counts |
+| [04_sql_column_reconciliation.csv](reports/tables/04_sql_column_reconciliation.csv) | Column profile, text-byte and date bounds |
+| [04_sql_control_totals.csv](reports/tables/04_sql_control_totals.csv) | Technical numeric reconciliation |
+| [04_sql_constraints.csv](reports/tables/04_sql_constraints.csv) | Primary and trusted foreign keys |
+| [04_sql_view_validation.csv](reports/tables/04_sql_view_validation.csv) | Reporting-view counts and flagged rows |
 
 ### Stage 05 — SQL and analytical output files
 
-The nine read-only queries are in `sql/05_*.sql`. The [KPI guide](docs/05_business_kpis.md) lists their individual responsibilities and the report schemas. After successful local execution, the driver exports nine CSV files to `reports/tables/`: the KPI summary, all-time and common-period sales measures, order quality, exchange-rate coverage, quota readiness, finance readiness, inventory indicators and individual validation checks. The companion plotting script exports four figures under `assets/figures/`. No Stage 05 result files are listed as completed before execution.
+The nine read-only queries are in `sql/05_*.sql`. The [KPI guide](docs/05_business_kpis.md) defines their responsibilities and the report schemas.
+
+| Output | Contents |
+|:--|:--|
+| [05_kpi_summary.csv](reports/tables/05_kpi_summary.csv) | Warehouse scope, totals, readiness and validation status |
+| [05_sales_kpis_all_time.csv](reports/tables/05_sales_kpis_all_time.csv) | Full-history channel-currency measures |
+| [05_sales_kpis_common_period.csv](reports/tables/05_sales_kpis_common_period.csv) | Comparable-period channel-currency measures |
+| [05_sales_order_quality.csv](reports/tables/05_sales_order_quality.csv) | Distinct channel-orders, dates and currency grain |
+| [05_currency_rate_coverage.csv](reports/tables/05_currency_rate_coverage.csv) | Rate-key matching and rate signs |
+| [05_quota_readiness.csv](reports/tables/05_quota_readiness.csv) | Employee-quarter grain and matched sales activity |
+| [05_finance_readiness.csv](reports/tables/05_finance_readiness.csv) | Scenario and organization-currency coverage |
+| [05_inventory_kpis.csv](reports/tables/05_inventory_kpis.csv) | Latest snapshot and historical negative balances |
+| [05_kpi_validation.csv](reports/tables/05_kpi_validation.csv) | 684 individual SQL and KPI checks |
+
+### Stage 05 — Figures
+
+| Figure | Purpose |
+|:--|:--|
+| [05_sales_activity.png](assets/figures/05_sales_activity.png) | Compare transaction lines and orders |
+| [05_common_period_coverage.png](assets/figures/05_common_period_coverage.png) | Show the shared reporting window |
+| [05_sales_margin_common_period.png](assets/figures/05_sales_margin_common_period.png) | Compare recorded product gross margins |
+| [05_currency_rate_coverage.png](assets/figures/05_currency_rate_coverage.png) | Document the rate-key coverage |
 
 ### Implementation status
 
@@ -659,9 +831,9 @@ The nine read-only queries are in `sql/05_*.sql`. The [KPI guide](docs/05_busine
 |:--|:--|:--|
 | 01 | Source inspection and profile reporting | Complete |
 | 02 | Prepare source tables and convert types | Complete |
-| 03 | Check business keys, relationships and data quality | Initial audit complete; findings under review |
-| 04 | Dimensional model and SQL Server integration | Implemented; awaiting local load |
-| 05 | SQL analytics and business KPI development | Implemented; awaiting local execution |
+| 03 | Check business keys, relationships and data quality | Investigation complete; 339/342 passed, source exceptions documented |
+| 04 | Dimensional model and SQL Server integration | Complete; actual load reports reconciled |
+| 05 | SQL analytics and business KPI development | Complete; 684 / 684 validations passed |
 | 06–07 | Extend SQL reporting analyses | Planned |
 | 08–13 | Sales KPIs, trends, product, customer and channel analysis | Planned |
 | 14–17 | Sales targets, financial performance, inventory and KPI validation | Planned |
@@ -689,7 +861,7 @@ Run `scripts/02_prepare_source_tables.py` in PyCharm. This reads the original so
 
 Run `scripts/03_check_data_quality.py` in PyCharm. This exports five quality reports even if the configured integrity gate returns FAIL (exit code 1). The revised reader preserves text that may contain embedded NUL characters.
 
-Run `scripts/03_diagnose_quality_findings.py` to investigate the product completeness discrepancy, date reversal, repeated quota grain and negative inventory balances. It compares with original source product dates if the source CSV is available. The diagnostics never modify source or prepared data. Review the four new reports before closing the stage.
+Run `scripts/03_diagnose_quality_findings.py` to investigate the product completeness discrepancy, date reversal, repeated quota grain and negative inventory balances. It compares with original source product dates if the source CSV is available. The diagnostics never modify source or prepared data. Review the four reports and retain the documented source exceptions in downstream reporting.
 
 ### 6. Load the SQL Server warehouse
 
@@ -712,7 +884,7 @@ Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.p
 | `scripts/` | Numbered Python inspection, preparation and plotting scripts |
 | `sql/` | SQL Server warehouse DDL, relationships, indexes, reporting views, KPI queries and reconciliation |
 | `reports/tables/` | Exported CSV summaries and analysis reports |
-| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, Stage 05 figures after execution and future dashboard screenshots |
+| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures and future dashboard screenshots |
 | `docs/` | KPI definitions and data-model documentation |
 | `powerbi/` | Semantic model, DAX measures and dashboard files |
 

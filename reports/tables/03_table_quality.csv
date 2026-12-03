@@ -1,6 +1,6 @@
 table,type,expected_rows,actual_rows,expected_columns,actual_columns,expected_empty_fields,actual_empty_fields,columns_with_empty_count_mismatch,whitespace_only_fields,duplicate_record_rows,extra_duplicate_records,profile_status,duplicate_status
 DimDate,dimension,3652,3652,19,19,0,0,0,0,0,0,PASS,PASS
-DimProduct,dimension,606,606,35,35,5662,6236,2,0,0,0,FAIL,PASS
+DimProduct,dimension,606,606,35,35,5662,5662,0,0,0,0,PASS,PASS
 DimProductCategory,dimension,4,4,5,5,0,0,0,0,0,0,PASS,PASS
 DimProductSubcategory,dimension,37,37,6,6,0,0,0,0,0,0,PASS,PASS
 DimCustomer,dimension,18484,18484,29,29,62866,62866,0,0,0,0,PASS,PASS
