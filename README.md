@@ -9,7 +9,7 @@
 ![SQL Server](https://img.shields.io/badge/SQL_Server-Reporting_Model-CC2927?logo=microsoftsqlserver&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power_BI-Planned-F2C811?logo=powerbi&logoColor=black)
 [![Dataset](https://img.shields.io/badge/Dataset-AdventureWorksDW-087E8B)](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure)
-![Status](https://img.shields.io/badge/Analysis-Step_02_Completed-25665B)
+![Status](https://img.shields.io/badge/Analysis-Stage_03_Audit_Findings_Open-D49B48)
 
 [Overview](#overview) · [Results](#results) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
@@ -21,11 +21,13 @@ Sales, finance and inventory reports are only useful when their numbers refer to
 
 This project uses Microsoft's AdventureWorksDW sample data warehouse. It covers online and reseller sales, financial accounts and scenarios, employee sales quotas, exchange rates and product inventory. Python is used for source inspection and data preparation; SQL Server and Power BI are the planned reporting and semantic-model layers.
 
-The first two stages are complete. Source inspection covered **21 tables, 282 column definitions and 976,065 source records**. Data preparation retained all rows, excluded three unused binary image columns and produced 21 compressed reporting tables with 279 analytical columns. All 21 tables passed the preparation checks, with zero reported conversion errors. Six CSV reports and six figures document the results.
+The first two stages are complete. Source inspection covered **21 tables, 282 column definitions and 976,065 source records**. Data preparation retained all rows, excluded three unused binary image columns and produced 21 compressed reporting tables with 279 analytical columns. All 21 tables passed the preparation checks, with zero reported conversion errors. Six CSV reports and six figures document the first two stages.
 
 Of 9,694,775 inspected fields, **191,657 (1.98%)** are empty or contain only whitespace. Nearly 96% of these occur in the internet sales and customer tables. In the internet sales table, the empty fields are confined to two reference attributes; the recorded sales amounts, quantities, costs and main date and join fields are populated. Product classification and several product attributes require more careful treatment when the reporting model is built.
 
 The preparation reduced the reported file volume from 83.762 MB to 8.675 MB. It also exposed a more important reporting issue: online sales, reseller sales, finance, quotas and inventory end on different dates, so unrestricted totals across business areas may describe different periods.
+
+The initial Stage 03 audit examined every prepared record: **338 of 342 checks passed**, all 21 expected reporting keys were unique, and all 39 configured relationships had complete matches for their populated keys. Two failed checks in the product dimension and two business-review items remain open. The additional validation reports make these issues explicit rather than silently changing the data.
 
 ## Results
 
@@ -45,6 +47,11 @@ The preparation reduced the reported file volume from 83.762 MB to 8.675 MB. It 
 | Were any invalid conversions reported? | Zero; all 21 tables passed and were published according to the execution report. | [Conversion issues](reports/tables/02_conversion_issues.csv) · [Conversion profile](reports/tables/02_conversion_profile.csv) |
 | How much smaller are the prepared files? | **89.64% reduction**, from 83.762 MB to 8.675 MB. | [Preparation summary](reports/tables/02_preparation_summary.csv) |
 | Can both sales channels be compared over their full history? | No; their observed order-date bounds overlap from 2010-12-29 to 2013-11-29, and their last recorded dates differ. | [Date coverage](reports/tables/02_date_coverage.csv) |
+| Are the reporting keys valid? | All **21 of 21** expected keys were complete and unique; no complete duplicate records. | [Key validation](reports/tables/03_key_validation.csv) · [Table quality](reports/tables/03_table_quality.csv) |
+| Are the configured dimension relationships safe to join? | **39 of 39** passed; 2,830,344 populated references matched with zero orphans and zero projected left-join fan-out. | [Relationship validation](reports/tables/03_relationship_validation.csv) |
+| Do the sales calculations reconcile? | All eight sales formula checks pass over 121,253 order lines across both channels. | [Business rules](reports/tables/03_business_rule_validation.csv) |
+| Is the warehouse ready for all analytical uses? | Not yet. The initial audit passed 338 of 342 checks, with two product failures and two review items. | [Quality summary](reports/tables/03_quality_summary.csv) |
+
 
 ### Source warehouse coverage
 
@@ -348,7 +355,76 @@ These aggregate ranges do not establish that individual records follow a valid o
 
 The four stage 02 reports were cross-checked against the two stage 01 reports. Every source table and column matched its previous profile, and the reported prepared field counts reconcile exactly after excluding the three images. The prepared-file publication status is taken from the execution report; the aggregate reports do not independently verify every byte of the generated files.
 
-The next required validation is at the business-data level: candidate-key uniqueness, foreign-key coverage, date-key matching, period coverage and consistency of monetary and inventory measures. A successful type conversion is not evidence that these other checks have passed.
+Preparation success was not evidence of business-data integrity. Stage 03 independently re-read the prepared files to check reporting keys, relationships and business rules; its initial results follow.
+
+
+### Stage 03 — Data quality and referential integrity
+
+The first quality audit examined the published Stage 02 files rather than relying solely on the conversion reports. It ran 342 checks across all 21 tables and retained every record. The result was **338 PASS, 2 FAIL and 2 REVIEW (98.83% of checks passed)**. Both failed checks concern the product dimension. The warehouse is not yet fully cleared for unrestricted reporting, despite complete reporting-key and relationship coverage.
+
+| Validation area | Checks | Passed | Failed | Review |
+|:--|--:|--:|--:|--:|
+| Table profile reconciliation | 21 | 20 | 1 | 0 |
+| Full-record duplicates | 21 | 21 | 0 | 0 |
+| Expected reporting keys | 21 | 21 | 0 | 0 |
+| Additional business grains | 2 | 1 | 0 | 1 |
+| Dimension and fact relationships | 39 | 39 | 0 | 0 |
+| Logical types and business rules | 238 | 236 | 1 | 1 |
+| **Total** | **342** | **338** | **2** | **2** |
+
+![Validation outcomes by category](assets/figures/03_validation_overview.png)
+
+All result totals were independently reconciled against the five Stage 03 CSV reports and the Stage 02 baseline. The percentage describes checks, not the percentage of clean records. The overall status of the first run was FAIL; no checks were fully skipped, although individual rules may exclude rows without the relevant operands.
+
+#### Key uniqueness and join safety
+
+All 21 expected reporting keys are populated and unique. Both sales tables contain one record per order-number and line-number combination within their respective channels. Inventory is unique by product and date, exchange rates by currency and date, and finance records by FinanceKey. No complete duplicate records were found.
+
+| Area | Relationships | Populated references matched |
+|:--|--:|--:|
+| Dimension relationships | 11 | 20,994 |
+| Internet sales | 8 | 483,184 |
+| Reseller sales | 9 | 547,695 |
+| Finance | 5 | 197,045 |
+| Sales quota | 2 | 326 |
+| Inventory | 2 | 1,552,572 |
+| Currency rates | 2 | 28,528 |
+| **Total** | **39** | **2,830,344** |
+
+![Relationship coverage and matched references](assets/figures/03_referential_integrity.png)
+
+Every populated child key matched its configured parent, and every parent key was complete and unique. None of the 39 individual left joins was projected to increase the child record count. The 215 empty relationship occurrences consist of 209 unclassified product records and six permitted root references across the employee, account, organization and department hierarchies. All four hierarchies passed the cycle checks. The matching totals count references, not distinct records.
+
+This is strong evidence for the proposed dimensional model, not a guarantee that every possible query is safe. A direct fact-to-fact join or a join on repeated alternate identifiers can still duplicate totals. Each fact should retain its own grain, with shared dimensions used for filtering and aggregation.
+
+#### Monetary and date consistency
+
+All eight sales arithmetic checks passed: extended amount, net sales amount, total product cost and discount amount were validated separately in the internet and reseller facts. Each formula was evaluated across all 121,253 sales lines (485,012 row-formula evaluations in total). The first three use four-decimal monetary tolerance; the discount percentage calculation allows a cent-level residual.
+
+The 161 logical-type checks reported zero invalid populated values across 8,904,064 numeric, bit and temporal field evaluations. All 11 date-key checks also passed, covering 1,197,533 date-field/key pairs. These results validate internal arithmetic and date-key representations, but do not determine the exchange-rate convention or which sales and finance totals are comparable.
+
+#### Findings requiring investigation
+
+![Four focused quality findings](assets/figures/03_quality_findings.png)
+
+| Finding | Evidence from the initial audit | Treatment |
+|:--|:--|:--|
+| Product field completeness — FAIL | 6,236 blank fields read vs 5,662 expected; a net difference of 574 across two columns. | Compare the actual compressed file using a text-preserving parser and reconcile to the raw source. |
+| Product effective-date chronology — FAIL | All 200 records with populated start and end dates have an end date earlier than their start date; 406 records have no end date. | Compare intervals to original records by ProductKey. Do not repair dates by guessing or use unverified intervals for historical validity joins. |
+| Quota grain — REVIEW | 163 unique quota IDs but 153 employee-year-quarter combinations; 20 records in 10 two-record groups. | Inspect each group and establish the target-period aggregation or versioning convention before calculating attainment. |
+| Inventory balance — REVIEW | 3,319 of 776,286 inventory records (0.43%) have a negative balance. | Keep these records and investigate when and for which products they occur. Do not silently clamp balances to zero. |
+
+The initial completeness difference increased the observed warehouse blank count from the Stage 02 reported 191,656 to 192,230. The difference is confined to DimProduct. As a follow-up, a reproducible parser experiment showed that pandas' C engine can truncate text fields at an embedded NUL character. The revised Stage 03 script reads the files with the Python engine to preserve text, and a separate diagnostic compares both parsers against the Stage 02 profile. This is a plausible explanation, not a confirmed diagnosis of the actual product file.
+
+The date interval finding affects 33.00% of product records and every evaluated closed interval. An open-ended date is not itself a violation. If the reversed intervals are also present in the original CSV, they should be documented as a source limitation; fact-to-product reporting through ProductKey can be evaluated independently of historical effective-date joins.
+
+The remaining review items represent different grains and measurement units. The repeated employee-quarter quota combinations are not complete duplicate records, and a negative inventory balance is not automatically proof of corruption. Their counts cannot be combined into a count of defective warehouse records.
+
+#### Reporting readiness
+
+The first audit confirms strong key integrity, join cardinality and consistency of recorded sales calculations across the selected tables. The quality gate remains open until the product profile and date anomaly have been traced. Sales quota and inventory review cases also need explicit analytical policies.
+
+The repository includes the initial audit reports and figures, together with the parser-safe revision and a diagnostic script. The revised code was tested with synthetic NUL-containing descriptions and reversed date intervals: the parser-induced completeness discrepancy was eliminated while the actual date-rule failure remained visible. A new run on the original prepared files is still required; none of the initial reported findings has been silently reclassified.
 
 
 ## Business questions
@@ -364,7 +440,7 @@ The next required validation is at the business-data level: candidate-key unique
 | Currency | Can monetary amounts be reported on a consistent currency basis? |
 | KPI governance | Do SQL results and Power BI measures reconcile under equivalent filters? |
 
-### Business implications of inspection and preparation
+### Business implications of inspection, preparation and validation
 
 | Observation | Reporting implication |
 |:--|:--|
@@ -381,8 +457,12 @@ The next required validation is at the business-data level: candidate-key unique
 | Quota dates finish earlier than reseller sales dates. | Establish compatible employee-quarter coverage before reporting target attainment; do not treat unavailable targets as zero. |
 | All 21 tables passed conversion, with 24 money columns preserving exact decimal representations. | Use the logical schema when loading SQL Server and reconcile financial formulas separately. |
 | The calendar extends beyond the observed facts. | Distinguish dates without source coverage from genuine periods with zero business activity. |
+| All checked reporting keys and in-scope relationships passed. | Build separate fact grains with shared dimensions; preserve optional classifications and hierarchy roots. |
+| Product effective-date intervals are reversed in the initial audit. | Do not use these intervals for an as-of or historical dimension join until source provenance is confirmed. |
+| Repeated employee-quarter quota grains affect 20 records. | Clarify retained quota versions or additive targets before reporting attainment. |
+| Negative units balance affects 0.43% of inventory records. | Flag and interpret the records instead of discarding them or assigning a zero balance. |
 
-The inspection defines what can be investigated. It does not yet identify the best-performing sales channel, quantify budget variance, establish stockouts or measure profitability.
+The first three stages define what can be investigated and where additional reporting rules are needed. It does not yet identify the best-performing sales channel, quantify budget variance, establish stockouts or measure profitability.
 
 ## Definitions and limitations
 
@@ -394,10 +474,11 @@ The inspection defines what can be investigated. It does not yet identify the be
 - **Preparation reconciliation:** the reports match row and empty-field counts with stage 01; this is profile-level reconciliation rather than an independent byte-level or value-by-value audit of the published files.
 - **Sales and profit:** `SalesAmount` and `TotalProductCost` are candidate measures. Revenue definitions, discounts, monetary units and the correct currency basis must be validated before publishing totals. Gross margin is calculated from aggregate profit and aggregate sales, not from an unweighted mean of individual line margins.
 - **Order grain:** use the validated sales-order and line identifiers; when unifying channels, retain the channel identifier so orders are not accidentally merged.
-- **Quota grain:** compare employee-period targets with reseller sales aggregated to the same period. Do not compare all internet and reseller sales directly with employee quotas.
+- **Quota grain:** compare employee-period targets with reseller sales aggregated to the same period only after resolving the repeated employee-quarter target combinations. Do not compare all internet and reseller sales directly with employee quotas.
 - **Financial data:** use the correct account, scenario, organization, reporting period and currency before comparing amounts. Finance and sales fact values are not automatically additive.
-- **Inventory:** `UnitsIn` and `UnitsOut` are movement quantities, while `UnitsBalance` is a balance. Balances should not be summed across dates. Date coverage, product-date uniqueness and balance consistency require further inspection.
+- **Inventory:** `UnitsIn` and `UnitsOut` are movement quantities, while `UnitsBalance` is a balance. Balances should not be summed across dates. Product-date uniqueness passed the initial audit; period coverage, negative balances and stock movement conventions still require interpretation.
 - **Historical coverage:** stage 02 reports valid minimum and maximum dates, but not continuous daily or monthly coverage. Different fact grains, unequal end dates, incomplete boundary years and missing periods must be accounted for before comparing performance.
+- **Audit scope:** all 39 configured relationships passed, but they are reporting-model assumptions rather than a complete inventory of source SQL constraints. The initial failed product profile and effective-date checks remain open pending source-level diagnostics. A pass rate counts configured checks, not clean records.
 - **Sample data:** AdventureWorks is a fictional business. This project demonstrates a reporting and analysis workflow rather than making claims about a real company's performance.
 
 ## Dataset
@@ -447,6 +528,9 @@ The fact tables keep their own grain and share compatible dimensions. Relationsh
 | `scripts/01_plot_dataset_summary.py` | Reading profile reports and presenting coverage and completeness | Stage 01 CSV summaries | Three PNG figures |
 | `scripts/02_prepare_source_tables.py` | Data types, date parsing, precise decimal conversion, chunk processing and profile reconciliation | Raw source and stage 01 reports | 21 compressed tables and four CSV reports |
 | `scripts/02_plot_preparation_results.py` | Schema profiling, storage comparison and temporal coverage | Stage 01 and stage 02 reports | Three PNG figures |
+| `scripts/03_check_data_quality.py` | Reporting keys, relationships, join cardinality, dates and financial rules | Prepared tables and stage 02 reports | Five CSV audit reports |
+| `scripts/03_diagnose_quality_findings.py` | Parser comparison, source date tracing, repeated quotas and negative balances | Prepared files and original product CSV (if available) | Four targeted diagnostic CSVs |
+| `scripts/03_plot_quality_results.py` | Validation outcomes and exceptions | Stage 03 audit reports | Three PNG figures |
 
 ### Stage 01 — Data understanding output files
 
@@ -482,13 +566,33 @@ The 21 prepared `*.csv.gz` files are written to `data/processed/` but are not co
 | [02_prepared_data_types.png](assets/figures/02_prepared_data_types.png) | Show the logical type distribution of the 279 retained columns |
 | [02_fact_date_coverage.png](assets/figures/02_fact_date_coverage.png) | Compare the six fact-table date bounds and show their common intersection |
 
+### Stage 03 — Data quality output files
+
+| Output | Contents |
+|:--|:--|
+| [03_quality_summary.csv](reports/tables/03_quality_summary.csv) | Overall status, check totals and relationship risks |
+| [03_table_quality.csv](reports/tables/03_table_quality.csv) | Expected vs actual profile, blank count mismatches and duplicate rows |
+| [03_key_validation.csv](reports/tables/03_key_validation.csv) | Reporting-key and business-grain uniqueness |
+| [03_relationship_validation.csv](reports/tables/03_relationship_validation.csv) | Referential integrity, parent key uniqueness and projected joins |
+| [03_business_rule_validation.csv](reports/tables/03_business_rule_validation.csv) | Type, date, monetary, range and hierarchy rules |
+
+These files contain the initial executed audit. See [Stage 03 validation notes](docs/03_data_quality.md) for interpretation and diagnostic instructions. The follow-up script produces four additional CSV files when run locally; those diagnostic findings are not yet available.
+
+### Stage 03 — Figures
+
+| Figure | Purpose |
+|:--|:--|
+| [03_validation_overview.png](assets/figures/03_validation_overview.png) | Audit outcome and success rate by check category |
+| [03_referential_integrity.png](assets/figures/03_referential_integrity.png) | Relationship coverage and matched reference counts |
+| [03_quality_findings.png](assets/figures/03_quality_findings.png) | Evidence for the four initial exceptions |
+
 ### Implementation status
 
 | Stage | Activity | Status |
 |:--|:--|:--|
 | 01 | Source inspection and profile reporting | Complete |
 | 02 | Prepare source tables and convert types | Complete |
-| 03 | Check business keys, relationships and data quality | Planned |
+| 03 | Check business keys, relationships and data quality | Initial audit complete; findings under review |
 | 04–07 | Build reporting dimensions, facts and SQL views | Planned |
 | 08–13 | Sales KPIs, trends, product, customer and channel analysis | Planned |
 | 14–17 | Sales targets, financial performance, inventory and KPI validation | Planned |
@@ -512,9 +616,15 @@ Open `scripts/01_inspect_dataset.py` and select **Run**. The script prints progr
 
 Run `scripts/02_prepare_source_tables.py` in PyCharm. This reads the original source files and stage 01 reports, validates schema and field counts, prepares the output in chunks and publishes all 21 compressed tables only after the preparation checks succeed. Check the four stage 02 reports in `reports/tables/`. The `published` flag must be true before using the prepared data.
 
-### 5. Generate the figures
+### 5. Validate and diagnose data quality
 
-Run `scripts/01_plot_dataset_summary.py` and `scripts/02_plot_preparation_results.py` in PyCharm after their CSV reports are available. Each exports three PNG figures to `assets/figures/` and does not require the original data or a SQL Server connection.
+Run `scripts/03_check_data_quality.py` in PyCharm. This exports five quality reports even if the configured integrity gate returns FAIL (exit code 1). The revised reader preserves text that may contain embedded NUL characters.
+
+Run `scripts/03_diagnose_quality_findings.py` to investigate the product completeness discrepancy, date reversal, repeated quota grain and negative inventory balances. It compares with original source product dates if the source CSV is available. The diagnostics never modify source or prepared data. Review the four new reports before closing the stage.
+
+### 6. Generate the figures
+
+Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.py` and `scripts/03_plot_quality_results.py` in PyCharm after their respective CSV reports are available. Each exports three PNG figures to `assets/figures/` and does not require the original data or a SQL Server connection.
 
 ## Repository structure
 
@@ -525,7 +635,7 @@ Run `scripts/01_plot_dataset_summary.py` and `scripts/02_plot_preparation_result
 | `scripts/` | Numbered Python inspection, preparation and plotting scripts |
 | `sql/` | SQL Server reporting views and analysis queries |
 | `reports/tables/` | Exported CSV summaries and analysis reports |
-| `assets/figures/` | Six generated stage 01–02 figures and future dashboard screenshots |
+| `assets/figures/` | Nine generated stage 01–03 figures and future dashboard screenshots |
 | `docs/` | KPI definitions and data-model documentation |
 | `powerbi/` | Semantic model, DAX measures and dashboard files |
 

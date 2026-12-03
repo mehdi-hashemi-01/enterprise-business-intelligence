@@ -459,9 +459,13 @@ def load_preparation_reports():
 
 def load_table(table, columns):
     path = DATA_DIR / f"{table}.csv.gz"
+    # The C parser can truncate fields at embedded NUL characters.
+    # Preserve the prepared text exactly when auditing field completeness.
     df = pd.read_csv(path, dtype=str, keep_default_na=False, na_filter=False,
-                     compression="gzip", encoding="utf-8")
-    if list(df.columns) != columns["column"].tolist() or not isinstance(df.index, pd.RangeIndex):
+                     compression="gzip", encoding="utf-8", engine="python",
+                     skip_blank_lines=False)
+    if (list(df.columns) != columns["column"].tolist()
+            or not isinstance(df.index, pd.RangeIndex) or df.isna().any().any()):
         raise ValueError(f"Prepared file header or CSV structure mismatch: {path.name}")
     return df
 
