@@ -604,6 +604,19 @@ The earlier product history findings, monetary basis, quota policy and historica
 
 [Stage 05 summary](reports/tables/05_kpi_summary.csv) · [Complete validation](reports/tables/05_kpi_validation.csv) · [KPI guide](docs/05_business_kpis.md)
 
+### Stage 06 — Monthly & Yearly Sales Trends
+
+This stage extends the validated Stage 05 business KPIs into calendar-month and calendar-year reporting. It separates nonmonetary channel activity from monetary trends by recorded currency key, using SQL to independently aggregate both time grains.
+
+Based on the Stage 05 date bounds, the reporting grid covers **38 calendar months (December 2010–January 2014)** and five calendar years. Within the common channel bounds, **January 2011–October 2013** provides 34 fully bounded calendar months; November 2013 ends at the observed date of November 29. This is a geometric date-bound calculation, not a finding of complete monthly observations. Reseller sales have only 40 observed order dates across their full observed range.
+
+- Preserve missing periods as blank and identify partial channel, group and shared-date boundaries.
+- Reconcile monthly group totals to both Stage 05 all-time and common-period controls; reconcile annual totals to independently calculated monthly totals and channel activity.
+- Compare adjacent years on identical calendar-month numbers with observed activity in both channels and years. Currency-group comparisons additionally require sufficient group observations and bounds.
+- Recalculate ratios from aggregated numerators and denominators. Do not convert or sum recorded money across currency keys.
+
+**Execution status:** implementation and synthetic tests complete; local SQL Server execution and actual Stage 06 findings pending. See the [Stage 06 trend guide](docs/06_sales_trends.md) for definitions, output schemas and interpretation limitations.
+
 ## Business questions
 
 | Reporting area | Question |
@@ -712,6 +725,8 @@ The fact tables keep their own grain and share compatible dimensions. Relationsh
 | `scripts/04_plot_dimensional_model.py` | Dimensional bus matrix | Stage 04 grain and relationship catalogs | Model PNG |
 | `scripts/05_develop_business_kpis.py` | SQL aggregation, business measures, comparable date scopes and reconciliation | Deployed warehouse, Stage 04 reports and Stage 05 SQL queries | Nine CSV KPI and readiness reports |
 | `scripts/05_plot_kpi_results.py` | Business KPI and coverage visualization | Validated Stage 05 CSV reports | Four PNG figures |
+| `scripts/06_analyze_sales_trends.py` | Monthly and yearly SQL aggregation, matched periods, coverage and reconciliation | Stage 05 baseline reports and read-only SQL queries | Eight trend CSV reports |
+| `scripts/06_plot_sales_trends.py` | Time-series, annual volume and coverage visualization | Validated Stage 06 reports | Five PNG figures |
 
 
 ### Stage 01 — Data understanding output files
@@ -825,6 +840,17 @@ The nine read-only queries are in `sql/05_*.sql`. The [KPI guide](docs/05_busine
 | [05_sales_margin_common_period.png](assets/figures/05_sales_margin_common_period.png) | Compare recorded product gross margins |
 | [05_currency_rate_coverage.png](assets/figures/05_currency_rate_coverage.png) | Document the rate-key coverage |
 
+### Stage 06 — Planned outputs from local execution
+
+| Report or figure | Purpose |
+|:--|:--|
+| `06_monthly_sales.csv`, `06_yearly_sales.csv` | Calendar-period measures by channel and recorded currency key |
+| `06_monthly_channel_activity.csv`, `06_yearly_channel_activity.csv` | Nonmonetary activity and coverage by channel |
+| `06_comparable_channel_years.csv`, `06_comparable_currency_years.csv` | Matched calendar-month year comparisons |
+| `06_trend_summary.csv`, `06_trend_validation.csv` | Scope, observation counts and reconciliation status |
+| `06_monthly_channel_activity.png`, `06_monthly_coverage.png` | Trends and observed calendar coverage |
+| `06_monthly_recorded_currency.png`, `06_yearly_channel_activity.png`, `06_matched_year_unit_change.png` | Recorded currency trends, annual volume and matched-year changes |
+
 ### Implementation status
 
 | Stage | Activity | Status |
@@ -834,7 +860,8 @@ The nine read-only queries are in `sql/05_*.sql`. The [KPI guide](docs/05_busine
 | 03 | Check business keys, relationships and data quality | Investigation complete; 339/342 passed, source exceptions documented |
 | 04 | Dimensional model and SQL Server integration | Complete; actual load reports reconciled |
 | 05 | SQL analytics and business KPI development | Complete; 684 / 684 validations passed |
-| 06–07 | Extend SQL reporting analyses | Planned |
+| 06 | Monthly & yearly sales trends | Implemented and synthetic-tested; actual run pending |
+| 07 | Growth and seasonality analysis | Planned |
 | 08–13 | Sales KPIs, trends, product, customer and channel analysis | Planned |
 | 14–17 | Sales targets, financial performance, inventory and KPI validation | Planned |
 | 18–20 | Power BI semantic model, management dashboards and business report | Planned |
@@ -871,9 +898,13 @@ Install the SQL Server database engine, Microsoft ODBC Driver 18 or 17 and the `
 
 After Stage 04 has committed successfully, run `scripts/05_develop_business_kpis.py` with the same SQL Server instance and database settings. It requires the Stage 04 load summary and row reconciliation reports and runs nine read-only queries without changing the database. Review the nine output CSV files and check that all technical validations pass. See the [Stage 05 KPI guide](docs/05_business_kpis.md) for definitions, limitations and the report list.
 
-### 8. Generate the figures
+### 8. Analyze monthly and yearly sales trends
 
-Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.py` and `scripts/03_plot_quality_results.py` in PyCharm after their respective CSV reports are available. Each exports three PNG figures to `assets/figures/`; `scripts/04_plot_dimensional_model.py` exports the design matrix and does not require the original data or a SQL Server connection. Run `scripts/05_plot_kpi_results.py` after the successful KPI execution to generate four additional result figures.
+Run `scripts/06_analyze_sales_trends.py` with the same SQL Server configuration as Stage 05. The default `localhost` targets the local default instance; change the setting to your successful server name if needed. Review `06_trend_summary.csv` and `06_trend_validation.csv` before rendering the figures. Stage 06 reads but does not modify the warehouse. See [Stage 06 trend guide](docs/06_sales_trends.md).
+
+### 9. Generate the figures
+
+Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.py` and `scripts/03_plot_quality_results.py` in PyCharm after their respective CSV reports are available. Each exports three PNG figures to `assets/figures/`; `scripts/04_plot_dimensional_model.py` exports the design matrix and does not require the original data or a SQL Server connection. Run `scripts/05_plot_kpi_results.py` after the successful KPI execution to generate four additional result figures. After Stage 06 passes, run `scripts/06_plot_sales_trends.py` to generate five additional trend figures.
 
 ## Repository structure
 
