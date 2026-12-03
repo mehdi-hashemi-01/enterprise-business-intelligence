@@ -1,0 +1,22 @@
+table,column,sql_type,valid_date_rows,empty_rows,invalid_rows,first_date,last_date
+DimDate,FullDateAlternateKey,date,3652,0,0,2005-01-01,2014-12-31
+DimProduct,StartDate,datetime,606,0,0,2003-07-01 00:00:00.000000,2013-07-01 00:00:00.000000
+DimProduct,EndDate,datetime,200,406,0,2007-12-28 00:00:00.000000,2008-12-27 00:00:00.000000
+DimCustomer,BirthDate,date,18484,0,0,1916-02-10,1986-06-25
+DimCustomer,DateFirstPurchase,date,18484,0,0,2010-12-29,2014-01-28
+DimEmployee,HireDate,date,296,0,0,2006-01-28,2012-12-28
+DimEmployee,BirthDate,date,296,0,0,1939-07-11,1990-12-29
+DimEmployee,StartDate,date,296,0,0,2006-01-28,2013-06-13
+DimEmployee,EndDate,date,6,290,0,2009-02-11,2013-06-13
+DimPromotion,StartDate,datetime,16,0,0,2010-11-29 00:00:00.000000,2013-10-29 00:00:00.000000
+DimPromotion,EndDate,datetime,16,0,0,2011-12-28 00:00:00.000000,2014-06-30 00:00:00.000000
+FactInternetSales,OrderDate,datetime,60398,0,0,2010-12-29 00:00:00.000000,2014-01-28 00:00:00.000000
+FactInternetSales,DueDate,datetime,60398,0,0,2011-01-10 00:00:00.000000,2014-02-09 00:00:00.000000
+FactInternetSales,ShipDate,datetime,60398,0,0,2011-01-05 00:00:00.000000,2014-02-04 00:00:00.000000
+FactResellerSales,OrderDate,datetime,60855,0,0,2010-12-29 00:00:00.000000,2013-11-29 00:00:00.000000
+FactResellerSales,DueDate,datetime,60855,0,0,2011-01-10 00:00:00.000000,2013-12-11 00:00:00.000000
+FactResellerSales,ShipDate,datetime,60855,0,0,2011-01-05 00:00:00.000000,2013-12-06 00:00:00.000000
+FactFinance,Date,datetime,39409,0,0,2010-12-29 00:00:00.000000,2013-12-28 00:00:00.000000
+FactSalesQuota,Date,datetime,163,0,0,2010-12-29 00:00:00.000000,2013-09-29 00:00:00.000000
+FactProductInventory,MovementDate,date,776286,0,0,2010-12-28,2014-06-30
+FactCurrencyRate,Date,datetime,14264,0,0,2010-12-29 00:00:00.000000,2014-02-28 00:00:00.000000
