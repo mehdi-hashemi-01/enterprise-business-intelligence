@@ -9,7 +9,7 @@
 ![SQL Server](https://img.shields.io/badge/SQL_Server-Reporting_Model-CC2927?logo=microsoftsqlserver&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power_BI-Planned-F2C811?logo=powerbi&logoColor=black)
 [![Dataset](https://img.shields.io/badge/Dataset-AdventureWorksDW-087E8B)](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure)
-![Status](https://img.shields.io/badge/Analysis-Stage_05_Validated-158A87)
+![Status](https://img.shields.io/badge/Analysis-Stage_06_Validated-158A87)
 
 [Overview](#overview) · [Results](#results) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
@@ -30,6 +30,8 @@ The preparation reduced the reported file volume from 83.762 MB to 8.675 MB. It 
 The initial Stage 03 audit passed 338 of 342 checks. The follow-up resolved the 574-field parser discrepancy and confirmed that the 200 reversed product date intervals already exist in the source. The latest result is **339 of 342 checks passed**, with one source-related FAIL and two documented REVIEW observations. All 21 expected reporting keys and 39 relationships pass. The Stage 04 load has independently reconciled all 976,065 rows, 279 columns and 191,656 empty fields.
 
 The first SQL-based analysis reconciled all 976,065 warehouse records and passed **684 of 684 validation checks**. Across the two channels, 121,253 sales lines represent 31,455 distinct channel-orders and 274,776 units. Resellers account for 78.02% of the units despite only 12.07% of the orders. In the shared reporting window, internet gross margins exceed 40% in every recorded currency group, while reseller margins range from -6.82% to 1.24%.
+
+The monthly and yearly analysis passed **2,853 of 2,853 validation checks**. In matched January–October periods from 2012 to 2013, internet units increased by 1,523.82%, alongside a 556.76% increase in orders and a rise from 1.00 to 2.47 units per order. The reseller channel continued to grow in volume, but recorded USD-key gross margin fell below zero in the same comparison. These changes establish the main business questions for the subsequent product and profitability analysis.
 
 ## Results
 
@@ -60,6 +62,10 @@ The first SQL-based analysis reconciled all 976,065 warehouse records and passed
 | Are exchange-rate keys complete? | All **121,253** sales lines matched a positive rate pair; no conversion applied. | [Rate coverage](reports/tables/05_currency_rate_coverage.csv) |
 | Are targets ready for attainment reporting? | 149 of 153 employee-quarter groups match reseller activity; 10 repeated groups remain under review. | [Quota readiness](reports/tables/05_quota_readiness.csv) |
 | Is the latest inventory snapshot complete? | 606 of 606 observed product dimension members have positive recorded balances on 2014-06-30; 3,319 historical negative balances remain. | [Inventory KPIs](reports/tables/05_inventory_kpis.csv) |
+
+| Did the monthly and annual trend queries reconcile? | **2,853 of 2,853** checks passed; all Stage 05 sales activity totals retained. | [Trend summary](reports/tables/06_trend_summary.csv) |
+| What changed in the internet channel during 2013? | In matched January–October periods, units rose **1,523.82%** and orders rose 556.76%. | [Matched-year activity](reports/tables/06_comparable_channel_years.csv) |
+| Did higher reseller sales improve profitability? | In the matched USD-key comparison, recorded sales rose 12.42% while gross margin fell from 4.12% to -1.04%. | [Matched currency comparisons](reports/tables/06_comparable_currency_years.csv) |
 
 
 ### Source warehouse coverage
@@ -606,16 +612,103 @@ The earlier product history findings, monetary basis, quota policy and historica
 
 ### Stage 06 — Monthly & Yearly Sales Trends
 
-This stage extends the validated Stage 05 business KPIs into calendar-month and calendar-year reporting. It separates nonmonetary channel activity from monetary trends by recorded currency key, using SQL to independently aggregate both time grains.
+The SQL-based trend analysis was executed against the same warehouse used in Stage 05. It separately aggregates calendar months and years by sales channel and recorded currency key, then reconciles the results against the previously validated KPIs. All **2,853 technical checks passed**, with no changes to the warehouse or prepared source data.
 
-Based on the Stage 05 date bounds, the reporting grid covers **38 calendar months (December 2010–January 2014)** and five calendar years. Within the common channel bounds, **January 2011–October 2013** provides 34 fully bounded calendar months; November 2013 ends at the observed date of November 29. This is a geometric date-bound calculation, not a finding of complete monthly observations. Reseller sales have only 40 observed order dates across their full observed range.
+| Scope and validation | Result |
+|:--|--:|
+| Sales lines | 121,253 |
+| Distinct channel-orders | 31,455 |
+| Units sold | 274,776 |
+| Calendar months in the reporting grid | 38 |
+| Calendar years in the reporting grid | 5 |
+| Observed channel-month rows | 71 / 76 |
+| Observed channel-currency-month rows | 284 / 418 |
+| Observed channel-currency-year rows | 36 / 55 |
+| Available matched channel-year comparisons | 4 / 4 |
+| Available matched channel-currency-year comparisons | 13 / 22 |
+| Technical validations passed | 2,853 / 2,853 |
 
-- Preserve missing periods as blank and identify partial channel, group and shared-date boundaries.
-- Reconcile monthly group totals to both Stage 05 all-time and common-period controls; reconcile annual totals to independently calculated monthly totals and channel activity.
-- Compare adjacent years on identical calendar-month numbers with observed activity in both channels and years. Currency-group comparisons additionally require sufficient group observations and bounds.
-- Recalculate ratios from aggregated numerators and denominators. Do not convert or sum recorded money across currency keys.
+A separate review of the exported reports reproduced the monthly-to-yearly aggregates, reconciled all additive group metrics to Stage 05 all-time controls, and reproduced the available matched-period comparisons using exact decimal arithmetic. This checks consistency between the exports rather than independently re-querying SQL Server.
 
-**Execution status:** implementation and synthetic tests complete; local SQL Server execution and actual Stage 06 findings pending. See the [Stage 06 trend guide](docs/06_sales_trends.md) for definitions, output schemas and interpretation limitations.
+#### Observed calendar coverage
+
+The grid spans December 2010–January 2014; the channels overlap from December 29, 2010 to November 29, 2013. There are 34 whole calendar months within those shared date bounds (January 2011–October 2013). Internet sales appear in all 38 months, covering 1,124 observed order dates. Reseller sales appear in 33 months, covering only 40 observed order dates. February, April and June 2011 have no observed reseller orders; December 2013 and January 2014 are outside the reseller date bounds. These periods remain blank rather than being interpreted as zero sales.
+
+![Observed monthly sales coverage](assets/figures/06_monthly_coverage.png)
+
+The reseller records are concentrated on relatively few dates. An observed month or a month that lies inside a channel's date bounds is not evidence that every sales transaction was captured during that period. Partial boundary periods are flagged in the exports and charts.
+
+#### Annual sales activity
+
+| Calendar year | Internet orders | Internet units | Reseller orders | Reseller units | Reseller observed months |
+|:--|--:|--:|--:|--:|--:|
+| 2010 (partial) | 14 | 14 | 38 | 820 | 1 |
+| 2011 | 2,216 | 2,216 | 773 | 28,572 | 9 |
+| 2012 | 3,269 | 3,397 | 1,277 | 81,328 | 12 |
+| 2013 | 21,289 | 52,801 | 1,708 | 103,658 | 11 |
+| 2014 (partial) | 871 | 1,970 | — | — | 0 |
+
+![Annual sales volume by channel](assets/figures/06_yearly_channel_activity.png)
+
+Internet sales changed substantially in 2013, which accounts for **87.42%** of the channel's entire recorded unit volume. The monthly series places the beginning of the change in December 2012, when internet units first exceed orders in that year's calendar series. Orders and units increase further in January and February 2013. December 2013 records the largest internet monthly volume (5,520 units across 2,192 orders), while January 2013 has the highest reseller monthly volume (15,139 units across 185 orders, all recorded on one date). January 2014 is a partial boundary and should not be used to claim an ensuing collapse.
+
+![Monthly sales activity](assets/figures/06_monthly_channel_activity.png)
+
+#### Matched calendar-month comparisons
+
+Instead of comparing unrestricted annual totals, each adjacent-year pair uses the same calendar-month numbers in both years with observations in both channels and within their shared date bounds. The 2011–2012 comparison includes January, March, May and July–December (nine months). The 2012–2013 comparison includes January–October (ten months).
+
+| Year pair | Channel | Base units | Comparison units | Unit change | Order change | Units/order, base → comparison |
+|:--|:--|--:|--:|--:|--:|:--|
+| 2011 → 2012 | Internet | 1,685 | 2,600 | +54.30% | +46.71% | 1.00 → 1.05 |
+| 2011 → 2012 | Reseller | 28,572 | 61,097 | +113.84% | +25.23% | 36.96 → 63.12 |
+| 2012 → 2013 | Internet | 2,590 | 42,057 | +1,523.82% | +556.76% | 1.00 → 2.47 |
+| 2012 → 2013 | Reseller | 65,334 | 93,394 | +42.95% | +41.35% | 60.44 → 61.12 |
+
+![Matched year-to-year unit change](assets/figures/06_matched_year_unit_change.png)
+
+Internet order counts rise from 2,590 to 17,010 in the January–October comparison, while units per order rise by 147.25%. Both more orders and more units per order contribute to the 16.24-fold change in recorded unit volume. Reseller growth in this pair is mainly associated with order counts rather than basket size, which increases by only 1.13%. These are matched observed activity changes; the different month sets and sparse reseller dates preclude a claim about complete annual demand growth.
+
+#### Recorded sales value and gross profitability
+
+Monetary comparisons remain within recorded currency keys. Nine of the 22 potential year-pair and channel-currency comparisons lack observations in at least one of the selected periods, so their monetary change fields remain unavailable.
+
+The January–October 2012–2013 comparison illustrates an important difference between volume and value in the USD-key group. Amounts below are recorded figures, not converted consolidated currency totals.
+
+| USD-key measure | Internet 2012 | Internet 2013 | Reseller 2012 | Reseller 2013 |
+|:--|--:|--:|--:|--:|
+| Units | 1,241 | 22,729 | 47,653 | 58,793 |
+| Net sales | 2,174,150.06 | 6,735,911.23 | 17,735,804.74 | 19,938,305.94 |
+| Gross profit | 895,433.15 | 2,814,002.39 | 730,674.84 | -207,173.80 |
+| Gross margin | 41.19% | 41.78% | 4.12% | -1.04% |
+| Average selling price | 1,751.93 | 296.36 | 372.19 | 339.13 |
+| Average order value | 1,751.93 | 744.46 | 22,393.69 | 20,812.43 |
+
+Internet recorded net sales grow by 209.82%, much less than the growth in units within this currency group. Recorded average selling price falls by 83.08%, even though gross margin remains above 41%. That is consistent with a shift toward lower-value items or a change in selling prices; the aggregate data cannot distinguish the two explanations. The internet discount measure is zero in both USD-key periods, so recorded discounts do not explain this difference.
+
+In contrast, reseller recorded net sales rise by 12.42% while gross margin decreases by 5.16 percentage points. The group moves from a recorded gross profit of 730,674.84 to a loss of 207,173.80. Comparable CAD and GBP reseller groups also move into negative gross margins (4.20% to -0.64% and 5.89% to -2.53%, respectively). Increasing volume alone is therefore not a sufficient measure of success.
+
+![Recorded USD-key sales and margin trends](assets/figures/06_monthly_recorded_currency.png)
+
+#### A concentrated reseller loss
+
+The deepest monthly USD-key reseller margin is **-57.76% in November 2011**. The report contains 657 sales lines, 57 orders and 1,784 units, all dated November 29.
+
+| Recorded measure | November 2011 |
+|:--|--:|
+| Extended amount | 930,507.67 |
+| Discount amount | 106,685.44 |
+| Net sales | 823,822.24 |
+| Product cost | 1,299,636.46 |
+| Gross profit | -475,814.21 |
+| Discount rate | 11.47% |
+| Gross margin | -57.76% |
+
+Even before recorded discounts, product costs exceed extended amounts by 369,128.78. Discounts deepen the loss, but do not explain the entire negative margin. Transaction-level product costs, prices, quantities and product concentration need further investigation. Eight of the 33 observed USD-key reseller months have negative gross margins; six occur in 2013.
+
+The next analytical priorities are to distinguish changes in product mix from changes in selling prices, identify the products and customers behind the rapid internet growth, and establish whether the reseller losses are concentrated in a small set of transactions or reflect broader margin pressure. Strong growth and sparse ordering dates should also be distinguished from repeatable seasonality before drawing operational conclusions.
+
+[Stage 06 summary](reports/tables/06_trend_summary.csv) · [Complete validation](reports/tables/06_trend_validation.csv) · [Trend guide](docs/06_sales_trends.md)
 
 ## Business questions
 
@@ -643,7 +736,7 @@ Based on the Stage 05 date bounds, the reporting grid covers **38 calendar month
 | The internet sales references are entirely blank. | Treat these as unavailable channel-specific fields rather than discarding sales records. |
 | Customer name and address attributes account for many empty values. | Retain source records while limiting the reporting model to useful analytical attributes. |
 | Currency rate records are populated. | Check exchange-rate coverage, currency direction and whether reported amounts already use a common currency before conversion. |
-| Sales channels have different last order dates. | Compare equivalent complete reporting periods rather than unrestricted channel totals. |
+| Sales channels have different last order dates. | Compare equivalent observed calendar periods and explicitly disclose coverage limits rather than unrestricted channel totals. |
 | Quota dates finish earlier than reseller sales dates. | Establish compatible employee-quarter coverage before reporting target attainment; do not treat unavailable targets as zero. |
 | All 21 tables passed conversion, with 24 money columns preserving exact decimal representations. | Use the logical schema when loading SQL Server and reconcile financial formulas separately. |
 | The calendar extends beyond the observed facts. | Distinguish dates without source coverage from genuine periods with zero business activity. |
@@ -652,7 +745,7 @@ Based on the Stage 05 date bounds, the reporting grid covers **38 calendar month
 | Repeated employee-quarter quota grains affect 20 records. | Clarify retained quota versions or additive targets before reporting attainment. |
 | Negative units balance affects 0.43% of inventory records. | Flag and interpret the records instead of discarding them or assigning a zero balance. |
 
-The first five stages establish validated sales activity and gross profitability measures by channel and recorded currency key. They do not yet establish a consolidated currency total, budget variance, target attainment or stockout events.
+The first six stages establish validated sales activity and gross profitability measures by channel and recorded currency key. They do not yet establish a consolidated currency total, budget variance, target attainment or stockout events.
 
 ## Definitions and limitations
 
@@ -840,16 +933,28 @@ The nine read-only queries are in `sql/05_*.sql`. The [KPI guide](docs/05_busine
 | [05_sales_margin_common_period.png](assets/figures/05_sales_margin_common_period.png) | Compare recorded product gross margins |
 | [05_currency_rate_coverage.png](assets/figures/05_currency_rate_coverage.png) | Document the rate-key coverage |
 
-### Stage 06 — Planned outputs from local execution
+### Stage 06 — Analytical output files
 
-| Report or figure | Purpose |
+| Output | Contents |
 |:--|:--|
-| `06_monthly_sales.csv`, `06_yearly_sales.csv` | Calendar-period measures by channel and recorded currency key |
-| `06_monthly_channel_activity.csv`, `06_yearly_channel_activity.csv` | Nonmonetary activity and coverage by channel |
-| `06_comparable_channel_years.csv`, `06_comparable_currency_years.csv` | Matched calendar-month year comparisons |
-| `06_trend_summary.csv`, `06_trend_validation.csv` | Scope, observation counts and reconciliation status |
-| `06_monthly_channel_activity.png`, `06_monthly_coverage.png` | Trends and observed calendar coverage |
-| `06_monthly_recorded_currency.png`, `06_yearly_channel_activity.png`, `06_matched_year_unit_change.png` | Recorded currency trends, annual volume and matched-year changes |
+| [06_monthly_sales.csv](reports/tables/06_monthly_sales.csv) | Monthly measures by channel and recorded currency key |
+| [06_yearly_sales.csv](reports/tables/06_yearly_sales.csv) | Independently aggregated annual measures by channel and currency key |
+| [06_monthly_channel_activity.csv](reports/tables/06_monthly_channel_activity.csv) | Monthly nonmonetary activity and calendar flags |
+| [06_yearly_channel_activity.csv](reports/tables/06_yearly_channel_activity.csv) | Annual channel volume and observation coverage |
+| [06_comparable_channel_years.csv](reports/tables/06_comparable_channel_years.csv) | Matched-period channel comparisons |
+| [06_comparable_currency_years.csv](reports/tables/06_comparable_currency_years.csv) | Matched-period currency-group comparisons and unavailable groups |
+| [06_trend_summary.csv](reports/tables/06_trend_summary.csv) | Scope, observed counts and technical status |
+| [06_trend_validation.csv](reports/tables/06_trend_validation.csv) | 2,853 individual validation checks |
+
+### Stage 06 — Figures
+
+| Figure | Purpose |
+|:--|:--|
+| [06_monthly_channel_activity.png](assets/figures/06_monthly_channel_activity.png) | Monthly orders and units by channel |
+| [06_monthly_coverage.png](assets/figures/06_monthly_coverage.png) | Observed, unobserved, partial and outside-bound months |
+| [06_monthly_recorded_currency.png](assets/figures/06_monthly_recorded_currency.png) | USD-key sales and gross margin |
+| [06_yearly_channel_activity.png](assets/figures/06_yearly_channel_activity.png) | Annual units and observed-month counts |
+| [06_matched_year_unit_change.png](assets/figures/06_matched_year_unit_change.png) | Unit change within matched calendar periods |
 
 ### Implementation status
 
@@ -860,7 +965,7 @@ The nine read-only queries are in `sql/05_*.sql`. The [KPI guide](docs/05_busine
 | 03 | Check business keys, relationships and data quality | Investigation complete; 339/342 passed, source exceptions documented |
 | 04 | Dimensional model and SQL Server integration | Complete; actual load reports reconciled |
 | 05 | SQL analytics and business KPI development | Complete; 684 / 684 validations passed |
-| 06 | Monthly & yearly sales trends | Implemented and synthetic-tested; actual run pending |
+| 06 | Monthly & yearly sales trends | Complete; 2,853 / 2,853 validations passed |
 | 07 | Growth and seasonality analysis | Planned |
 | 08–13 | Sales KPIs, trends, product, customer and channel analysis | Planned |
 | 14–17 | Sales targets, financial performance, inventory and KPI validation | Planned |
@@ -915,7 +1020,7 @@ Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.p
 | `scripts/` | Numbered Python inspection, preparation and plotting scripts |
 | `sql/` | SQL Server warehouse DDL, relationships, indexes, reporting views, KPI queries and reconciliation |
 | `reports/tables/` | Exported CSV summaries and analysis reports |
-| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures and future dashboard screenshots |
+| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures and future dashboard screenshots |
 | `docs/` | KPI definitions and data-model documentation |
 | `powerbi/` | Semantic model, DAX measures and dashboard files |
 
