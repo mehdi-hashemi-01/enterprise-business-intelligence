@@ -9,7 +9,7 @@
 ![SQL Server](https://img.shields.io/badge/SQL_Server-Reporting_Model-CC2927?logo=microsoftsqlserver&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power_BI-Planned-F2C811?logo=powerbi&logoColor=black)
 [![Dataset](https://img.shields.io/badge/Dataset-AdventureWorksDW-087E8B)](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure)
-![Status](https://img.shields.io/badge/Analysis-Step_01_Completed-25665B)
+![Status](https://img.shields.io/badge/Analysis-Step_02_Completed-25665B)
 
 [Overview](#overview) · [Results](#results) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
@@ -21,9 +21,11 @@ Sales, finance and inventory reports are only useful when their numbers refer to
 
 This project uses Microsoft's AdventureWorksDW sample data warehouse. It covers online and reseller sales, financial accounts and scenarios, employee sales quotas, exchange rates and product inventory. Python is used for source inspection and data preparation; SQL Server and Power BI are the planned reporting and semantic-model layers.
 
-The first stage is complete. It examined **21 tables, 282 column definitions and 976,065 source records**, with two CSV reports and three figures documenting the findings. All parsed records matched their expected field counts. The table and column reports also reconcile to each other.
+The first two stages are complete. Source inspection covered **21 tables, 282 column definitions and 976,065 source records**. Data preparation retained all rows, excluded three unused binary image columns and produced 21 compressed reporting tables with 279 analytical columns. All 21 tables passed the preparation checks, with zero reported conversion errors. Six CSV reports and six figures document the results.
 
 Of 9,694,775 inspected fields, **191,657 (1.98%)** are empty or contain only whitespace. Nearly 96% of these occur in the internet sales and customer tables. In the internet sales table, the empty fields are confined to two reference attributes; the recorded sales amounts, quantities, costs and main date and join fields are populated. Product classification and several product attributes require more careful treatment when the reporting model is built.
+
+The preparation reduced the reported file volume from 83.762 MB to 8.675 MB. It also exposed a more important reporting issue: online sales, reseller sales, finance, quotas and inventory end on different dates, so unrestricted totals across business areas may describe different periods.
 
 ## Results
 
@@ -39,6 +41,10 @@ Of 9,694,775 inspected fields, **191,657 (1.98%)** are empty or contain only whi
 | Where are empty fields concentrated? | Internet sales and customer records account for **95.83%** of all empty fields. | [Table summary](reports/tables/01_table_summary.csv) |
 | Is product classification complete? | 397 of 606 product-dimension records have a populated subcategory key; **209 (34.49%)** do not. | [Column summary](reports/tables/01_column_summary.csv) |
 | Do the summary reports agree? | Table-level column counts and aggregate empty-field counts reconcile with the column-level report for all 21 tables. | [Table summary](reports/tables/01_table_summary.csv) · [Column summary](reports/tables/01_column_summary.csv) |
+| Were the source records retained during preparation? | **All 976,065 rows** retained; 279 analytical columns after excluding three binary images. | [Preparation summary](reports/tables/02_preparation_summary.csv) |
+| Were any invalid conversions reported? | Zero; all 21 tables passed and were published according to the execution report. | [Conversion issues](reports/tables/02_conversion_issues.csv) · [Conversion profile](reports/tables/02_conversion_profile.csv) |
+| How much smaller are the prepared files? | **89.64% reduction**, from 83.762 MB to 8.675 MB. | [Preparation summary](reports/tables/02_preparation_summary.csv) |
+| Can both sales channels be compared over their full history? | No; their observed order-date bounds overlap from 2010-12-29 to 2013-11-29, and their last recorded dates differ. | [Date coverage](reports/tables/02_date_coverage.csv) |
 
 ### Source warehouse coverage
 
@@ -226,6 +232,125 @@ The exported reports were checked against one another before interpreting the re
 
 These checks establish internal consistency between the two summary files. They are separate from data-quality tests on the original business keys, values and relationships. No deduplication, imputation or deletion was performed during this stage.
 
+### Stage 02 — Data preparation and type conversion
+
+The second stage turns the original headerless source files into named, compressed reporting tables. It checks the source definitions against stage 01, normalizes values according to their SQL types, and verifies that the prepared counts reconcile before publishing the new files.
+
+All 21 tables passed their preparation checks. Each table's row count, source column count and empty-field counts agree with the first-stage reports. The conversion issue report contains only its header; no invalid nonblank conversions or structural errors were reported.
+
+| Measure | Raw source | Prepared data |
+|:--|--:|--:|
+| Tables | 21 | 21 |
+| Rows | 976,065 | 976,065 |
+| Column definitions | 282 | 279 |
+| Field positions | 9,694,775 | 9,693,862 |
+| Empty fields | 191,657 | 191,656 |
+| Populated fields | 9,503,118 | 9,502,206 |
+| Binary image columns | 3 | 0 |
+| Approximate file size (MB) | 83.762 | 8.675 |
+
+The 913 removed field positions belong to three excluded image columns across 606 product, 296 employee and 11 sales-territory dimension records. Of those positions, 912 were populated and one was empty. All 976,065 records and all other source columns are retained. The change in the empty-field count is therefore explained entirely by the image-column exclusion, not by filling missing commercial values.
+
+| Excluded column | Source records | Empty fields |
+|:--|--:|--:|
+| DimProduct.LargePhoto | 606 | 0 |
+| DimEmployee.EmployeePhoto | 296 | 0 |
+| DimSalesTerritory.SalesTerritoryImage | 11 | 1 |
+
+The original CSV files are unchanged. The prepared copies omit the three image columns and retain other source attributes, including fields that should not be exposed in management reports. The row-level files remain local to the project.
+
+[Preparation summary](reports/tables/02_preparation_summary.csv) · [Conversion profile](reports/tables/02_conversion_profile.csv) · [Conversion issues](reports/tables/02_conversion_issues.csv)
+
+#### Storage reduction
+
+![Comparison of original and prepared file sizes](assets/figures/02_storage_reduction.png)
+
+The total reported file size fell from 83.762 MB to 8.675 MB, a reduction of **89.64%**. The resulting copies require approximately one tenth of the source file volume.
+
+| Selected table | Raw CSV (MB) | Prepared CSV.GZ (MB) |
+|:--|--:|--:|
+| FactProductInventory | 30.301 | 5.047 |
+| FactResellerSales | 13.953 | 1.418 |
+| FactInternetSales | 11.727 | 0.622 |
+| DimProduct | 9.304 | 0.080 |
+| DimEmployee | 9.283 | 0.019 |
+| DimCustomer | 4.462 | 0.880 |
+| FactFinance | 2.266 | 0.314 |
+
+The large reduction in the product and employee dimensions is consistent with the decision to omit binary images. Inventory remains the largest prepared table, at 5.047 MB. These figures reflect the combined effect of column selection, value normalization and gzip compression; they do not isolate the effect of compression alone. File sizes are approximate because the source reports round each file to three decimal places in MB.
+
+#### Logical data types and conversion results
+
+| Prepared type | Columns | Populated fields | Empty fields |
+|:--|--:|--:|--:|
+| String | 118 | 598,142 | 188,933 |
+| Integer | 101 | 5,690,038 | 560 |
+| Decimal (19,4) | 24 | 1,646,778 | 1,143 |
+| Datetime | 13 | 418,433 | 406 |
+| Float64 | 9 | 310,741 | 324 |
+| Date | 8 | 817,800 | 290 |
+| Bit (0/1) | 6 | 20,274 | 0 |
+| **Total** | **279** | **9,502,206** | **191,656** |
+
+![Logical data-type distribution after preparation](assets/figures/02_prepared_data_types.png)
+
+The 24 money columns contain 1,646,778 populated fields. They are converted with decimal arithmetic and written with four fractional digits. No conversion errors were reported in these columns. The preparation does not establish that the recorded financial amounts reconcile with prices, quantities, discounts or costs; those are business-value checks rather than type checks.
+
+Integer values are checked against the declared SQL integer ranges, bit values are normalized to 0 or 1, and dates are stored in a consistent ISO representation. Nonblank text is retained without interpreting identifiers as numbers. Blank and whitespace-only source fields remain missing.
+
+CSV is a text format rather than a physically typed database. The conversion profile therefore acts as the schema manifest for the prepared files. Downstream reads and SQL loading must apply the recorded types explicitly, especially for decimal money and identifiers with leading zeros.
+
+#### Historical coverage and comparable periods
+
+Date conversion produced **1,236,233 populated date or timestamp fields** across 21 date columns, with 696 empty fields and no reported date-conversion errors. The empty dates consist of 406 product end dates and 290 employee end dates. Possible open-ended dimension histories remain intact.
+
+| Table and date field | First observed date | Last observed date | Populated fields |
+|:--|:--|:--|--:|
+| DimDate.FullDateAlternateKey | 2005-01-01 | 2014-12-31 | 3,652 |
+| FactInternetSales.OrderDate | 2010-12-29 | 2014-01-28 | 60,398 |
+| FactResellerSales.OrderDate | 2010-12-29 | 2013-11-29 | 60,855 |
+| FactFinance.Date | 2010-12-29 | 2013-12-28 | 39,409 |
+| FactSalesQuota.Date | 2010-12-29 | 2013-09-29 | 163 |
+| FactProductInventory.MovementDate | 2010-12-28 | 2014-06-30 | 776,286 |
+| FactCurrencyRate.Date | 2010-12-29 | 2014-02-28 | 14,264 |
+
+![Historical date coverage of the six fact tables](assets/figures/02_fact_date_coverage.png)
+
+The calendar dimension extends from 2005 through 2014, but the fact tables begin in late December 2010 and finish at different dates. A calendar date in DimDate does not imply the existence of a transaction or inventory record on that date.
+
+The two order-date ranges overlap from **2010-12-29 to 2013-11-29**. Internet sales continue until January 2014, whereas reseller sales end in November 2013. Comparing unrestricted channel totals would therefore compare different observation windows. Calendar years 2011 and 2012 are reasonable candidates for like-for-like annual comparisons, subject to checking monthly coverage and date-key integrity. Neither the completeness of those years nor the absence of gaps can be established from minimum and maximum dates alone.
+
+The common intersection of all six fact-table date bounds is **2010-12-29 to 2013-09-29**. This is a useful diagnostic boundary, not a universal reporting filter: sales quotas are period-based, finance has its own reporting periods, and inventory contains dated balances and movements. Actual-to-target comparisons will require confirming the employee and quarter keys and checking which periods are available on both sides.
+
+Shipping and due-date ranges also differ from the order-date ranges:
+
+| Sales channel | First due date | Last due date | First ship date | Last ship date |
+|:--|:--|:--|:--|:--|
+| Internet | 2011-01-10 | 2014-02-09 | 2011-01-05 | 2014-02-04 |
+| Reseller | 2011-01-10 | 2013-12-11 | 2011-01-05 | 2013-12-06 |
+
+These aggregate ranges do not establish that individual records follow a valid order–ship–due date sequence. Date-based KPIs should use the appropriate date role and validate row-level relationships.
+
+[Date coverage for all 21 date fields](reports/tables/02_date_coverage.csv)
+
+#### Preparation quality and reporting readiness
+
+| Validation | Result |
+|:--|:--|
+| Table preparation status | 21 of 21 PASS |
+| Source and prepared row counts | Equal for all 21 tables |
+| Original field profiles | Match stage 01 for all 282 source columns |
+| Retained field completeness | All 279 columns reconcile |
+| Date coverage counts | Agree with the conversion profile for all 21 date fields |
+| Invalid conversions | 0 |
+| Recorded conversion or structure issues | 0 |
+| Prepared-file publishing status | 21 of 21 published |
+
+The four stage 02 reports were cross-checked against the two stage 01 reports. Every source table and column matched its previous profile, and the reported prepared field counts reconcile exactly after excluding the three images. The prepared-file publication status is taken from the execution report; the aggregate reports do not independently verify every byte of the generated files.
+
+The next required validation is at the business-data level: candidate-key uniqueness, foreign-key coverage, date-key matching, period coverage and consistency of monetary and inventory measures. A successful type conversion is not evidence that these other checks have passed.
+
+
 ## Business questions
 
 | Reporting area | Question |
@@ -239,7 +364,7 @@ These checks establish internal consistency between the two summary files. They 
 | Currency | Can monetary amounts be reported on a consistent currency basis? |
 | KPI governance | Do SQL results and Power BI measures reconcile under equivalent filters? |
 
-### Business implications of the source inspection
+### Business implications of inspection and preparation
 
 | Observation | Reporting implication |
 |:--|:--|
@@ -252,6 +377,10 @@ These checks establish internal consistency between the two summary files. They 
 | The internet sales references are entirely blank. | Treat these as unavailable channel-specific fields rather than discarding sales records. |
 | Customer name and address attributes account for many empty values. | Retain source records while limiting the reporting model to useful analytical attributes. |
 | Currency rate records are populated. | Check exchange-rate coverage, currency direction and whether reported amounts already use a common currency before conversion. |
+| Sales channels have different last order dates. | Compare equivalent complete reporting periods rather than unrestricted channel totals. |
+| Quota dates finish earlier than reseller sales dates. | Establish compatible employee-quarter coverage before reporting target attainment; do not treat unavailable targets as zero. |
+| All 21 tables passed conversion, with 24 money columns preserving exact decimal representations. | Use the logical schema when loading SQL Server and reconcile financial formulas separately. |
+| The calendar extends beyond the observed facts. | Distinguish dates without source coverage from genuine periods with zero business activity. |
 
 The inspection defines what can be investigated. It does not yet identify the best-performing sales channel, quantify budget variance, establish stockouts or measure profitability.
 
@@ -260,13 +389,15 @@ The inspection defines what can be investigated. It does not yet identify the be
 - **Source scope:** the reports cover 21 selected AdventureWorksDW tables. They do not represent every available file in the Microsoft dataset.
 - **Record counts:** totals include records from fact and dimension tables at different levels of detail. Sales line counts are not distinct orders; dimension row counts may include historical versions and records without sales.
 - **Empty fields:** a blank or whitespace-only raw CSV value is counted as empty. This is not a SQL nullability inventory, nor does the inspection identify every possible missing-value marker or invalid value.
-- **Completeness and validity:** populated fields can still contain invalid dates, duplicate keys, orphan references, extreme values or inconsistent amounts. Column-level SQL type names are taken from the installation script; successful parsing does not prove that the values conform to those types.
+- **Completeness and validity:** stage 02 found no invalid nonblank conversions under the implemented rules. Populated values can still contain duplicate keys, orphan references, out-of-range business values or inconsistent amounts and date sequences. The conversion check does not validate every SQL constraint, text length or numerical business rule.
+- **Prepared representations:** money is written as exact four-decimal text and identifiers retain their text form. Gzip CSV files have no intrinsic type schema; the conversion profile must guide downstream parsing. Three binary image columns are excluded, not source records.
+- **Preparation reconciliation:** the reports match row and empty-field counts with stage 01; this is profile-level reconciliation rather than an independent byte-level or value-by-value audit of the published files.
 - **Sales and profit:** `SalesAmount` and `TotalProductCost` are candidate measures. Revenue definitions, discounts, monetary units and the correct currency basis must be validated before publishing totals. Gross margin is calculated from aggregate profit and aggregate sales, not from an unweighted mean of individual line margins.
 - **Order grain:** use the validated sales-order and line identifiers; when unifying channels, retain the channel identifier so orders are not accidentally merged.
 - **Quota grain:** compare employee-period targets with reseller sales aggregated to the same period. Do not compare all internet and reseller sales directly with employee quotas.
 - **Financial data:** use the correct account, scenario, organization, reporting period and currency before comparing amounts. Finance and sales fact values are not automatically additive.
 - **Inventory:** `UnitsIn` and `UnitsOut` are movement quantities, while `UnitsBalance` is a balance. Balances should not be summed across dates. Date coverage, product-date uniqueness and balance consistency require further inspection.
-- **Historical coverage:** the first-stage reports contain field counts, not data ranges. They do not establish the first or last dates, whether periods overlap, or whether complete calendar years are available.
+- **Historical coverage:** stage 02 reports valid minimum and maximum dates, but not continuous daily or monthly coverage. Different fact grains, unequal end dates, incomplete boundary years and missing periods must be accounted for before comparing performance.
 - **Sample data:** AdventureWorks is a fictional business. This project demonstrates a reporting and analysis workflow rather than making claims about a real company's performance.
 
 ## Dataset
@@ -314,6 +445,8 @@ The fact tables keep their own grain and share compatible dimensions. Relationsh
 |:--|:--|:--|:--|
 | `scripts/01_inspect_dataset.py` | CSV structure, declared column types, row counts, raw-field completeness | CSV source files and `instawdbdw.sql` | Two CSV summaries |
 | `scripts/01_plot_dataset_summary.py` | Reading profile reports and presenting coverage and completeness | Stage 01 CSV summaries | Three PNG figures |
+| `scripts/02_prepare_source_tables.py` | Data types, date parsing, precise decimal conversion, chunk processing and profile reconciliation | Raw source and stage 01 reports | 21 compressed tables and four CSV reports |
+| `scripts/02_plot_preparation_results.py` | Schema profiling, storage comparison and temporal coverage | Stage 01 and stage 02 reports | Three PNG figures |
 
 ### Stage 01 — Data understanding output files
 
@@ -330,12 +463,31 @@ The fact tables keep their own grain and share compatible dimensions. Relationsh
 | [01_empty_field_concentration.png](assets/figures/01_empty_field_concentration.png) | Identify where empty fields are concentrated |
 | [01_product_attribute_completeness.png](assets/figures/01_product_attribute_completeness.png) | Compare selected missing product attributes |
 
+### Stage 02 — Data preparation output files
+
+| Output | Contents |
+|:--|:--|
+| [02_preparation_summary.csv](reports/tables/02_preparation_summary.csv) | Source and prepared counts, image exclusions, file size, validation and publication status |
+| [02_conversion_profile.csv](reports/tables/02_conversion_profile.csv) | Source and logical prepared types, per-column missing and populated counts, conversion results |
+| [02_conversion_issues.csv](reports/tables/02_conversion_issues.csv) | Conversion, structural and reconciliation issues; header-only in the completed run |
+| [02_date_coverage.csv](reports/tables/02_date_coverage.csv) | Minimum and maximum valid dates and field coverage for 21 date attributes |
+
+The 21 prepared `*.csv.gz` files are written to `data/processed/` but are not committed. See [Stage 02 preparation notes](docs/02_data_preparation.md) for conversion policies.
+
+### Stage 02 — Figures
+
+| Figure | Purpose |
+|:--|:--|
+| [02_storage_reduction.png](assets/figures/02_storage_reduction.png) | Compare source and prepared file volume |
+| [02_prepared_data_types.png](assets/figures/02_prepared_data_types.png) | Show the logical type distribution of the 279 retained columns |
+| [02_fact_date_coverage.png](assets/figures/02_fact_date_coverage.png) | Compare the six fact-table date bounds and show their common intersection |
+
 ### Implementation status
 
 | Stage | Activity | Status |
 |:--|:--|:--|
 | 01 | Source inspection and profile reporting | Complete |
-| 02 | Prepare source tables and convert types | Planned |
+| 02 | Prepare source tables and convert types | Complete |
 | 03 | Check business keys, relationships and data quality | Planned |
 | 04–07 | Build reporting dimensions, facts and SQL views | Planned |
 | 08–13 | Sales KPIs, trends, product, customer and channel analysis | Planned |
@@ -356,20 +508,24 @@ Open the project in PyCharm. Select the Python interpreter and install the depen
 
 Open `scripts/01_inspect_dataset.py` and select **Run**. The script prints progress for each of the 21 tables and saves the two summary files to `reports/tables/`. It does not need a database connection and does not change the original source files.
 
-### 4. Generate the figures
+### 4. Prepare the source tables
 
-Run `scripts/01_plot_dataset_summary.py` in PyCharm after the first-stage CSV reports are available. The plotting script reads the reports and exports three PNG figures to `assets/figures/`. It does not require the original data or a SQL Server connection.
+Run `scripts/02_prepare_source_tables.py` in PyCharm. This reads the original source files and stage 01 reports, validates schema and field counts, prepares the output in chunks and publishes all 21 compressed tables only after the preparation checks succeed. Check the four stage 02 reports in `reports/tables/`. The `published` flag must be true before using the prepared data.
+
+### 5. Generate the figures
+
+Run `scripts/01_plot_dataset_summary.py` and `scripts/02_plot_preparation_results.py` in PyCharm after their CSV reports are available. Each exports three PNG figures to `assets/figures/` and does not require the original data or a SQL Server connection.
 
 ## Repository structure
 
 | Folder | Contents |
 |:--|:--|
 | `dataset/` | Original warehouse CSV files and SQL definitions, downloaded separately |
-| `data/processed/` | Prepared reporting datasets |
+| `data/processed/` | 21 compressed prepared data tables (local only) |
 | `scripts/` | Numbered Python inspection, preparation and plotting scripts |
 | `sql/` | SQL Server reporting views and analysis queries |
 | `reports/tables/` | Exported CSV summaries and analysis reports |
-| `assets/figures/` | Generated figures and future dashboard screenshots |
+| `assets/figures/` | Six generated stage 01–02 figures and future dashboard screenshots |
 | `docs/` | KPI definitions and data-model documentation |
 | `powerbi/` | Semantic model, DAX measures and dashboard files |
 
