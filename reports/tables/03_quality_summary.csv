@@ -1,0 +1,2 @@
+tables_checked,rows_checked,columns_checked,empty_fields,extra_duplicate_records,reporting_keys_checked,business_grains_checked,relationships_checked,orphan_relationship_occurrences,required_blank_relationship_occurrences,relationships_with_fanout,rules_checked,checks_total,checks_passed,checks_failed,checks_for_review,checks_skipped,overall_status
+21,976065,279,192230,0,21,2,39,0,0,0,238,342,338,2,2,0,FAIL

@@ -1,0 +1,24 @@
+table,key_type,columns,severity,rows,blank_key_rows,complete_key_rows,distinct_complete_keys,duplicate_key_rows,extra_duplicate_key_rows,status
+DimDate,REPORTING_KEY,DateKey,ERROR,3652,0,3652,3652,0,0,PASS
+DimProduct,REPORTING_KEY,ProductKey,ERROR,606,0,606,606,0,0,PASS
+DimProductCategory,REPORTING_KEY,ProductCategoryKey,ERROR,4,0,4,4,0,0,PASS
+DimProductSubcategory,REPORTING_KEY,ProductSubcategoryKey,ERROR,37,0,37,37,0,0,PASS
+DimCustomer,REPORTING_KEY,CustomerKey,ERROR,18484,0,18484,18484,0,0,PASS
+DimGeography,REPORTING_KEY,GeographyKey,ERROR,655,0,655,655,0,0,PASS
+DimReseller,REPORTING_KEY,ResellerKey,ERROR,701,0,701,701,0,0,PASS
+DimEmployee,REPORTING_KEY,EmployeeKey,ERROR,296,0,296,296,0,0,PASS
+DimSalesTerritory,REPORTING_KEY,SalesTerritoryKey,ERROR,11,0,11,11,0,0,PASS
+DimPromotion,REPORTING_KEY,PromotionKey,ERROR,16,0,16,16,0,0,PASS
+DimCurrency,REPORTING_KEY,CurrencyKey,ERROR,105,0,105,105,0,0,PASS
+DimAccount,REPORTING_KEY,AccountKey,ERROR,99,0,99,99,0,0,PASS
+DimOrganization,REPORTING_KEY,OrganizationKey,ERROR,14,0,14,14,0,0,PASS
+DimDepartmentGroup,REPORTING_KEY,DepartmentGroupKey,ERROR,7,0,7,7,0,0,PASS
+DimScenario,REPORTING_KEY,ScenarioKey,ERROR,3,0,3,3,0,0,PASS
+FactInternetSales,REPORTING_KEY,SalesOrderNumber + SalesOrderLineNumber,ERROR,60398,0,60398,60398,0,0,PASS
+FactResellerSales,REPORTING_KEY,SalesOrderNumber + SalesOrderLineNumber,ERROR,60855,0,60855,60855,0,0,PASS
+FactFinance,REPORTING_KEY,FinanceKey,ERROR,39409,0,39409,39409,0,0,PASS
+FactFinance,BUSINESS_GRAIN,DateKey + OrganizationKey + DepartmentGroupKey + ScenarioKey + AccountKey,REVIEW,39409,0,39409,39409,0,0,PASS
+FactSalesQuota,REPORTING_KEY,SalesQuotaKey,ERROR,163,0,163,163,0,0,PASS
+FactSalesQuota,BUSINESS_GRAIN,EmployeeKey + CalendarYear + CalendarQuarter,REVIEW,163,0,163,153,20,10,REVIEW
+FactProductInventory,REPORTING_KEY,ProductKey + DateKey,ERROR,776286,0,776286,776286,0,0,PASS
+FactCurrencyRate,REPORTING_KEY,CurrencyKey + DateKey,ERROR,14264,0,14264,14264,0,0,PASS

@@ -1,0 +1,239 @@
+table,rule,severity,rows,checked_rows,skipped_rows,violations,status,description
+DimDate,TYPE:DateKey,ERROR,3652,3652,0,0,PASS,Canonical prepared int values
+DimDate,TYPE:FullDateAlternateKey,ERROR,3652,3652,0,0,PASS,Canonical prepared date values
+DimDate,TYPE:DayNumberOfWeek,ERROR,3652,3652,0,0,PASS,Canonical prepared tinyint values
+DimDate,TYPE:DayNumberOfMonth,ERROR,3652,3652,0,0,PASS,Canonical prepared tinyint values
+DimDate,TYPE:DayNumberOfYear,ERROR,3652,3652,0,0,PASS,Canonical prepared smallint values
+DimDate,TYPE:WeekNumberOfYear,ERROR,3652,3652,0,0,PASS,Canonical prepared tinyint values
+DimDate,TYPE:MonthNumberOfYear,ERROR,3652,3652,0,0,PASS,Canonical prepared tinyint values
+DimDate,TYPE:CalendarQuarter,ERROR,3652,3652,0,0,PASS,Canonical prepared tinyint values
+DimDate,TYPE:CalendarYear,ERROR,3652,3652,0,0,PASS,Canonical prepared smallint values
+DimDate,TYPE:CalendarSemester,ERROR,3652,3652,0,0,PASS,Canonical prepared tinyint values
+DimDate,TYPE:FiscalQuarter,ERROR,3652,3652,0,0,PASS,Canonical prepared tinyint values
+DimDate,TYPE:FiscalYear,ERROR,3652,3652,0,0,PASS,Canonical prepared smallint values
+DimDate,TYPE:FiscalSemester,ERROR,3652,3652,0,0,PASS,Canonical prepared tinyint values
+DimDate,REQUIRED_ANALYTICAL_FIELDS,ERROR,3652,3652,0,0,PASS,Rows with blank required dates or analytical values: FullDateAlternateKey
+DimDate,DATE_KEY:DateKey=FullDateAlternateKey,ERROR,3652,3652,0,0,PASS,Date key agrees with the calendar date
+DimProduct,TYPE:ProductKey,ERROR,606,606,0,0,PASS,Canonical prepared int values
+DimProduct,TYPE:ProductSubcategoryKey,ERROR,606,397,209,0,PASS,Canonical prepared int values
+DimProduct,TYPE:StandardCost,ERROR,606,395,211,0,PASS,Canonical prepared money values
+DimProduct,TYPE:FinishedGoodsFlag,ERROR,606,606,0,0,PASS,Canonical prepared bit values
+DimProduct,TYPE:SafetyStockLevel,ERROR,606,606,0,0,PASS,Canonical prepared smallint values
+DimProduct,TYPE:ReorderPoint,ERROR,606,606,0,0,PASS,Canonical prepared smallint values
+DimProduct,TYPE:ListPrice,ERROR,606,395,211,0,PASS,Canonical prepared money values
+DimProduct,TYPE:Weight,ERROR,606,282,324,0,PASS,Canonical prepared float values
+DimProduct,TYPE:DaysToManufacture,ERROR,606,606,0,0,PASS,Canonical prepared int values
+DimProduct,TYPE:DealerPrice,ERROR,606,395,211,0,PASS,Canonical prepared money values
+DimProduct,TYPE:StartDate,ERROR,606,606,0,0,PASS,Canonical prepared datetime values
+DimProduct,TYPE:EndDate,ERROR,606,200,406,0,PASS,Canonical prepared datetime values
+DimProduct,StartDate <= EndDate,ERROR,606,200,406,200,FAIL,Calendar/chronological ordering
+DimProduct,RANGE:StandardCost,REVIEW,606,395,211,0,PASS,Expected range >= 0
+DimProduct,RANGE:ListPrice,REVIEW,606,395,211,0,PASS,Expected range >= 0
+DimProduct,RANGE:DealerPrice,REVIEW,606,395,211,0,PASS,Expected range >= 0
+DimProduct,RANGE:SafetyStockLevel,REVIEW,606,606,0,0,PASS,Expected range >= 0
+DimProduct,RANGE:ReorderPoint,REVIEW,606,606,0,0,PASS,Expected range >= 0
+DimProduct,RANGE:Weight,REVIEW,606,282,324,0,PASS,Expected range >= 0
+DimProduct,RANGE:DaysToManufacture,REVIEW,606,606,0,0,PASS,Expected range >= 0
+DimProductCategory,TYPE:ProductCategoryKey,ERROR,4,4,0,0,PASS,Canonical prepared int values
+DimProductCategory,TYPE:ProductCategoryAlternateKey,ERROR,4,4,0,0,PASS,Canonical prepared int values
+DimProductSubcategory,TYPE:ProductSubcategoryKey,ERROR,37,37,0,0,PASS,Canonical prepared int values
+DimProductSubcategory,TYPE:ProductSubcategoryAlternateKey,ERROR,37,37,0,0,PASS,Canonical prepared int values
+DimProductSubcategory,TYPE:ProductCategoryKey,ERROR,37,37,0,0,PASS,Canonical prepared int values
+DimCustomer,TYPE:CustomerKey,ERROR,18484,18484,0,0,PASS,Canonical prepared int values
+DimCustomer,TYPE:GeographyKey,ERROR,18484,18484,0,0,PASS,Canonical prepared int values
+DimCustomer,TYPE:NameStyle,ERROR,18484,18484,0,0,PASS,Canonical prepared bit values
+DimCustomer,TYPE:BirthDate,ERROR,18484,18484,0,0,PASS,Canonical prepared date values
+DimCustomer,TYPE:YearlyIncome,ERROR,18484,18484,0,0,PASS,Canonical prepared money values
+DimCustomer,TYPE:TotalChildren,ERROR,18484,18484,0,0,PASS,Canonical prepared tinyint values
+DimCustomer,TYPE:NumberChildrenAtHome,ERROR,18484,18484,0,0,PASS,Canonical prepared tinyint values
+DimCustomer,TYPE:NumberCarsOwned,ERROR,18484,18484,0,0,PASS,Canonical prepared tinyint values
+DimCustomer,TYPE:DateFirstPurchase,ERROR,18484,18484,0,0,PASS,Canonical prepared date values
+DimCustomer,BirthDate <= DateFirstPurchase,REVIEW,18484,18484,0,0,PASS,Calendar/chronological ordering
+DimGeography,TYPE:GeographyKey,ERROR,655,655,0,0,PASS,Canonical prepared int values
+DimGeography,TYPE:SalesTerritoryKey,ERROR,655,655,0,0,PASS,Canonical prepared int values
+DimReseller,TYPE:ResellerKey,ERROR,701,701,0,0,PASS,Canonical prepared int values
+DimReseller,TYPE:GeographyKey,ERROR,701,701,0,0,PASS,Canonical prepared int values
+DimReseller,TYPE:NumberEmployees,ERROR,701,701,0,0,PASS,Canonical prepared int values
+DimReseller,TYPE:OrderMonth,ERROR,701,635,66,0,PASS,Canonical prepared tinyint values
+DimReseller,TYPE:FirstOrderYear,ERROR,701,635,66,0,PASS,Canonical prepared int values
+DimReseller,TYPE:LastOrderYear,ERROR,701,635,66,0,PASS,Canonical prepared int values
+DimReseller,TYPE:AnnualSales,ERROR,701,701,0,0,PASS,Canonical prepared money values
+DimReseller,TYPE:MinPaymentType,ERROR,701,569,132,0,PASS,Canonical prepared tinyint values
+DimReseller,TYPE:MinPaymentAmount,ERROR,701,191,510,0,PASS,Canonical prepared money values
+DimReseller,TYPE:AnnualRevenue,ERROR,701,701,0,0,PASS,Canonical prepared money values
+DimReseller,TYPE:YearOpened,ERROR,701,701,0,0,PASS,Canonical prepared int values
+DimEmployee,TYPE:EmployeeKey,ERROR,296,296,0,0,PASS,Canonical prepared int values
+DimEmployee,TYPE:ParentEmployeeKey,ERROR,296,295,1,0,PASS,Canonical prepared int values
+DimEmployee,TYPE:SalesTerritoryKey,ERROR,296,296,0,0,PASS,Canonical prepared int values
+DimEmployee,TYPE:NameStyle,ERROR,296,296,0,0,PASS,Canonical prepared bit values
+DimEmployee,TYPE:HireDate,ERROR,296,296,0,0,PASS,Canonical prepared date values
+DimEmployee,TYPE:BirthDate,ERROR,296,296,0,0,PASS,Canonical prepared date values
+DimEmployee,TYPE:SalariedFlag,ERROR,296,296,0,0,PASS,Canonical prepared bit values
+DimEmployee,TYPE:PayFrequency,ERROR,296,296,0,0,PASS,Canonical prepared tinyint values
+DimEmployee,TYPE:BaseRate,ERROR,296,296,0,0,PASS,Canonical prepared money values
+DimEmployee,TYPE:VacationHours,ERROR,296,296,0,0,PASS,Canonical prepared smallint values
+DimEmployee,TYPE:SickLeaveHours,ERROR,296,296,0,0,PASS,Canonical prepared smallint values
+DimEmployee,TYPE:CurrentFlag,ERROR,296,296,0,0,PASS,Canonical prepared bit values
+DimEmployee,TYPE:SalesPersonFlag,ERROR,296,296,0,0,PASS,Canonical prepared bit values
+DimEmployee,TYPE:StartDate,ERROR,296,296,0,0,PASS,Canonical prepared date values
+DimEmployee,TYPE:EndDate,ERROR,296,6,290,0,PASS,Canonical prepared date values
+DimEmployee,StartDate <= EndDate,ERROR,296,6,290,0,PASS,Calendar/chronological ordering
+DimEmployee,HIERARCHY_CYCLE,ERROR,296,296,0,0,PASS,"Rows belonging to a cycle, including self-parent links; blank roots allowed"
+DimEmployee,BirthDate <= HireDate,REVIEW,296,296,0,0,PASS,Calendar/chronological ordering
+DimSalesTerritory,TYPE:SalesTerritoryKey,ERROR,11,11,0,0,PASS,Canonical prepared int values
+DimSalesTerritory,TYPE:SalesTerritoryAlternateKey,ERROR,11,11,0,0,PASS,Canonical prepared int values
+DimPromotion,TYPE:PromotionKey,ERROR,16,16,0,0,PASS,Canonical prepared int values
+DimPromotion,TYPE:PromotionAlternateKey,ERROR,16,16,0,0,PASS,Canonical prepared int values
+DimPromotion,TYPE:DiscountPct,ERROR,16,16,0,0,PASS,Canonical prepared float values
+DimPromotion,TYPE:StartDate,ERROR,16,16,0,0,PASS,Canonical prepared datetime values
+DimPromotion,TYPE:EndDate,ERROR,16,16,0,0,PASS,Canonical prepared datetime values
+DimPromotion,TYPE:MinQty,ERROR,16,16,0,0,PASS,Canonical prepared int values
+DimPromotion,TYPE:MaxQty,ERROR,16,4,12,0,PASS,Canonical prepared int values
+DimPromotion,StartDate <= EndDate,ERROR,16,16,0,0,PASS,Calendar/chronological ordering
+DimPromotion,RANGE:DiscountPct,REVIEW,16,16,0,0,PASS,Expected range >= 0 <= 1
+DimCurrency,TYPE:CurrencyKey,ERROR,105,105,0,0,PASS,Canonical prepared int values
+DimAccount,TYPE:AccountKey,ERROR,99,99,0,0,PASS,Canonical prepared int values
+DimAccount,TYPE:ParentAccountKey,ERROR,99,96,3,0,PASS,Canonical prepared int values
+DimAccount,TYPE:AccountCodeAlternateKey,ERROR,99,99,0,0,PASS,Canonical prepared int values
+DimAccount,TYPE:ParentAccountCodeAlternateKey,ERROR,99,96,3,0,PASS,Canonical prepared int values
+DimAccount,HIERARCHY_CYCLE,ERROR,99,99,0,0,PASS,"Rows belonging to a cycle, including self-parent links; blank roots allowed"
+DimOrganization,TYPE:OrganizationKey,ERROR,14,14,0,0,PASS,Canonical prepared int values
+DimOrganization,TYPE:ParentOrganizationKey,ERROR,14,13,1,0,PASS,Canonical prepared int values
+DimOrganization,TYPE:CurrencyKey,ERROR,14,14,0,0,PASS,Canonical prepared int values
+DimOrganization,HIERARCHY_CYCLE,ERROR,14,14,0,0,PASS,"Rows belonging to a cycle, including self-parent links; blank roots allowed"
+DimDepartmentGroup,TYPE:DepartmentGroupKey,ERROR,7,7,0,0,PASS,Canonical prepared int values
+DimDepartmentGroup,TYPE:ParentDepartmentGroupKey,ERROR,7,6,1,0,PASS,Canonical prepared int values
+DimDepartmentGroup,HIERARCHY_CYCLE,ERROR,7,7,0,0,PASS,"Rows belonging to a cycle, including self-parent links; blank roots allowed"
+DimScenario,TYPE:ScenarioKey,ERROR,3,3,0,0,PASS,Canonical prepared int values
+FactInternetSales,TYPE:ProductKey,ERROR,60398,60398,0,0,PASS,Canonical prepared int values
+FactInternetSales,TYPE:OrderDateKey,ERROR,60398,60398,0,0,PASS,Canonical prepared int values
+FactInternetSales,TYPE:DueDateKey,ERROR,60398,60398,0,0,PASS,Canonical prepared int values
+FactInternetSales,TYPE:ShipDateKey,ERROR,60398,60398,0,0,PASS,Canonical prepared int values
+FactInternetSales,TYPE:CustomerKey,ERROR,60398,60398,0,0,PASS,Canonical prepared int values
+FactInternetSales,TYPE:PromotionKey,ERROR,60398,60398,0,0,PASS,Canonical prepared int values
+FactInternetSales,TYPE:CurrencyKey,ERROR,60398,60398,0,0,PASS,Canonical prepared int values
+FactInternetSales,TYPE:SalesTerritoryKey,ERROR,60398,60398,0,0,PASS,Canonical prepared int values
+FactInternetSales,TYPE:SalesOrderLineNumber,ERROR,60398,60398,0,0,PASS,Canonical prepared tinyint values
+FactInternetSales,TYPE:RevisionNumber,ERROR,60398,60398,0,0,PASS,Canonical prepared tinyint values
+FactInternetSales,TYPE:OrderQuantity,ERROR,60398,60398,0,0,PASS,Canonical prepared smallint values
+FactInternetSales,TYPE:UnitPrice,ERROR,60398,60398,0,0,PASS,Canonical prepared money values
+FactInternetSales,TYPE:ExtendedAmount,ERROR,60398,60398,0,0,PASS,Canonical prepared money values
+FactInternetSales,TYPE:UnitPriceDiscountPct,ERROR,60398,60398,0,0,PASS,Canonical prepared float values
+FactInternetSales,TYPE:DiscountAmount,ERROR,60398,60398,0,0,PASS,Canonical prepared float values
+FactInternetSales,TYPE:ProductStandardCost,ERROR,60398,60398,0,0,PASS,Canonical prepared money values
+FactInternetSales,TYPE:TotalProductCost,ERROR,60398,60398,0,0,PASS,Canonical prepared money values
+FactInternetSales,TYPE:SalesAmount,ERROR,60398,60398,0,0,PASS,Canonical prepared money values
+FactInternetSales,TYPE:TaxAmt,ERROR,60398,60398,0,0,PASS,Canonical prepared money values
+FactInternetSales,TYPE:Freight,ERROR,60398,60398,0,0,PASS,Canonical prepared money values
+FactInternetSales,TYPE:OrderDate,ERROR,60398,60398,0,0,PASS,Canonical prepared datetime values
+FactInternetSales,TYPE:DueDate,ERROR,60398,60398,0,0,PASS,Canonical prepared datetime values
+FactInternetSales,TYPE:ShipDate,ERROR,60398,60398,0,0,PASS,Canonical prepared datetime values
+FactInternetSales,REQUIRED_ANALYTICAL_FIELDS,ERROR,60398,60398,0,0,PASS,"Rows with blank required dates or analytical values: DiscountAmount, DueDate, ExtendedAmount, Freight, OrderDate, OrderQuantity, ProductStandardCost, SalesAmount, ShipDate, TaxAmt, TotalProductCost, UnitPrice, UnitPriceDiscountPct"
+FactInternetSales,DATE_KEY:OrderDateKey=OrderDate,ERROR,60398,60398,0,0,PASS,Date key agrees with the calendar date
+FactInternetSales,DATE_KEY:DueDateKey=DueDate,ERROR,60398,60398,0,0,PASS,Date key agrees with the calendar date
+FactInternetSales,DATE_KEY:ShipDateKey=ShipDate,ERROR,60398,60398,0,0,PASS,Date key agrees with the calendar date
+FactInternetSales,OrderDate <= DueDate,ERROR,60398,60398,0,0,PASS,Calendar/chronological ordering
+FactInternetSales,OrderDate <= ShipDate,ERROR,60398,60398,0,0,PASS,Calendar/chronological ordering
+FactInternetSales,ShipDate <= DueDate,REVIEW,60398,60398,0,0,PASS,Calendar/chronological ordering
+FactInternetSales,RANGE:OrderQuantity,REVIEW,60398,60398,0,0,PASS,Expected range > 0
+FactInternetSales,RANGE:UnitPriceDiscountPct,REVIEW,60398,60398,0,0,PASS,Expected range >= 0 <= 1
+FactInternetSales,RANGE:UnitPrice,REVIEW,60398,60398,0,0,PASS,Expected range >= 0
+FactInternetSales,RANGE:ExtendedAmount,REVIEW,60398,60398,0,0,PASS,Expected range >= 0
+FactInternetSales,RANGE:DiscountAmount,REVIEW,60398,60398,0,0,PASS,Expected range >= 0
+FactInternetSales,RANGE:ProductStandardCost,REVIEW,60398,60398,0,0,PASS,Expected range >= 0
+FactInternetSales,RANGE:TotalProductCost,REVIEW,60398,60398,0,0,PASS,Expected range >= 0
+FactInternetSales,RANGE:SalesAmount,REVIEW,60398,60398,0,0,PASS,Expected range >= 0
+FactInternetSales,RANGE:TaxAmt,REVIEW,60398,60398,0,0,PASS,Expected range >= 0
+FactInternetSales,RANGE:Freight,REVIEW,60398,60398,0,0,PASS,Expected range >= 0
+FactInternetSales,ExtendedAmount = OrderQuantity * UnitPrice,ERROR,60398,60398,0,0,PASS,Absolute residual must be <= 0.0001
+FactInternetSales,SalesAmount = ExtendedAmount - DiscountAmount,ERROR,60398,60398,0,0,PASS,Absolute residual must be <= 0.0001
+FactInternetSales,TotalProductCost = OrderQuantity * ProductStandardCost,ERROR,60398,60398,0,0,PASS,Absolute residual must be <= 0.0001
+FactInternetSales,DiscountAmount = ExtendedAmount * UnitPriceDiscountPct,REVIEW,60398,60398,0,0,PASS,Absolute residual must be <= 0.01
+FactResellerSales,TYPE:ProductKey,ERROR,60855,60855,0,0,PASS,Canonical prepared int values
+FactResellerSales,TYPE:OrderDateKey,ERROR,60855,60855,0,0,PASS,Canonical prepared int values
+FactResellerSales,TYPE:DueDateKey,ERROR,60855,60855,0,0,PASS,Canonical prepared int values
+FactResellerSales,TYPE:ShipDateKey,ERROR,60855,60855,0,0,PASS,Canonical prepared int values
+FactResellerSales,TYPE:ResellerKey,ERROR,60855,60855,0,0,PASS,Canonical prepared int values
+FactResellerSales,TYPE:EmployeeKey,ERROR,60855,60855,0,0,PASS,Canonical prepared int values
+FactResellerSales,TYPE:PromotionKey,ERROR,60855,60855,0,0,PASS,Canonical prepared int values
+FactResellerSales,TYPE:CurrencyKey,ERROR,60855,60855,0,0,PASS,Canonical prepared int values
+FactResellerSales,TYPE:SalesTerritoryKey,ERROR,60855,60855,0,0,PASS,Canonical prepared int values
+FactResellerSales,TYPE:SalesOrderLineNumber,ERROR,60855,60855,0,0,PASS,Canonical prepared tinyint values
+FactResellerSales,TYPE:RevisionNumber,ERROR,60855,60855,0,0,PASS,Canonical prepared tinyint values
+FactResellerSales,TYPE:OrderQuantity,ERROR,60855,60855,0,0,PASS,Canonical prepared smallint values
+FactResellerSales,TYPE:UnitPrice,ERROR,60855,60855,0,0,PASS,Canonical prepared money values
+FactResellerSales,TYPE:ExtendedAmount,ERROR,60855,60855,0,0,PASS,Canonical prepared money values
+FactResellerSales,TYPE:UnitPriceDiscountPct,ERROR,60855,60855,0,0,PASS,Canonical prepared float values
+FactResellerSales,TYPE:DiscountAmount,ERROR,60855,60855,0,0,PASS,Canonical prepared float values
+FactResellerSales,TYPE:ProductStandardCost,ERROR,60855,60855,0,0,PASS,Canonical prepared money values
+FactResellerSales,TYPE:TotalProductCost,ERROR,60855,60855,0,0,PASS,Canonical prepared money values
+FactResellerSales,TYPE:SalesAmount,ERROR,60855,60855,0,0,PASS,Canonical prepared money values
+FactResellerSales,TYPE:TaxAmt,ERROR,60855,60855,0,0,PASS,Canonical prepared money values
+FactResellerSales,TYPE:Freight,ERROR,60855,60855,0,0,PASS,Canonical prepared money values
+FactResellerSales,TYPE:OrderDate,ERROR,60855,60855,0,0,PASS,Canonical prepared datetime values
+FactResellerSales,TYPE:DueDate,ERROR,60855,60855,0,0,PASS,Canonical prepared datetime values
+FactResellerSales,TYPE:ShipDate,ERROR,60855,60855,0,0,PASS,Canonical prepared datetime values
+FactResellerSales,REQUIRED_ANALYTICAL_FIELDS,ERROR,60855,60855,0,0,PASS,"Rows with blank required dates or analytical values: DiscountAmount, DueDate, ExtendedAmount, Freight, OrderDate, OrderQuantity, ProductStandardCost, SalesAmount, ShipDate, TaxAmt, TotalProductCost, UnitPrice, UnitPriceDiscountPct"
+FactResellerSales,DATE_KEY:OrderDateKey=OrderDate,ERROR,60855,60855,0,0,PASS,Date key agrees with the calendar date
+FactResellerSales,DATE_KEY:DueDateKey=DueDate,ERROR,60855,60855,0,0,PASS,Date key agrees with the calendar date
+FactResellerSales,DATE_KEY:ShipDateKey=ShipDate,ERROR,60855,60855,0,0,PASS,Date key agrees with the calendar date
+FactResellerSales,OrderDate <= DueDate,ERROR,60855,60855,0,0,PASS,Calendar/chronological ordering
+FactResellerSales,OrderDate <= ShipDate,ERROR,60855,60855,0,0,PASS,Calendar/chronological ordering
+FactResellerSales,ShipDate <= DueDate,REVIEW,60855,60855,0,0,PASS,Calendar/chronological ordering
+FactResellerSales,RANGE:OrderQuantity,REVIEW,60855,60855,0,0,PASS,Expected range > 0
+FactResellerSales,RANGE:UnitPriceDiscountPct,REVIEW,60855,60855,0,0,PASS,Expected range >= 0 <= 1
+FactResellerSales,RANGE:UnitPrice,REVIEW,60855,60855,0,0,PASS,Expected range >= 0
+FactResellerSales,RANGE:ExtendedAmount,REVIEW,60855,60855,0,0,PASS,Expected range >= 0
+FactResellerSales,RANGE:DiscountAmount,REVIEW,60855,60855,0,0,PASS,Expected range >= 0
+FactResellerSales,RANGE:ProductStandardCost,REVIEW,60855,60855,0,0,PASS,Expected range >= 0
+FactResellerSales,RANGE:TotalProductCost,REVIEW,60855,60855,0,0,PASS,Expected range >= 0
+FactResellerSales,RANGE:SalesAmount,REVIEW,60855,60855,0,0,PASS,Expected range >= 0
+FactResellerSales,RANGE:TaxAmt,REVIEW,60855,60855,0,0,PASS,Expected range >= 0
+FactResellerSales,RANGE:Freight,REVIEW,60855,60855,0,0,PASS,Expected range >= 0
+FactResellerSales,ExtendedAmount = OrderQuantity * UnitPrice,ERROR,60855,60855,0,0,PASS,Absolute residual must be <= 0.0001
+FactResellerSales,SalesAmount = ExtendedAmount - DiscountAmount,ERROR,60855,60855,0,0,PASS,Absolute residual must be <= 0.0001
+FactResellerSales,TotalProductCost = OrderQuantity * ProductStandardCost,ERROR,60855,60855,0,0,PASS,Absolute residual must be <= 0.0001
+FactResellerSales,DiscountAmount = ExtendedAmount * UnitPriceDiscountPct,REVIEW,60855,60855,0,0,PASS,Absolute residual must be <= 0.01
+FactFinance,TYPE:FinanceKey,ERROR,39409,39409,0,0,PASS,Canonical prepared int values
+FactFinance,TYPE:DateKey,ERROR,39409,39409,0,0,PASS,Canonical prepared int values
+FactFinance,TYPE:OrganizationKey,ERROR,39409,39409,0,0,PASS,Canonical prepared int values
+FactFinance,TYPE:DepartmentGroupKey,ERROR,39409,39409,0,0,PASS,Canonical prepared int values
+FactFinance,TYPE:ScenarioKey,ERROR,39409,39409,0,0,PASS,Canonical prepared int values
+FactFinance,TYPE:AccountKey,ERROR,39409,39409,0,0,PASS,Canonical prepared int values
+FactFinance,TYPE:Amount,ERROR,39409,39409,0,0,PASS,Canonical prepared float values
+FactFinance,TYPE:Date,ERROR,39409,39409,0,0,PASS,Canonical prepared datetime values
+FactFinance,REQUIRED_ANALYTICAL_FIELDS,ERROR,39409,39409,0,0,PASS,"Rows with blank required dates or analytical values: Amount, Date"
+FactFinance,DATE_KEY:DateKey=Date,ERROR,39409,39409,0,0,PASS,Date key agrees with the calendar date
+FactSalesQuota,TYPE:SalesQuotaKey,ERROR,163,163,0,0,PASS,Canonical prepared int values
+FactSalesQuota,TYPE:EmployeeKey,ERROR,163,163,0,0,PASS,Canonical prepared int values
+FactSalesQuota,TYPE:DateKey,ERROR,163,163,0,0,PASS,Canonical prepared int values
+FactSalesQuota,TYPE:CalendarYear,ERROR,163,163,0,0,PASS,Canonical prepared smallint values
+FactSalesQuota,TYPE:CalendarQuarter,ERROR,163,163,0,0,PASS,Canonical prepared tinyint values
+FactSalesQuota,TYPE:SalesAmountQuota,ERROR,163,163,0,0,PASS,Canonical prepared money values
+FactSalesQuota,TYPE:Date,ERROR,163,163,0,0,PASS,Canonical prepared datetime values
+FactSalesQuota,REQUIRED_ANALYTICAL_FIELDS,ERROR,163,163,0,0,PASS,"Rows with blank required dates or analytical values: CalendarQuarter, CalendarYear, Date, SalesAmountQuota"
+FactSalesQuota,DATE_KEY:DateKey=Date,ERROR,163,163,0,0,PASS,Date key agrees with the calendar date
+FactSalesQuota,RANGE:SalesAmountQuota,REVIEW,163,163,0,0,PASS,Expected range >= 0
+FactSalesQuota,QUOTA_CALENDAR_PERIOD,REVIEW,163,163,0,0,PASS,Review whether calendar year and quarter agree with the quota date convention
+FactProductInventory,TYPE:ProductKey,ERROR,776286,776286,0,0,PASS,Canonical prepared int values
+FactProductInventory,TYPE:DateKey,ERROR,776286,776286,0,0,PASS,Canonical prepared int values
+FactProductInventory,TYPE:MovementDate,ERROR,776286,776286,0,0,PASS,Canonical prepared date values
+FactProductInventory,TYPE:UnitCost,ERROR,776286,776286,0,0,PASS,Canonical prepared money values
+FactProductInventory,TYPE:UnitsIn,ERROR,776286,776286,0,0,PASS,Canonical prepared int values
+FactProductInventory,TYPE:UnitsOut,ERROR,776286,776286,0,0,PASS,Canonical prepared int values
+FactProductInventory,TYPE:UnitsBalance,ERROR,776286,776286,0,0,PASS,Canonical prepared int values
+FactProductInventory,REQUIRED_ANALYTICAL_FIELDS,ERROR,776286,776286,0,0,PASS,"Rows with blank required dates or analytical values: MovementDate, UnitCost, UnitsBalance, UnitsIn, UnitsOut"
+FactProductInventory,DATE_KEY:DateKey=MovementDate,ERROR,776286,776286,0,0,PASS,Date key agrees with the calendar date
+FactProductInventory,RANGE:UnitCost,REVIEW,776286,776286,0,0,PASS,Expected range >= 0
+FactProductInventory,RANGE:UnitsIn,REVIEW,776286,776286,0,0,PASS,Expected range >= 0
+FactProductInventory,RANGE:UnitsOut,REVIEW,776286,776286,0,0,PASS,Expected range >= 0
+FactProductInventory,RANGE:UnitsBalance,REVIEW,776286,776286,0,3319,REVIEW,Expected range >= 0
+FactCurrencyRate,TYPE:CurrencyKey,ERROR,14264,14264,0,0,PASS,Canonical prepared int values
+FactCurrencyRate,TYPE:DateKey,ERROR,14264,14264,0,0,PASS,Canonical prepared int values
+FactCurrencyRate,TYPE:AverageRate,ERROR,14264,14264,0,0,PASS,Canonical prepared float values
+FactCurrencyRate,TYPE:EndOfDayRate,ERROR,14264,14264,0,0,PASS,Canonical prepared float values
+FactCurrencyRate,TYPE:Date,ERROR,14264,14264,0,0,PASS,Canonical prepared datetime values
+FactCurrencyRate,REQUIRED_ANALYTICAL_FIELDS,ERROR,14264,14264,0,0,PASS,"Rows with blank required dates or analytical values: AverageRate, Date, EndOfDayRate"
+FactCurrencyRate,DATE_KEY:DateKey=Date,ERROR,14264,14264,0,0,PASS,Date key agrees with the calendar date
+FactCurrencyRate,RANGE:AverageRate,ERROR,14264,14264,0,0,PASS,Expected range > 0
+FactCurrencyRate,RANGE:EndOfDayRate,ERROR,14264,14264,0,0,PASS,Expected range > 0
