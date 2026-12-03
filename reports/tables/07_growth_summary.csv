@@ -1,0 +1,2 @@
+﻿calendar_months,channels,channel_currency_groups,sales_lines,order_count,units_sold,available_channel_mom,available_channel_yoy,available_currency_mom,available_currency_yoy,available_driver_comparisons,exploratory_seasonal_series,insufficient_seasonal_series,structural_candidate_rows,margin_alert_rows,negative_margin_rows,validation_checks,failed_checks,validation_status,currency_conversion
+38,2,11,121253,31455,274776,62,43,243,148,17,3,12,6,49,46,465,0,PASS,NOT_APPLIED

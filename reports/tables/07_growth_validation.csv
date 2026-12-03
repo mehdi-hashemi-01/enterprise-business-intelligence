@@ -1,0 +1,466 @@
+﻿category,item,expected,actual,tolerance,status
+input_grid,channel/Internet/calendar_grid,True,True,0.00000000,PASS
+input_grid,channel/Internet/observed_metrics_present,True,True,0.00000000,PASS
+input_grid,channel/Internet/unobserved_metrics_blank,True,True,0.00000000,PASS
+input_grid,channel/Internet/positive_order_and_unit_counts,True,True,0.00000000,PASS
+input_grid,channel/Reseller/calendar_grid,True,True,0.00000000,PASS
+input_grid,channel/Reseller/observed_metrics_present,True,True,0.00000000,PASS
+input_grid,channel/Reseller/unobserved_metrics_blank,True,True,0.00000000,PASS
+input_grid,channel/Reseller/positive_order_and_unit_counts,True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 6)/calendar_grid",True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 6)/observed_metrics_present",True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 6)/unobserved_metrics_blank",True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 6)/positive_order_and_unit_counts",True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 6)/currency_label_stable",1,1,0.00000000,PASS
+input_grid,"currency/('Internet', 19)/calendar_grid",True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 19)/observed_metrics_present",True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 19)/unobserved_metrics_blank",True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 19)/positive_order_and_unit_counts",True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 19)/currency_label_stable",1,1,0.00000000,PASS
+input_grid,"currency/('Internet', 29)/calendar_grid",True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 29)/observed_metrics_present",True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 29)/unobserved_metrics_blank",True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 29)/positive_order_and_unit_counts",True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 29)/currency_label_stable",1,1,0.00000000,PASS
+input_grid,"currency/('Internet', 39)/calendar_grid",True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 39)/observed_metrics_present",True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 39)/unobserved_metrics_blank",True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 39)/positive_order_and_unit_counts",True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 39)/currency_label_stable",1,1,0.00000000,PASS
+input_grid,"currency/('Internet', 98)/calendar_grid",True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 98)/observed_metrics_present",True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 98)/unobserved_metrics_blank",True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 98)/positive_order_and_unit_counts",True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 98)/currency_label_stable",1,1,0.00000000,PASS
+input_grid,"currency/('Internet', 100)/calendar_grid",True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 100)/observed_metrics_present",True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 100)/unobserved_metrics_blank",True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 100)/positive_order_and_unit_counts",True,True,0.00000000,PASS
+input_grid,"currency/('Internet', 100)/currency_label_stable",1,1,0.00000000,PASS
+input_grid,"currency/('Reseller', 6)/calendar_grid",True,True,0.00000000,PASS
+input_grid,"currency/('Reseller', 6)/observed_metrics_present",True,True,0.00000000,PASS
+input_grid,"currency/('Reseller', 6)/unobserved_metrics_blank",True,True,0.00000000,PASS
+input_grid,"currency/('Reseller', 6)/positive_order_and_unit_counts",True,True,0.00000000,PASS
+input_grid,"currency/('Reseller', 6)/currency_label_stable",1,1,0.00000000,PASS
+input_grid,"currency/('Reseller', 19)/calendar_grid",True,True,0.00000000,PASS
+input_grid,"currency/('Reseller', 19)/observed_metrics_present",True,True,0.00000000,PASS
+input_grid,"currency/('Reseller', 19)/unobserved_metrics_blank",True,True,0.00000000,PASS
+input_grid,"currency/('Reseller', 19)/positive_order_and_unit_counts",True,True,0.00000000,PASS
+input_grid,"currency/('Reseller', 19)/currency_label_stable",1,1,0.00000000,PASS
+input_grid,"currency/('Reseller', 36)/calendar_grid",True,True,0.00000000,PASS
+input_grid,"currency/('Reseller', 36)/observed_metrics_present",True,True,0.00000000,PASS
+input_grid,"currency/('Reseller', 36)/unobserved_metrics_blank",True,True,0.00000000,PASS
+input_grid,"currency/('Reseller', 36)/positive_order_and_unit_counts",True,True,0.00000000,PASS
+input_grid,"currency/('Reseller', 36)/currency_label_stable",1,1,0.00000000,PASS
+input_grid,"currency/('Reseller', 98)/calendar_grid",True,True,0.00000000,PASS
+input_grid,"currency/('Reseller', 98)/observed_metrics_present",True,True,0.00000000,PASS
+input_grid,"currency/('Reseller', 98)/unobserved_metrics_blank",True,True,0.00000000,PASS
+input_grid,"currency/('Reseller', 98)/positive_order_and_unit_counts",True,True,0.00000000,PASS
+input_grid,"currency/('Reseller', 98)/currency_label_stable",1,1,0.00000000,PASS
+input_grid,"currency/('Reseller', 100)/calendar_grid",True,True,0.00000000,PASS
+input_grid,"currency/('Reseller', 100)/observed_metrics_present",True,True,0.00000000,PASS
+input_grid,"currency/('Reseller', 100)/unobserved_metrics_blank",True,True,0.00000000,PASS
+input_grid,"currency/('Reseller', 100)/positive_order_and_unit_counts",True,True,0.00000000,PASS
+input_grid,"currency/('Reseller', 100)/currency_label_stable",1,1,0.00000000,PASS
+input_reconciliation,channel/sales_lines,121253,121253.0,0.00000000,PASS
+input_reconciliation,currency/sales_lines,121253,121253.0,0.00000000,PASS
+input_reconciliation,monthly_currency_to_channel/sales_lines,True,True,0.00000000,PASS
+input_reconciliation,channel/order_count,31455,31455.0,0.00000000,PASS
+input_reconciliation,currency/order_count,31455,31455.0,0.00000000,PASS
+input_reconciliation,monthly_currency_to_channel/order_count,True,True,0.00000000,PASS
+input_reconciliation,channel/units_sold,274776,274776.0,0.00000000,PASS
+input_reconciliation,currency/units_sold,274776,274776.0,0.00000000,PASS
+input_reconciliation,monthly_currency_to_channel/units_sold,True,True,0.00000000,PASS
+input_reconciliation,observed_group_months,284,284,0.00000000,PASS
+input_reconciliation,observed_channel_months,71,71,0.00000000,PASS
+growth_eligibility,False/mom/unavailable_values_blank,True,True,0.00000000,PASS
+growth_eligibility,False/yoy/unavailable_values_blank,True,True,0.00000000,PASS
+rolling_eligibility,False/3/incomplete_values_blank,True,True,0.00000000,PASS
+rolling_eligibility,False/6/incomplete_values_blank,True,True,0.00000000,PASS
+rolling_eligibility,False/12/incomplete_values_blank,True,True,0.00000000,PASS
+growth_eligibility,True/mom/unavailable_values_blank,True,True,0.00000000,PASS
+growth_eligibility,True/yoy/unavailable_values_blank,True,True,0.00000000,PASS
+rolling_eligibility,True/3/incomplete_values_blank,True,True,0.00000000,PASS
+rolling_eligibility,True/6/incomplete_values_blank,True,True,0.00000000,PASS
+rolling_eligibility,True/12/incomplete_values_blank,True,True,0.00000000,PASS
+matched_drivers,2011-2012/Internet/month_count,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Internet/base/eligible_months,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Internet/base/sales_lines,1685,1685.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/base/order_count,1685,1685.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/base/units_sold,1685,1685.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/comparison/eligible_months,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Internet/comparison/sales_lines,2600,2600.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/comparison/order_count,2472,2472.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/comparison/units_sold,2600,2600.0,0.00000000,PASS
+driver_identity,2011-2012/Internet/delta,915,915.0000000000001,0.00001000,PASS
+matched_drivers,2011-2012/Reseller/month_count,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/base/eligible_months,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/base/sales_lines,9830,9830.0,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/base/order_count,773,773.0,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/base/units_sold,28572,28572.0,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/comparison/eligible_months,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/comparison/sales_lines,16620,16620.0,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/comparison/order_count,968,968.0,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/comparison/units_sold,61097,61097.0,0.00000000,PASS
+driver_identity,2011-2012/Reseller/delta,32525,32525.0,0.00001000,PASS
+matched_drivers,2012-2013/Internet/month_count,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Internet/base/eligible_months,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Internet/base/sales_lines,2590,2590.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/base/order_count,2590,2590.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/base/units_sold,2590,2590.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/comparison/eligible_months,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Internet/comparison/sales_lines,42057,42057.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/comparison/order_count,17010,17010.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/comparison/units_sold,42057,42057.0,0.00000000,PASS
+driver_identity,2012-2013/Internet/delta,39467,39467.0,0.00001000,PASS
+matched_drivers,2012-2013/Reseller/month_count,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/base/eligible_months,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/base/sales_lines,18249,18249.0,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/base/order_count,1081,1081.0,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/base/units_sold,65334,65334.0,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/comparison/eligible_months,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/comparison/sales_lines,25536,25536.0,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/comparison/order_count,1528,1528.0,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/comparison/units_sold,93394,93394.0,0.00000000,PASS
+driver_identity,2012-2013/Reseller/delta,28060,28060.0,0.00001000,PASS
+matched_drivers,2011-2012/Internet/6/month_count,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Internet/6/base/eligible_months,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Internet/6/base/sales_lines,578.0,578.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/6/base/order_count,578.0,578.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/6/base/units_sold,578.0,578.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/6/base/extended_amount,1877755.4499,1877755.4499,0.00010000,PASS
+matched_drivers,2011-2012/Internet/6/base/discount_amount,0.0,0.0,0.00010000,PASS
+matched_drivers,2011-2012/Internet/6/base/net_sales,1877755.4499,1877755.4499,0.00010000,PASS
+matched_drivers,2011-2012/Internet/6/base/product_cost,1116362.9729,1116362.9729,0.00010000,PASS
+matched_drivers,2011-2012/Internet/6/base/gross_profit,761392.477,761392.477,0.00010000,PASS
+matched_drivers,2011-2012/Internet/6/base/tax_amount,150220.4384,150220.43839999998,0.00010000,PASS
+matched_drivers,2011-2012/Internet/6/base/freight_amount,46943.9148,46943.9148,0.00010000,PASS
+matched_drivers,2011-2012/Internet/6/comparison/eligible_months,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Internet/6/comparison/sales_lines,897.0,897.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/6/comparison/order_count,860.0,860.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/6/comparison/units_sold,897.0,897.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/6/comparison/extended_amount,1612496.8374,1612496.8374,0.00010000,PASS
+matched_drivers,2011-2012/Internet/6/comparison/discount_amount,0.0,0.0,0.00010000,PASS
+matched_drivers,2011-2012/Internet/6/comparison/net_sales,1612496.8374,1612496.8374,0.00010000,PASS
+matched_drivers,2011-2012/Internet/6/comparison/product_cost,935049.812,935049.812,0.00010000,PASS
+matched_drivers,2011-2012/Internet/6/comparison/gross_profit,677447.0254,677447.0254,0.00010000,PASS
+matched_drivers,2011-2012/Internet/6/comparison/tax_amount,128999.76,128999.76000000001,0.00010000,PASS
+matched_drivers,2011-2012/Internet/6/comparison/freight_amount,40312.45,40312.45,0.00010000,PASS
+driver_identity,2011-2012/Internet/6/delta,-265258.6124999998,-265258.6124999996,0.00001000,PASS
+matched_drivers,2011-2012/Internet/19/month_count,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Internet/19/base/eligible_months,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Internet/19/base/sales_lines,115.0,115.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/19/base/order_count,115.0,115.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/19/base/units_sold,115.0,115.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/19/base/extended_amount,387096.7556,387096.75560000003,0.00010000,PASS
+matched_drivers,2011-2012/Internet/19/base/discount_amount,0.0,0.0,0.00010000,PASS
+matched_drivers,2011-2012/Internet/19/base/net_sales,387096.7556,387096.75560000003,0.00010000,PASS
+matched_drivers,2011-2012/Internet/19/base/product_cost,232571.8163,232571.8163,0.00010000,PASS
+matched_drivers,2011-2012/Internet/19/base/gross_profit,154524.9393,154524.93930000003,0.00010000,PASS
+matched_drivers,2011-2012/Internet/19/base/tax_amount,30967.7408,30967.7408,0.00010000,PASS
+matched_drivers,2011-2012/Internet/19/base/freight_amount,9677.4246,9677.4246,0.00010000,PASS
+matched_drivers,2011-2012/Internet/19/comparison/eligible_months,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Internet/19/comparison/sales_lines,107.0,107.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/19/comparison/order_count,104.0,104.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/19/comparison/units_sold,107.0,107.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/19/comparison/extended_amount,179664.4665,179664.4665,0.00010000,PASS
+matched_drivers,2011-2012/Internet/19/comparison/discount_amount,0.0,0.0,0.00010000,PASS
+matched_drivers,2011-2012/Internet/19/comparison/net_sales,179664.4665,179664.4665,0.00010000,PASS
+matched_drivers,2011-2012/Internet/19/comparison/product_cost,104037.1967,104037.1967,0.00010000,PASS
+matched_drivers,2011-2012/Internet/19/comparison/gross_profit,75627.2698,75627.2698,0.00010000,PASS
+matched_drivers,2011-2012/Internet/19/comparison/tax_amount,14373.1589,14373.158899999999,0.00010000,PASS
+matched_drivers,2011-2012/Internet/19/comparison/freight_amount,4491.6154,4491.615400000001,0.00010000,PASS
+driver_identity,2011-2012/Internet/19/delta,-207432.28909999997,-207432.28909999997,0.00001000,PASS
+matched_drivers,2011-2012/Internet/29/month_count,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Internet/39/month_count,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Internet/98/month_count,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Internet/98/base/eligible_months,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Internet/98/base/sales_lines,124.0,124.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/98/base/order_count,124.0,124.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/98/base/units_sold,124.0,124.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/98/base/extended_amount,389933.1712,389933.17120000004,0.00010000,PASS
+matched_drivers,2011-2012/Internet/98/base/discount_amount,0.0,0.0,0.00010000,PASS
+matched_drivers,2011-2012/Internet/98/base/net_sales,389933.1712,389933.17120000004,0.00010000,PASS
+matched_drivers,2011-2012/Internet/98/base/product_cost,232533.232,232533.232,0.00010000,PASS
+matched_drivers,2011-2012/Internet/98/base/gross_profit,157399.9392,157399.93920000002,0.00010000,PASS
+matched_drivers,2011-2012/Internet/98/base/tax_amount,31194.6544,31194.654400000003,0.00010000,PASS
+matched_drivers,2011-2012/Internet/98/base/freight_amount,9748.3354,9748.3354,0.00010000,PASS
+matched_drivers,2011-2012/Internet/98/comparison/eligible_months,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Internet/98/comparison/sales_lines,323.0,323.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/98/comparison/order_count,305.0,305.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/98/comparison/units_sold,323.0,323.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/98/comparison/extended_amount,534189.6273,534189.6273,0.00010000,PASS
+matched_drivers,2011-2012/Internet/98/comparison/discount_amount,0.0,0.0,0.00010000,PASS
+matched_drivers,2011-2012/Internet/98/comparison/net_sales,534189.6273,534189.6273,0.00010000,PASS
+matched_drivers,2011-2012/Internet/98/comparison/product_cost,315645.938,315645.938,0.00010000,PASS
+matched_drivers,2011-2012/Internet/98/comparison/gross_profit,218543.6893,218543.68929999997,0.00010000,PASS
+matched_drivers,2011-2012/Internet/98/comparison/tax_amount,42735.1732,42735.173200000005,0.00010000,PASS
+matched_drivers,2011-2012/Internet/98/comparison/freight_amount,13354.7511,13354.7511,0.00010000,PASS
+driver_identity,2011-2012/Internet/98/delta,144256.45610000007,144256.45610000007,0.00001000,PASS
+matched_drivers,2011-2012/Internet/100/month_count,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Internet/100/base/eligible_months,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Internet/100/base/sales_lines,797.0,797.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/100/base/order_count,797.0,797.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/100/base/units_sold,797.0,797.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/100/base/extended_amount,2488458.4384,2488458.4384,0.00010000,PASS
+matched_drivers,2011-2012/Internet/100/base/discount_amount,0.0,0.0,0.00010000,PASS
+matched_drivers,2011-2012/Internet/100/base/net_sales,2488458.4384,2488458.4384,0.00010000,PASS
+matched_drivers,2011-2012/Internet/100/base/product_cost,1494040.8734,1494040.8734000002,0.00010000,PASS
+matched_drivers,2011-2012/Internet/100/base/gross_profit,994417.565,994417.5650000001,0.00010000,PASS
+matched_drivers,2011-2012/Internet/100/base/tax_amount,199076.68,199076.68,0.00010000,PASS
+matched_drivers,2011-2012/Internet/100/base/freight_amount,62211.5,62211.49999999999,0.00010000,PASS
+matched_drivers,2011-2012/Internet/100/comparison/eligible_months,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Internet/100/comparison/sales_lines,1273.0,1273.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/100/comparison/order_count,1203.0,1203.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/100/comparison/units_sold,1273.0,1273.0,0.00000000,PASS
+matched_drivers,2011-2012/Internet/100/comparison/extended_amount,2053644.3191,2053644.3191,0.00010000,PASS
+matched_drivers,2011-2012/Internet/100/comparison/discount_amount,0.0,0.0,0.00010000,PASS
+matched_drivers,2011-2012/Internet/100/comparison/net_sales,2053644.3191,2053644.3191,0.00010000,PASS
+matched_drivers,2011-2012/Internet/100/comparison/product_cost,1200596.3835,1200596.3835,0.00010000,PASS
+matched_drivers,2011-2012/Internet/100/comparison/gross_profit,853047.9356,853047.9356,0.00010000,PASS
+matched_drivers,2011-2012/Internet/100/comparison/tax_amount,164291.5596,164291.5596,0.00010000,PASS
+matched_drivers,2011-2012/Internet/100/comparison/freight_amount,51341.1453,51341.1453,0.00010000,PASS
+driver_identity,2011-2012/Internet/100/delta,-434814.1192999999,-434814.11930000014,0.00001000,PASS
+matched_drivers,2011-2012/Reseller/6/month_count,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/19/month_count,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/19/base/eligible_months,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/19/base/sales_lines,2097.0,2097.0,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/19/base/order_count,161.0,161.0,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/19/base/units_sold,6462.0,6462.0,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/19/base/extended_amount,3636757.9817,3636757.9817000004,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/19/base/discount_amount,34196.863,34196.863,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/19/base/net_sales,3602561.1202,3602561.1202,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/19/base/product_cost,3624575.6173,3624575.6173,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/19/base/gross_profit,-22014.4971,-22014.4971,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/19/base/tax_amount,288204.8796,288204.8796,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/19/base/freight_amount,90064.048,90064.048,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/19/comparison/eligible_months,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/19/comparison/sales_lines,3346.0,3346.0,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/19/comparison/order_count,187.0,187.0,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/19/comparison/units_sold,12606.0,12606.0,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/19/comparison/extended_amount,4154074.7863,4154074.7863000003,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/19/comparison/discount_amount,10898.3629,10898.3629,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/19/comparison/net_sales,4143176.4249,4143176.4249,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/19/comparison/product_cost,3989352.8633,3989352.8633000003,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/19/comparison/gross_profit,153823.5616,153823.56160000002,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/19/comparison/tax_amount,331454.1073,331454.1072999999,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/19/comparison/freight_amount,103579.4558,103579.4558,0.00010000,PASS
+driver_identity,2011-2012/Reseller/19/delta,540615.3047000002,540615.3047000002,0.00001000,PASS
+matched_drivers,2011-2012/Reseller/36/month_count,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/98/month_count,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/100/month_count,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/100/base/eligible_months,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/100/base/sales_lines,7622.0,7622.0,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/100/base/order_count,608.0,608.0,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/100/base/units_sold,21611.0,21611.0,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/100/base/extended_amount,14589414.1068,14589414.1068,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/100/base/discount_amount,122297.6754,122297.6754,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/100/base/net_sales,14467116.4371,14467116.4371,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/100/base/product_cost,14409555.4721,14409555.4721,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/100/base/gross_profit,57560.965,57560.96500000002,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/100/base/tax_amount,1157369.2768,1157369.2767999999,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/100/base/freight_amount,361677.9863,361677.9863,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/100/comparison/eligible_months,9,9,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/100/comparison/sales_lines,11920.0,11920.0,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/100/comparison/order_count,702.0,702.0,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/100/comparison/units_sold,43508.0,43508.0,0.00000000,PASS
+matched_drivers,2011-2012/Reseller/100/comparison/extended_amount,15447774.4468,15447774.4468,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/100/comparison/discount_amount,61998.0016,61998.001599999996,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/100/comparison/net_sales,15385776.4508,15385776.450799998,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/100/comparison/product_cost,14952086.422,14952086.422,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/100/comparison/gross_profit,433690.0288,433690.0288000001,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/100/comparison/tax_amount,1230862.0911,1230862.0910999998,0.00010000,PASS
+matched_drivers,2011-2012/Reseller/100/comparison/freight_amount,384644.5733,384644.5733,0.00010000,PASS
+driver_identity,2011-2012/Reseller/100/delta,918660.0136999991,918660.0136999972,0.00001000,PASS
+matched_drivers,2012-2013/Internet/6/month_count,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Internet/6/base/eligible_months,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Internet/6/base/sales_lines,898.0,898.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/6/base/order_count,898.0,898.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/6/base/units_sold,898.0,898.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/6/base/extended_amount,1704191.5573,1704191.5573,0.00010000,PASS
+matched_drivers,2012-2013/Internet/6/base/discount_amount,0.0,0.0,0.00010000,PASS
+matched_drivers,2012-2013/Internet/6/base/net_sales,1704191.5573,1704191.5573,0.00010000,PASS
+matched_drivers,2012-2013/Internet/6/base/product_cost,992045.4703,992045.4703000002,0.00010000,PASS
+matched_drivers,2012-2013/Internet/6/base/gross_profit,712146.087,712146.0869999999,0.00010000,PASS
+matched_drivers,2012-2013/Internet/6/base/tax_amount,136335.3376,136335.3376,0.00010000,PASS
+matched_drivers,2012-2013/Internet/6/base/freight_amount,42604.8176,42604.8176,0.00010000,PASS
+matched_drivers,2012-2013/Internet/6/comparison/eligible_months,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Internet/6/comparison/sales_lines,8839.0,8839.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/6/comparison/order_count,3714.0,3714.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/6/comparison/units_sold,8839.0,8839.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/6/comparison/extended_amount,3465469.31,3465469.31,0.00010000,PASS
+matched_drivers,2012-2013/Internet/6/comparison/discount_amount,0.0,0.0,0.00010000,PASS
+matched_drivers,2012-2013/Internet/6/comparison/net_sales,3465469.31,3465469.31,0.00010000,PASS
+matched_drivers,2012-2013/Internet/6/comparison/product_cost,2073727.3676,2073727.3676,0.00010000,PASS
+matched_drivers,2012-2013/Internet/6/comparison/gross_profit,1391741.9424,1391741.9424,0.00010000,PASS
+matched_drivers,2012-2013/Internet/6/comparison/tax_amount,277237.5448,277237.54480000003,0.00010000,PASS
+matched_drivers,2012-2013/Internet/6/comparison/freight_amount,86637.1371,86637.13709999999,0.00010000,PASS
+driver_identity,2012-2013/Internet/6/delta,1761277.7527,1761277.7526999991,0.00001000,PASS
+matched_drivers,2012-2013/Internet/19/month_count,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Internet/19/base/eligible_months,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Internet/19/base/sales_lines,126.0,126.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/19/base/order_count,126.0,126.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/19/base/units_sold,126.0,126.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/19/base/extended_amount,225986.7603,225986.76030000002,0.00010000,PASS
+matched_drivers,2012-2013/Internet/19/base/discount_amount,0.0,0.0,0.00010000,PASS
+matched_drivers,2012-2013/Internet/19/base/net_sales,225986.7603,225986.76030000002,0.00010000,PASS
+matched_drivers,2012-2013/Internet/19/base/product_cost,132192.881,132192.881,0.00010000,PASS
+matched_drivers,2012-2013/Internet/19/base/gross_profit,93793.8793,93793.8793,0.00010000,PASS
+matched_drivers,2012-2013/Internet/19/base/tax_amount,18078.9425,18078.9425,0.00010000,PASS
+matched_drivers,2012-2013/Internet/19/base/freight_amount,5649.6732,5649.6732,0.00010000,PASS
+matched_drivers,2012-2013/Internet/19/comparison/eligible_months,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Internet/19/comparison/sales_lines,5576.0,5576.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/19/comparison/order_count,2336.0,2336.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/19/comparison/units_sold,5576.0,5576.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/19/comparison/extended_amount,821830.26,821830.26,0.00010000,PASS
+matched_drivers,2012-2013/Internet/19/comparison/discount_amount,0.0,0.0,0.00010000,PASS
+matched_drivers,2012-2013/Internet/19/comparison/net_sales,821830.26,821830.26,0.00010000,PASS
+matched_drivers,2012-2013/Internet/19/comparison/product_cost,465154.1618,465154.1618,0.00010000,PASS
+matched_drivers,2012-2013/Internet/19/comparison/gross_profit,356676.0982,356676.09819999995,0.00010000,PASS
+matched_drivers,2012-2013/Internet/19/comparison/tax_amount,65746.4208,65746.42079999999,0.00010000,PASS
+matched_drivers,2012-2013/Internet/19/comparison/freight_amount,20545.9961,20545.9961,0.00010000,PASS
+driver_identity,2012-2013/Internet/19/delta,595843.4997,595843.4996999996,0.00001000,PASS
+matched_drivers,2012-2013/Internet/29/month_count,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Internet/39/month_count,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Internet/98/month_count,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Internet/98/base/eligible_months,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Internet/98/base/sales_lines,325.0,325.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/98/base/order_count,325.0,325.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/98/base/units_sold,325.0,325.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/98/base/extended_amount,575699.1296,575699.1296000001,0.00010000,PASS
+matched_drivers,2012-2013/Internet/98/base/discount_amount,0.0,0.0,0.00010000,PASS
+matched_drivers,2012-2013/Internet/98/base/net_sales,575699.1296,575699.1296000001,0.00010000,PASS
+matched_drivers,2012-2013/Internet/98/base/product_cost,339899.0307,339899.03069999994,0.00010000,PASS
+matched_drivers,2012-2013/Internet/98/base/gross_profit,235800.0989,235800.09889999998,0.00010000,PASS
+matched_drivers,2012-2013/Internet/98/base/tax_amount,46055.9336,46055.9336,0.00010000,PASS
+matched_drivers,2012-2013/Internet/98/base/freight_amount,14392.4881,14392.488099999999,0.00010000,PASS
+matched_drivers,2012-2013/Internet/98/comparison/eligible_months,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Internet/98/comparison/sales_lines,4913.0,4913.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/98/comparison/order_count,1912.0,1912.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/98/comparison/units_sold,4913.0,4913.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/98/comparison/extended_amount,1673059.19,1673059.19,0.00010000,PASS
+matched_drivers,2012-2013/Internet/98/comparison/discount_amount,0.0,0.0,0.00010000,PASS
+matched_drivers,2012-2013/Internet/98/comparison/net_sales,1673059.19,1673059.19,0.00010000,PASS
+matched_drivers,2012-2013/Internet/98/comparison/product_cost,985813.3706,985813.3706,0.00010000,PASS
+matched_drivers,2012-2013/Internet/98/comparison/gross_profit,687245.8194,687245.8194,0.00010000,PASS
+matched_drivers,2012-2013/Internet/98/comparison/tax_amount,133844.7352,133844.7352,0.00010000,PASS
+matched_drivers,2012-2013/Internet/98/comparison/freight_amount,41826.7112,41826.7112,0.00010000,PASS
+driver_identity,2012-2013/Internet/98/delta,1097360.0603999998,1097360.0604000008,0.00001000,PASS
+matched_drivers,2012-2013/Internet/100/month_count,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Internet/100/base/eligible_months,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Internet/100/base/sales_lines,1241.0,1241.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/100/base/order_count,1241.0,1241.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/100/base/units_sold,1241.0,1241.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/100/base/extended_amount,2174150.0643,2174150.0642999997,0.00010000,PASS
+matched_drivers,2012-2013/Internet/100/base/discount_amount,0.0,0.0,0.00010000,PASS
+matched_drivers,2012-2013/Internet/100/base/net_sales,2174150.0643,2174150.0642999997,0.00010000,PASS
+matched_drivers,2012-2013/Internet/100/base/product_cost,1278716.9133,1278716.9133,0.00010000,PASS
+matched_drivers,2012-2013/Internet/100/base/gross_profit,895433.151,895433.1510000001,0.00010000,PASS
+matched_drivers,2012-2013/Internet/100/base/tax_amount,173932.0186,173932.0186,0.00010000,PASS
+matched_drivers,2012-2013/Internet/100/base/freight_amount,54353.7886,54353.7886,0.00010000,PASS
+matched_drivers,2012-2013/Internet/100/comparison/eligible_months,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Internet/100/comparison/sales_lines,22729.0,22729.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/100/comparison/order_count,9048.0,9048.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/100/comparison/units_sold,22729.0,22729.0,0.00000000,PASS
+matched_drivers,2012-2013/Internet/100/comparison/extended_amount,6735911.23,6735911.23,0.00010000,PASS
+matched_drivers,2012-2013/Internet/100/comparison/discount_amount,0.0,0.0,0.00010000,PASS
+matched_drivers,2012-2013/Internet/100/comparison/net_sales,6735911.23,6735911.23,0.00010000,PASS
+matched_drivers,2012-2013/Internet/100/comparison/product_cost,3921908.8389,3921908.8389,0.00010000,PASS
+matched_drivers,2012-2013/Internet/100/comparison/gross_profit,2814002.3911,2814002.3910999997,0.00010000,PASS
+matched_drivers,2012-2013/Internet/100/comparison/tax_amount,538872.8984,538872.8984000001,0.00010000,PASS
+matched_drivers,2012-2013/Internet/100/comparison/freight_amount,168398.7981,168398.7981,0.00010000,PASS
+driver_identity,2012-2013/Internet/100/delta,4561761.1657,4561761.1657,0.00001000,PASS
+matched_drivers,2012-2013/Reseller/6/month_count,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/19/month_count,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/19/base/eligible_months,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/19/base/sales_lines,3769.0,3769.0,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/19/base/order_count,218.0,218.0,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/19/base/units_sold,13777.0,13777.0,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/19/base/extended_amount,4541380.6786,4541380.678599999,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/19/base/discount_amount,7821.9632,7821.9632,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/19/base/net_sales,4533558.7159,4533558.7159,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/19/base/product_cost,4343079.373,4343079.373000001,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/19/base/gross_profit,190479.3429,190479.3429,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/19/base/tax_amount,362684.6917,362684.69169999997,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/19/base/freight_amount,113339.0184,113339.0184,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/19/comparison/eligible_months,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/19/comparison/sales_lines,4239.0,4239.0,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/19/comparison/order_count,239.0,239.0,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/19/comparison/units_sold,16178.0,16178.0,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/19/comparison/extended_amount,4632837.3648,4632837.3648,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/19/comparison/discount_amount,36131.0341,36131.034100000004,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/19/comparison/net_sales,4596706.3338,4596706.333799999,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/19/comparison/product_cost,4626237.8195,4626237.8195,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/19/comparison/gross_profit,-29531.4857,-29531.485699999994,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/19/comparison/tax_amount,367736.4955,367736.4955,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/19/comparison/freight_amount,114917.7415,114917.7415,0.00010000,PASS
+driver_identity,2012-2013/Reseller/19/delta,63147.617899999954,63147.617899999255,0.00001000,PASS
+matched_drivers,2012-2013/Reseller/36/month_count,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/98/month_count,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/98/base/eligible_months,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/98/base/sales_lines,1033.0,1033.0,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/98/base/order_count,58.0,58.0,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/98/base/units_sold,3429.0,3429.0,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/98/base/extended_amount,1196563.8057,1196563.8057,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/98/base/discount_amount,1287.1589,1287.1589000000001,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/98/base/net_sales,1195276.6469,1195276.6469,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/98/base/product_cost,1124872.538,1124872.5380000002,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/98/base/gross_profit,70404.1089,70404.1089,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/98/base/tax_amount,95622.1279,95622.12789999999,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/98/base/freight_amount,29881.931,29881.931,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/98/comparison/eligible_months,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/98/comparison/sales_lines,1864.0,1864.0,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/98/comparison/order_count,102.0,102.0,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/98/comparison/units_sold,7178.0,7178.0,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/98/comparison/extended_amount,2318640.6574,2318640.6574,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/98/comparison/discount_amount,24587.391,24587.391,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/98/comparison/net_sales,2294053.2679,2294053.2679,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/98/comparison/product_cost,2352114.9359,2352114.9359,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/98/comparison/gross_profit,-58061.668,-58061.668,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/98/comparison/tax_amount,183524.2564,183524.25639999998,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/98/comparison/freight_amount,57351.3685,57351.36850000001,0.00010000,PASS
+driver_identity,2012-2013/Reseller/98/delta,1098776.6209999998,1098776.621,0.00001000,PASS
+matched_drivers,2012-2013/Reseller/100/month_count,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/100/base/eligible_months,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/100/base/sales_lines,13314.0,13314.0,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/100/base/order_count,792.0,792.0,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/100/base/units_sold,47653.0,47653.0,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/100/base/extended_amount,17764501.7238,17764501.7238,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/100/base/discount_amount,28696.9827,28696.982699999997,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/100/base/net_sales,17735804.7431,17735804.743100002,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/100/base/product_cost,17005129.9037,17005129.9037,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/100/base/gross_profit,730674.8394,730674.8393999999,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/100/base/tax_amount,1418864.3593,1418864.3593000001,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/100/base/freight_amount,443395.2982,443395.2982,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/100/comparison/eligible_months,10,10,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/100/comparison/sales_lines,16311.0,16311.0,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/100/comparison/order_count,958.0,958.0,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/100/comparison/units_sold,58793.0,58793.0,0.00000000,PASS
+matched_drivers,2012-2013/Reseller/100/comparison/extended_amount,20081836.782,20081836.781999998,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/100/comparison/discount_amount,143530.8549,143530.8549,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/100/comparison/net_sales,19938305.938,19938305.938,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/100/comparison/product_cost,20145479.7343,20145479.734300002,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/100/comparison/gross_profit,-207173.7963,-207173.79630000005,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/100/comparison/tax_amount,1595064.434,1595064.434,0.00010000,PASS
+matched_drivers,2012-2013/Reseller/100/comparison/freight_amount,498457.9911,498457.99110000004,0.00010000,PASS
+driver_identity,2012-2013/Reseller/100/delta,2202501.1949000023,2202501.1949000023,0.00001000,PASS
+seasonality_identity,Internet/units_sold/2011/mean_index,100,100.00000000000001,0.00000001,PASS
+seasonality_identity,Internet/units_sold/2012/mean_index,100,100.0,0.00000001,PASS
+seasonality_identity,Internet/units_sold/2013/mean_index,100,100.00000000000001,0.00000001,PASS
+seasonality_identity,Internet/order_count/2011/mean_index,100,100.00000000000001,0.00000001,PASS
+seasonality_identity,Internet/order_count/2012/mean_index,100,99.99999999999999,0.00000001,PASS
+seasonality_identity,Internet/order_count/2013/mean_index,100,99.99999999999999,0.00000001,PASS
+seasonality_identity,Reseller/units_sold/2012/mean_index,100,100.0,0.00000001,PASS
+seasonality_identity,Reseller/order_count/2012/mean_index,100,100.0,0.00000001,PASS
+seasonality_identity,"('Internet', 6)/net_sales/2011/mean_index",100,100.00000000000001,0.00000001,PASS
+seasonality_identity,"('Internet', 6)/net_sales/2012/mean_index",100,100.0,0.00000001,PASS
+seasonality_identity,"('Internet', 19)/net_sales/2011/mean_index",100,100.0,0.00000001,PASS
+seasonality_identity,"('Internet', 19)/net_sales/2012/mean_index",100,100.0,0.00000001,PASS
+seasonality_identity,"('Internet', 98)/net_sales/2011/mean_index",100,100.00000000000001,0.00000001,PASS
+seasonality_identity,"('Internet', 98)/net_sales/2012/mean_index",100,99.99999999999999,0.00000001,PASS
+seasonality_identity,"('Internet', 100)/net_sales/2011/mean_index",100,99.99999999999999,0.00000001,PASS
+seasonality_identity,"('Internet', 100)/net_sales/2012/mean_index",100,100.00000000000001,0.00000001,PASS
+seasonality_identity,"('Internet', 100)/net_sales/2013/mean_index",100,100.0,0.00000001,PASS
+seasonality_identity,"('Reseller', 19)/net_sales/2012/mean_index",100,100.0,0.00000001,PASS
+seasonality_identity,"('Reseller', 98)/net_sales/2012/mean_index",100,99.99999999999999,0.00000001,PASS
+seasonality_identity,"('Reseller', 100)/net_sales/2012/mean_index",100,100.0,0.00000001,PASS
