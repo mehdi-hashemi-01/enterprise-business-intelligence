@@ -427,6 +427,28 @@ The first audit confirms strong key integrity, join cardinality and consistency 
 The repository includes the initial audit reports and figures, together with the parser-safe revision and a diagnostic script. The revised code was tested with synthetic NUL-containing descriptions and reversed date intervals: the parser-induced completeness discrepancy was eliminated while the actual date-rule failure remained visible. A new run on the original prepared files is still required; none of the initial reported findings has been silently reclassified.
 
 
+### Stage 04 — Dimensional Modeling & SQL Server
+
+The SQL Server design and loading scripts are implemented. The warehouse model keeps the 15 dimensions and six facts at their validated reporting grains. It is designed to deploy 279 typed columns, 21 enforced primary keys, 39 checked foreign keys and six supporting nonclustered indexes in a dedicated project database.
+
+![Enterprise BI dimensional bus matrix](assets/figures/04_dimensional_bus_matrix.png)
+
+The matrix shows 28 direct fact-to-dimension relationships. Product categories and subcategories, geography and the hierarchical dimension links account for the remaining 11 constraints. DateKey plays separate order, due and ship date roles in the sales tables.
+
+The loader streams the prepared gzip CSV files into SQL Server in batches, reconciles each actual table with the Stage 02 profile, validates SQL NULL counts, Unicode byte lengths, date bounds and technical numeric control totals, and checks that every foreign key is enabled and trusted. It preserves the binary-excluded 279-column scope and never modifies the prepared inputs.
+
+| Reporting view | Grain | Design purpose |
+|:--|:--|:--|
+| `bi.vDimProduct` | ProductKey | Flattened classification; unclassified products and invalid effective intervals remain visible |
+| `bi.vFactSales` | Channel + order number + order-line number | Separate channel order lines combined using UNION ALL, with recorded currency context and gross profit |
+| `bi.vSalesQuota` | SalesQuotaKey | Recorded targets and repeated employee-quarter grain flag |
+| `bi.vInventory` | ProductKey + DateKey | Movements, balance and negative balance flag |
+| `bi.vFinance` | FinanceKey | Signed finance amounts with organization-currency context |
+
+The first-stage audit remains open: the product completeness discrepancy must reconcile on a text-preserving re-read before the SQL transaction can commit. Reversed dates, repeated employee-quarter quota records and negative inventory balances are preserved as flagged observations, not guessed corrections. A technical load pass does not close those business-quality findings.
+
+The [Stage 04 model guide](docs/04_dimensional_model.md) documents the SQL schema, reporting grains, local setup, reconciliation rules and deployment safety. Actual SQL Server deployment results are pending a local run; the Python code has been tested on a synthetic fixture and the SQL model has been checked statically.
+
 ## Business questions
 
 | Reporting area | Question |
@@ -531,6 +553,9 @@ The fact tables keep their own grain and share compatible dimensions. Relationsh
 | `scripts/03_check_data_quality.py` | Reporting keys, relationships, join cardinality, dates and financial rules | Prepared tables and stage 02 reports | Five CSV audit reports |
 | `scripts/03_diagnose_quality_findings.py` | Parser comparison, source date tracing, repeated quotas and negative balances | Prepared files and original product CSV (if available) | Four targeted diagnostic CSVs |
 | `scripts/03_plot_quality_results.py` | Validation outcomes and exceptions | Stage 03 audit reports | Three PNG figures |
+| `scripts/04_load_sql_server.py` | Typed warehouse loading, SQL constraints, indexes, reporting views and source-to-SQL reconciliation | Prepared tables, Stage 02–03 reports, Stage 04 model catalog and SQL files | Six SQL load validation reports |
+| `scripts/04_plot_dimensional_model.py` | Dimensional bus matrix | Stage 04 grain and relationship catalogs | Model PNG |
+
 
 ### Stage 01 — Data understanding output files
 
@@ -586,6 +611,22 @@ These files contain the initial executed audit. See [Stage 03 validation notes](
 | [03_referential_integrity.png](assets/figures/03_referential_integrity.png) | Relationship coverage and matched reference counts |
 | [03_quality_findings.png](assets/figures/03_quality_findings.png) | Evidence for the four initial exceptions |
 
+### Stage 04 — Model and SQL files
+
+| Output | Purpose |
+|:--|:--|
+| [04_model_columns.csv](docs/04_model_columns.csv) | SQL target types, columns and nullability |
+| [04_model_grains.csv](docs/04_model_grains.csv) | Fact and dimension reporting keys and grain |
+| [04_model_relationships.csv](docs/04_model_relationships.csv) | The 39 foreign-key definitions |
+| [04_create_tables.sql](sql/04_create_tables.sql) | Create the dw and bi schemas and typed tables |
+| [04_create_relationships.sql](sql/04_create_relationships.sql) | Add and validate foreign keys |
+| [04_create_indexes.sql](sql/04_create_indexes.sql) | Supporting indexes |
+| [04_create_reporting_views.sql](sql/04_create_reporting_views.sql) | Five reporting views |
+| [04_validate_warehouse.sql](sql/04_validate_warehouse.sql) | Read-only SQL Client inspection |
+| [04_dimensional_bus_matrix.png](assets/figures/04_dimensional_bus_matrix.png) | Designed fact-to-dimension coverage |
+
+The Stage 04 load exports six reconciliation reports after a successful database commit. They are described in [the model guide](docs/04_dimensional_model.md) and will be added to the repository after the real deployment.
+
 ### Implementation status
 
 | Stage | Activity | Status |
@@ -593,7 +634,8 @@ These files contain the initial executed audit. See [Stage 03 validation notes](
 | 01 | Source inspection and profile reporting | Complete |
 | 02 | Prepare source tables and convert types | Complete |
 | 03 | Check business keys, relationships and data quality | Initial audit complete; findings under review |
-| 04–07 | Build reporting dimensions, facts and SQL views | Planned |
+| 04 | Dimensional model and SQL Server integration | Implemented; awaiting local load |
+| 05–07 | Build and validate SQL reporting analyses | Planned |
 | 08–13 | Sales KPIs, trends, product, customer and channel analysis | Planned |
 | 14–17 | Sales targets, financial performance, inventory and KPI validation | Planned |
 | 18–20 | Power BI semantic model, management dashboards and business report | Planned |
@@ -606,7 +648,7 @@ Download the warehouse CSV package from the dataset section. Extract it under `d
 
 ### 2. Set up Python
 
-Open the project in PyCharm. Select the Python interpreter and install the dependencies listed in `requirements.txt` (pandas and matplotlib), using PyCharm's package manager or the requirements-file installation prompt.
+Open the project in PyCharm. Select the Python interpreter and install the dependencies listed in `requirements.txt` (pandas, matplotlib and pyodbc), using PyCharm's package manager or the requirements-file installation prompt.
 
 ### 3. Inspect the dataset
 
@@ -622,9 +664,13 @@ Run `scripts/03_check_data_quality.py` in PyCharm. This exports five quality rep
 
 Run `scripts/03_diagnose_quality_findings.py` to investigate the product completeness discrepancy, date reversal, repeated quota grain and negative inventory balances. It compares with original source product dates if the source CSV is available. The diagnostics never modify source or prepared data. Review the four new reports before closing the stage.
 
-### 6. Generate the figures
+### 6. Load the SQL Server warehouse
 
-Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.py` and `scripts/03_plot_quality_results.py` in PyCharm after their respective CSV reports are available. Each exports three PNG figures to `assets/figures/` and does not require the original data or a SQL Server connection.
+Install the SQL Server database engine, Microsoft ODBC Driver 18 or 17 and the `pyodbc` Python dependency. Open `scripts/04_load_sql_server.py` in PyCharm, set the server instance name and run it using Windows Integrated Authentication. The default database name is `EnterpriseBI_Portfolio`. Only an empty dedicated database is accepted; no existing data is dropped or replaced. Follow the [model guide](docs/04_dimensional_model.md) for detailed setup and review the six reports after the load commits.
+
+### 7. Generate the figures
+
+Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.py` and `scripts/03_plot_quality_results.py` in PyCharm after their respective CSV reports are available. Each exports three PNG figures to `assets/figures/`; `scripts/04_plot_dimensional_model.py` exports the design matrix and does not require the original data or a SQL Server connection.
 
 ## Repository structure
 
@@ -633,9 +679,9 @@ Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.p
 | `dataset/` | Original warehouse CSV files and SQL definitions, downloaded separately |
 | `data/processed/` | 21 compressed prepared data tables (local only) |
 | `scripts/` | Numbered Python inspection, preparation and plotting scripts |
-| `sql/` | SQL Server reporting views and analysis queries |
+| `sql/` | SQL Server warehouse DDL, foreign keys, indexes, reporting views and validation queries |
 | `reports/tables/` | Exported CSV summaries and analysis reports |
-| `assets/figures/` | Nine generated stage 01–03 figures and future dashboard screenshots |
+| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure and future dashboard screenshots |
 | `docs/` | KPI definitions and data-model documentation |
 | `powerbi/` | Semantic model, DAX measures and dashboard files |
 

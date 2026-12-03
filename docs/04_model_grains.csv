@@ -1,0 +1,22 @@
+table,table_type,reporting_key,grain
+DimDate,dimension,DateKey,One calendar date
+DimProduct,dimension,ProductKey,One source dimension member or version
+DimProductCategory,dimension,ProductCategoryKey,One source dimension member or version
+DimProductSubcategory,dimension,ProductSubcategoryKey,One source dimension member or version
+DimCustomer,dimension,CustomerKey,One source dimension member or version
+DimGeography,dimension,GeographyKey,One source dimension member or version
+DimReseller,dimension,ResellerKey,One source dimension member or version
+DimEmployee,dimension,EmployeeKey,One source dimension member or version
+DimSalesTerritory,dimension,SalesTerritoryKey,One source dimension member or version
+DimPromotion,dimension,PromotionKey,One source dimension member or version
+DimCurrency,dimension,CurrencyKey,One source dimension member or version
+DimAccount,dimension,AccountKey,One source dimension member or version
+DimOrganization,dimension,OrganizationKey,One source dimension member or version
+DimDepartmentGroup,dimension,DepartmentGroupKey,One source dimension member or version
+DimScenario,dimension,ScenarioKey,One source dimension member or version
+FactInternetSales,fact,SalesOrderNumber + SalesOrderLineNumber,One internet sales order line
+FactResellerSales,fact,SalesOrderNumber + SalesOrderLineNumber,One reseller sales order line
+FactFinance,fact,FinanceKey,One finance record (reporting key); business grain also audited
+FactSalesQuota,fact,SalesQuotaKey,One recorded sales quota; employee-quarter is not necessarily unique
+FactProductInventory,fact,ProductKey + DateKey,One product and movement date
+FactCurrencyRate,fact,CurrencyKey + DateKey,One currency and date
