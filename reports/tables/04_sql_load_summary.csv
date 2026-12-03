@@ -1,0 +1,2 @@
+database,tables_loaded,dimensions,facts,columns_loaded,prepared_rows,sql_rows,sql_null_fields,primary_keys,trusted_foreign_keys,supporting_indexes,reporting_views,controls_passed,product_text_fields_verified,invalid_product_intervals,repeated_quota_grain_rows,negative_inventory_rows,load_status,business_quality_status
+EnterpriseBI_Portfolio,21,15,6,279,976065,976065,191656,21,39,6,5,38,13938,200,20,3319,PASS,OPEN_FINDINGS

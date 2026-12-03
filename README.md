@@ -19,7 +19,7 @@
 
 Sales, finance and inventory reports are only useful when their numbers refer to the same business definitions. A sales report can be correct on its own and still disagree with another report if currencies, date filters or relationships are handled differently. I wanted to explore how these problems can be addressed through a dimensional reporting model rather than building a collection of unrelated charts.
 
-This project uses Microsoft's AdventureWorksDW sample data warehouse. It covers online and reseller sales, financial accounts and scenarios, employee sales quotas, exchange rates and product inventory. Python is used for source inspection and data preparation; SQL Server and Power BI are the planned reporting and semantic-model layers.
+This project uses Microsoft's AdventureWorksDW sample data warehouse. It covers online and reseller sales, financial accounts and scenarios, employee sales quotas, exchange rates and product inventory. Python is used for source inspection and data preparation. The SQL Server dimensional model and first business KPI queries are implemented; their execution on the local warehouse is pending. Power BI is the planned semantic-model layer.
 
 The first two stages are complete. Source inspection covered **21 tables, 282 column definitions and 976,065 source records**. Data preparation retained all rows, excluded three unused binary image columns and produced 21 compressed reporting tables with 279 analytical columns. All 21 tables passed the preparation checks, with zero reported conversion errors. Six CSV reports and six figures document the first two stages.
 
@@ -449,6 +449,26 @@ The first-stage audit remains open: the product completeness discrepancy must re
 
 The [Stage 04 model guide](docs/04_dimensional_model.md) documents the SQL schema, reporting grains, local setup, reconciliation rules and deployment safety. Actual SQL Server deployment results are pending a local run; the Python code has been tested on a synthetic fixture and the SQL model has been checked statically.
 
+### Stage 05 — SQL Analytics & Business KPI Development
+
+The initial SQL analytical layer is implemented on top of the Stage 04 reporting views. Instead of assuming that similar sales-line counts imply similar revenue, it calculates recorded net sales, gross profit, margin, order volume, quantities, buyer coverage, average order value and discount rate separately by sales channel and recorded currency key.
+
+Two reporting scopes are defined: each channel's full observed history and the intersection of their observed order-date bounds. The common-period analysis uses the same dates for both channels without assuming that every day or boundary year is complete. Distinct orders retain their channel identity. Average order value is withheld for groups containing orders split across currencies or cut by the selected dates.
+
+| Analytical area | Implemented output |
+|:--|:--|
+| Sales activity | Distinct orders, sales lines, units, observed buyers and product dimension members |
+| Sales profitability | Recorded net sales, transaction product cost, gross profit and margin by channel and currency key |
+| Pricing and discounts | Average selling price, complete-order AOV, discount rate and separately recorded tax and freight |
+| Currency coverage | Exact sales-line currency/date rate-key matches and missing or nonpositive rate counts |
+| Quota readiness | Repeated employee-quarter grain and matched reseller activity, without premature attainment ratios |
+| Finance readiness | Scenario and organization-currency coverage with signed-amount record counts, without premature P&L totals |
+| Inventory readiness | Latest observed date snapshot, product coverage and negative balance history |
+
+The queries reconcile grouped sales values against the independent base fact tables and recheck the deployed table counts and key metadata against Stage 04. No currency conversion is assumed and no amounts across currency groups are combined. Distinct buyers, orders and products must not be added across overlapping groups. The quota and finance reports describe reporting readiness, not target attainment or budget variance.
+
+The [Stage 05 KPI guide](docs/05_business_kpis.md) defines the measures, date scopes, validation rules and output files. The query logic and Python workflow passed 275 checks on a synthetic fixture using a SQL-dialect translation, including an intentional negative reconciliation test conducted separately. Native SQL Server execution and actual KPI results remain pending. The nine CSV reports and four figures will be added only after the successful local execution.
+
 ## Business questions
 
 | Reporting area | Question |
@@ -495,7 +515,7 @@ The first three stages define what can be investigated and where additional repo
 - **Prepared representations:** money is written as exact four-decimal text and identifiers retain their text form. Gzip CSV files have no intrinsic type schema; the conversion profile must guide downstream parsing. Three binary image columns are excluded, not source records.
 - **Preparation reconciliation:** the reports match row and empty-field counts with stage 01; this is profile-level reconciliation rather than an independent byte-level or value-by-value audit of the published files.
 - **Sales and profit:** `SalesAmount` and `TotalProductCost` are candidate measures. Revenue definitions, discounts, monetary units and the correct currency basis must be validated before publishing totals. Gross margin is calculated from aggregate profit and aggregate sales, not from an unweighted mean of individual line margins.
-- **Order grain:** use the validated sales-order and line identifiers; when unifying channels, retain the channel identifier so orders are not accidentally merged.
+- **Order grain:** use the validated sales-order and line identifiers; when unifying channels, retain the channel identifier so orders are not accidentally merged. Stage 05 additionally withholds AOV for a group with partially included or multi-currency orders and reports monetary values by recorded currency key without conversion.
 - **Quota grain:** compare employee-period targets with reseller sales aggregated to the same period only after resolving the repeated employee-quarter target combinations. Do not compare all internet and reseller sales directly with employee quotas.
 - **Financial data:** use the correct account, scenario, organization, reporting period and currency before comparing amounts. Finance and sales fact values are not automatically additive.
 - **Inventory:** `UnitsIn` and `UnitsOut` are movement quantities, while `UnitsBalance` is a balance. Balances should not be summed across dates. Product-date uniqueness passed the initial audit; period coverage, negative balances and stock movement conventions still require interpretation.
@@ -555,6 +575,8 @@ The fact tables keep their own grain and share compatible dimensions. Relationsh
 | `scripts/03_plot_quality_results.py` | Validation outcomes and exceptions | Stage 03 audit reports | Three PNG figures |
 | `scripts/04_load_sql_server.py` | Typed warehouse loading, SQL constraints, indexes, reporting views and source-to-SQL reconciliation | Prepared tables, Stage 02–03 reports, Stage 04 model catalog and SQL files | Six SQL load validation reports |
 | `scripts/04_plot_dimensional_model.py` | Dimensional bus matrix | Stage 04 grain and relationship catalogs | Model PNG |
+| `scripts/05_develop_business_kpis.py` | SQL aggregation, business measures, comparable date scopes and reconciliation | Deployed warehouse, Stage 04 reports and Stage 05 SQL queries | Nine CSV KPI and readiness reports |
+| `scripts/05_plot_kpi_results.py` | Business KPI and coverage visualization | Validated Stage 05 CSV reports | Four PNG figures |
 
 
 ### Stage 01 — Data understanding output files
@@ -627,6 +649,10 @@ These files contain the initial executed audit. See [Stage 03 validation notes](
 
 The Stage 04 load exports six reconciliation reports after a successful database commit. They are described in [the model guide](docs/04_dimensional_model.md) and will be added to the repository after the real deployment.
 
+### Stage 05 — SQL and analytical output files
+
+The nine read-only queries are in `sql/05_*.sql`. The [KPI guide](docs/05_business_kpis.md) lists their individual responsibilities and the report schemas. After successful local execution, the driver exports nine CSV files to `reports/tables/`: the KPI summary, all-time and common-period sales measures, order quality, exchange-rate coverage, quota readiness, finance readiness, inventory indicators and individual validation checks. The companion plotting script exports four figures under `assets/figures/`. No Stage 05 result files are listed as completed before execution.
+
 ### Implementation status
 
 | Stage | Activity | Status |
@@ -635,7 +661,8 @@ The Stage 04 load exports six reconciliation reports after a successful database
 | 02 | Prepare source tables and convert types | Complete |
 | 03 | Check business keys, relationships and data quality | Initial audit complete; findings under review |
 | 04 | Dimensional model and SQL Server integration | Implemented; awaiting local load |
-| 05–07 | Build and validate SQL reporting analyses | Planned |
+| 05 | SQL analytics and business KPI development | Implemented; awaiting local execution |
+| 06–07 | Extend SQL reporting analyses | Planned |
 | 08–13 | Sales KPIs, trends, product, customer and channel analysis | Planned |
 | 14–17 | Sales targets, financial performance, inventory and KPI validation | Planned |
 | 18–20 | Power BI semantic model, management dashboards and business report | Planned |
@@ -668,9 +695,13 @@ Run `scripts/03_diagnose_quality_findings.py` to investigate the product complet
 
 Install the SQL Server database engine, Microsoft ODBC Driver 18 or 17 and the `pyodbc` Python dependency. Open `scripts/04_load_sql_server.py` in PyCharm, set the server instance name and run it using Windows Integrated Authentication. The default database name is `EnterpriseBI_Portfolio`. Only an empty dedicated database is accepted; no existing data is dropped or replaced. Follow the [model guide](docs/04_dimensional_model.md) for detailed setup and review the six reports after the load commits.
 
-### 7. Generate the figures
+### 7. Develop the SQL business KPIs
 
-Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.py` and `scripts/03_plot_quality_results.py` in PyCharm after their respective CSV reports are available. Each exports three PNG figures to `assets/figures/`; `scripts/04_plot_dimensional_model.py` exports the design matrix and does not require the original data or a SQL Server connection.
+After Stage 04 has committed successfully, run `scripts/05_develop_business_kpis.py` with the same SQL Server instance and database settings. It requires the Stage 04 load summary and row reconciliation reports and runs nine read-only queries without changing the database. Review the nine output CSV files and check that all technical validations pass. See the [Stage 05 KPI guide](docs/05_business_kpis.md) for definitions, limitations and the report list.
+
+### 8. Generate the figures
+
+Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.py` and `scripts/03_plot_quality_results.py` in PyCharm after their respective CSV reports are available. Each exports three PNG figures to `assets/figures/`; `scripts/04_plot_dimensional_model.py` exports the design matrix and does not require the original data or a SQL Server connection. Run `scripts/05_plot_kpi_results.py` after the successful KPI execution to generate four additional result figures.
 
 ## Repository structure
 
@@ -679,9 +710,9 @@ Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.p
 | `dataset/` | Original warehouse CSV files and SQL definitions, downloaded separately |
 | `data/processed/` | 21 compressed prepared data tables (local only) |
 | `scripts/` | Numbered Python inspection, preparation and plotting scripts |
-| `sql/` | SQL Server warehouse DDL, foreign keys, indexes, reporting views and validation queries |
+| `sql/` | SQL Server warehouse DDL, relationships, indexes, reporting views, KPI queries and reconciliation |
 | `reports/tables/` | Exported CSV summaries and analysis reports |
-| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure and future dashboard screenshots |
+| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, Stage 05 figures after execution and future dashboard screenshots |
 | `docs/` | KPI definitions and data-model documentation |
 | `powerbi/` | Semantic model, DAX measures and dashboard files |
 

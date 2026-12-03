@@ -1,0 +1,685 @@
+area,group,metric,expected,actual,tolerance,status
+model,,database_name,enterprisebi_portfolio,enterprisebi_portfolio,,PASS
+model,,warehouse_tables,21,21,,PASS
+model,,warehouse_columns,279,279,,PASS
+model,,primary_keys,21,21,,PASS
+model,,foreign_keys,39,39,,PASS
+model,,trusted_foreign_keys,39,39,,PASS
+model,,reporting_views,5,5,,PASS
+model,,table_scope,"['DimAccount', 'DimCurrency', 'DimCustomer', 'DimDate', 'DimDepartmentGroup', 'DimEmployee', 'DimGeography', 'DimOrganization', 'DimProduct', 'DimProductCategory', 'DimProductSubcategory', 'DimPromotion', 'DimReseller', 'DimSalesTerritory', 'DimScenario', 'FactCurrencyRate', 'FactFinance', 'FactInternetSales', 'FactProductInventory', 'FactResellerSales', 'FactSalesQuota']","['DimAccount', 'DimCurrency', 'DimCustomer', 'DimDate', 'DimDepartmentGroup', 'DimEmployee', 'DimGeography', 'DimOrganization', 'DimProduct', 'DimProductCategory', 'DimProductSubcategory', 'DimPromotion', 'DimReseller', 'DimSalesTerritory', 'DimScenario', 'FactCurrencyRate', 'FactFinance', 'FactInternetSales', 'FactProductInventory', 'FactResellerSales', 'FactSalesQuota']",,PASS
+source_counts,DimDate,rows,3652,3652,,PASS
+source_counts,DimProduct,rows,606,606,,PASS
+source_counts,DimProductCategory,rows,4,4,,PASS
+source_counts,DimProductSubcategory,rows,37,37,,PASS
+source_counts,DimCustomer,rows,18484,18484,,PASS
+source_counts,DimGeography,rows,655,655,,PASS
+source_counts,DimReseller,rows,701,701,,PASS
+source_counts,DimEmployee,rows,296,296,,PASS
+source_counts,DimSalesTerritory,rows,11,11,,PASS
+source_counts,DimPromotion,rows,16,16,,PASS
+source_counts,DimCurrency,rows,105,105,,PASS
+source_counts,DimAccount,rows,99,99,,PASS
+source_counts,DimOrganization,rows,14,14,,PASS
+source_counts,DimDepartmentGroup,rows,7,7,,PASS
+source_counts,DimScenario,rows,3,3,,PASS
+source_counts,FactInternetSales,rows,60398,60398,,PASS
+source_counts,FactResellerSales,rows,60855,60855,,PASS
+source_counts,FactFinance,rows,39409,39409,,PASS
+source_counts,FactSalesQuota,rows,163,163,,PASS
+source_counts,FactProductInventory,rows,776286,776286,,PASS
+source_counts,FactCurrencyRate,rows,14264,14264,,PASS
+sales_all_time,,unique_kpi_groups,11,11,,PASS
+sales_all_time,,unique_source_groups,11,11,,PASS
+sales_all_time,,channel_currency_scope,"[('Internet', 6), ('Internet', 19), ('Internet', 29), ('Internet', 39), ('Internet', 98), ('Internet', 100), ('Reseller', 6), ('Reseller', 19), ('Reseller', 36), ('Reseller', 98), ('Reseller', 100)]","[('Internet', 6), ('Internet', 19), ('Internet', 29), ('Internet', 39), ('Internet', 98), ('Internet', 100), ('Reseller', 6), ('Reseller', 19), ('Reseller', 36), ('Reseller', 98), ('Reseller', 100)]",,PASS
+sales_all_time,Internet | CurrencyKey 6,sales_lines,12988,12988,,PASS
+sales_all_time,Internet | CurrencyKey 6,order_count,6550,6550,,PASS
+sales_all_time,Internet | CurrencyKey 6,units_sold,12988,12988,,PASS
+sales_all_time,Internet | CurrencyKey 6,active_products,158,158,,PASS
+sales_all_time,Internet | CurrencyKey 6,active_buyers,3536,3536,,PASS
+sales_all_time,Internet | CurrencyKey 6,first_order_date,2010-12-29,2010-12-29,,PASS
+sales_all_time,Internet | CurrencyKey 6,last_order_date,2013-12-29,2013-12-29,,PASS
+sales_all_time,Internet | CurrencyKey 6,observed_order_days,1028,1028,,PASS
+sales_all_time,Internet | CurrencyKey 6,extended_amount,9051988.0844,9051988.0844,,PASS
+sales_all_time,Internet | CurrencyKey 6,discount_amount,0.0000,0.0000,,PASS
+sales_all_time,Internet | CurrencyKey 6,net_sales,9051988.0844,9051988.0844,,PASS
+sales_all_time,Internet | CurrencyKey 6,product_cost,5371031.7208,5371031.7208,,PASS
+sales_all_time,Internet | CurrencyKey 6,gross_profit,3680956.3636,3680956.3636,,PASS
+sales_all_time,Internet | CurrencyKey 6,tax_amount,724159.0666,724159.0666,,PASS
+sales_all_time,Internet | CurrencyKey 6,freight_amount,226300.2845,226300.2845,,PASS
+sales_all_time,Internet | CurrencyKey 6,gross_profit_identity,3680956.3636,3680956.3636,,PASS
+sales_all_time,Internet | CurrencyKey 6,discount_reconciliation_residual,0,0.0000,2.5976,PASS
+sales_all_time,Internet | CurrencyKey 6,order_completeness_range,True,True,,PASS
+sales_all_time,Internet | CurrencyKey 6,date_scope,True,True,,PASS
+sales_all_time,Internet | CurrencyKey 6,gross_margin_pct,40.66461786382242798967332675,40.664618,0.000001,PASS
+sales_all_time,Internet | CurrencyKey 6,avg_order_value,1381.982913648854961832061069,1381.9829,0.0001,PASS
+sales_all_time,Internet | CurrencyKey 6,avg_selling_price,696.9501142901139513396981829,696.9501,0.0001,PASS
+sales_all_time,Internet | CurrencyKey 6,discount_rate_pct,0,0.000000,0.000001,PASS
+sales_all_time,Internet | CurrencyKey 19,sales_lines,7135,7135,,PASS
+sales_all_time,Internet | CurrencyKey 19,order_count,3147,3147,,PASS
+sales_all_time,Internet | CurrencyKey 19,units_sold,7135,7135,,PASS
+sales_all_time,Internet | CurrencyKey 19,active_products,151,151,,PASS
+sales_all_time,Internet | CurrencyKey 19,active_buyers,1506,1506,,PASS
+sales_all_time,Internet | CurrencyKey 19,first_order_date,2010-12-29,2010-12-29,,PASS
+sales_all_time,Internet | CurrencyKey 19,last_order_date,2013-12-29,2013-12-29,,PASS
+sales_all_time,Internet | CurrencyKey 19,observed_order_days,571,571,,PASS
+sales_all_time,Internet | CurrencyKey 19,extended_amount,1806517.4446,1806517.4446,,PASS
+sales_all_time,Internet | CurrencyKey 19,discount_amount,0.0000,0.0000,,PASS
+sales_all_time,Internet | CurrencyKey 19,net_sales,1806517.4446,1806517.4446,,PASS
+sales_all_time,Internet | CurrencyKey 19,product_cost,1045363.8573,1045363.8573,,PASS
+sales_all_time,Internet | CurrencyKey 19,gross_profit,761153.5873,761153.5873,,PASS
+sales_all_time,Internet | CurrencyKey 19,tax_amount,144521.3981,144521.3981,,PASS
+sales_all_time,Internet | CurrencyKey 19,freight_amount,45163.2422,45163.2422,,PASS
+sales_all_time,Internet | CurrencyKey 19,gross_profit_identity,761153.5873,761153.5873,,PASS
+sales_all_time,Internet | CurrencyKey 19,discount_reconciliation_residual,0,0.0000,1.4270,PASS
+sales_all_time,Internet | CurrencyKey 19,order_completeness_range,True,True,,PASS
+sales_all_time,Internet | CurrencyKey 19,date_scope,True,True,,PASS
+sales_all_time,Internet | CurrencyKey 19,gross_margin_pct,42.13375240716454911558621547,42.133752,0.000001,PASS
+sales_all_time,Internet | CurrencyKey 19,avg_order_value,574.0443103272958373053701938,574.0443,0.0001,PASS
+sales_all_time,Internet | CurrencyKey 19,avg_selling_price,253.1909522915206727400140154,253.1910,0.0001,PASS
+sales_all_time,Internet | CurrencyKey 19,discount_rate_pct,0,0.000000,0.000001,PASS
+sales_all_time,Internet | CurrencyKey 29,sales_lines,76,76,,PASS
+sales_all_time,Internet | CurrencyKey 29,order_count,76,76,,PASS
+sales_all_time,Internet | CurrencyKey 29,units_sold,76,76,,PASS
+sales_all_time,Internet | CurrencyKey 29,active_products,18,18,,PASS
+sales_all_time,Internet | CurrencyKey 29,active_buyers,76,76,,PASS
+sales_all_time,Internet | CurrencyKey 29,first_order_date,2011-01-01,2011-01-01,,PASS
+sales_all_time,Internet | CurrencyKey 29,last_order_date,2011-06-30,2011-06-30,,PASS
+sales_all_time,Internet | CurrencyKey 29,observed_order_days,64,64,,PASS
+sales_all_time,Internet | CurrencyKey 29,extended_amount,237784.9902,237784.9902,,PASS
+sales_all_time,Internet | CurrencyKey 29,discount_amount,0.0000,0.0000,,PASS
+sales_all_time,Internet | CurrencyKey 29,net_sales,237784.9902,237784.9902,,PASS
+sales_all_time,Internet | CurrencyKey 29,product_cost,142211.4949,142211.4949,,PASS
+sales_all_time,Internet | CurrencyKey 29,gross_profit,95573.4953,95573.4953,,PASS
+sales_all_time,Internet | CurrencyKey 29,tax_amount,19022.7997,19022.7997,,PASS
+sales_all_time,Internet | CurrencyKey 29,freight_amount,5944.6285,5944.6285,,PASS
+sales_all_time,Internet | CurrencyKey 29,gross_profit_identity,95573.4953,95573.4953,,PASS
+sales_all_time,Internet | CurrencyKey 29,discount_reconciliation_residual,0,0.0000,0.0152,PASS
+sales_all_time,Internet | CurrencyKey 29,order_completeness_range,True,True,,PASS
+sales_all_time,Internet | CurrencyKey 29,date_scope,True,True,,PASS
+sales_all_time,Internet | CurrencyKey 29,gross_margin_pct,40.19324147399443381687428309,40.193241,0.000001,PASS
+sales_all_time,Internet | CurrencyKey 29,avg_order_value,3128.749871052631578947368421,3128.7499,0.0001,PASS
+sales_all_time,Internet | CurrencyKey 29,avg_selling_price,3128.749871052631578947368421,3128.7499,0.0001,PASS
+sales_all_time,Internet | CurrencyKey 29,discount_rate_pct,0,0.000000,0.000001,PASS
+sales_all_time,Internet | CurrencyKey 39,sales_lines,59,59,,PASS
+sales_all_time,Internet | CurrencyKey 39,order_count,59,59,,PASS
+sales_all_time,Internet | CurrencyKey 39,units_sold,59,59,,PASS
+sales_all_time,Internet | CurrencyKey 39,active_products,18,18,,PASS
+sales_all_time,Internet | CurrencyKey 39,active_buyers,59,59,,PASS
+sales_all_time,Internet | CurrencyKey 39,first_order_date,2010-12-29,2010-12-29,,PASS
+sales_all_time,Internet | CurrencyKey 39,last_order_date,2011-06-27,2011-06-27,,PASS
+sales_all_time,Internet | CurrencyKey 39,observed_order_days,51,51,,PASS
+sales_all_time,Internet | CurrencyKey 39,extended_amount,180571.6920,180571.6920,,PASS
+sales_all_time,Internet | CurrencyKey 39,discount_amount,0.0000,0.0000,,PASS
+sales_all_time,Internet | CurrencyKey 39,net_sales,180571.6920,180571.6920,,PASS
+sales_all_time,Internet | CurrencyKey 39,product_cost,108108.2606,108108.2606,,PASS
+sales_all_time,Internet | CurrencyKey 39,gross_profit,72463.4314,72463.4314,,PASS
+sales_all_time,Internet | CurrencyKey 39,tax_amount,14445.7358,14445.7358,,PASS
+sales_all_time,Internet | CurrencyKey 39,freight_amount,4514.2952,4514.2952,,PASS
+sales_all_time,Internet | CurrencyKey 39,gross_profit_identity,72463.4314,72463.4314,,PASS
+sales_all_time,Internet | CurrencyKey 39,discount_reconciliation_residual,0,0.0000,0.0118,PASS
+sales_all_time,Internet | CurrencyKey 39,order_completeness_range,True,True,,PASS
+sales_all_time,Internet | CurrencyKey 39,date_scope,True,True,,PASS
+sales_all_time,Internet | CurrencyKey 39,gross_margin_pct,40.13000631350344770541331584,40.130006,0.000001,PASS
+sales_all_time,Internet | CurrencyKey 39,avg_order_value,3060.537152542372881355932203,3060.5372,0.0001,PASS
+sales_all_time,Internet | CurrencyKey 39,avg_selling_price,3060.537152542372881355932203,3060.5372,0.0001,PASS
+sales_all_time,Internet | CurrencyKey 39,discount_rate_pct,0,0.000000,0.000001,PASS
+sales_all_time,Internet | CurrencyKey 98,sales_lines,6740,6740,,PASS
+sales_all_time,Internet | CurrencyKey 98,order_count,2967,2967,,PASS
+sales_all_time,Internet | CurrencyKey 98,units_sold,6740,6740,,PASS
+sales_all_time,Internet | CurrencyKey 98,active_products,155,155,,PASS
+sales_all_time,Internet | CurrencyKey 98,active_buyers,1889,1889,,PASS
+sales_all_time,Internet | CurrencyKey 98,first_order_date,2010-12-31,2010-12-31,,PASS
+sales_all_time,Internet | CurrencyKey 98,last_order_date,2013-12-29,2013-12-29,,PASS
+sales_all_time,Internet | CurrencyKey 98,observed_order_days,752,752,,PASS
+sales_all_time,Internet | CurrencyKey 98,extended_amount,3388349.6909,3388349.6909,,PASS
+sales_all_time,Internet | CurrencyKey 98,discount_amount,0.0000,0.0000,,PASS
+sales_all_time,Internet | CurrencyKey 98,net_sales,3388349.6909,3388349.6909,,PASS
+sales_all_time,Internet | CurrencyKey 98,product_cost,1999809.8571,1999809.8571,,PASS
+sales_all_time,Internet | CurrencyKey 98,gross_profit,1388539.8338,1388539.8338,,PASS
+sales_all_time,Internet | CurrencyKey 98,tax_amount,271067.9803,271067.9803,,PASS
+sales_all_time,Internet | CurrencyKey 98,freight_amount,84709.0535,84709.0535,,PASS
+sales_all_time,Internet | CurrencyKey 98,gross_profit_identity,1388539.8338,1388539.8338,,PASS
+sales_all_time,Internet | CurrencyKey 98,discount_reconciliation_residual,0,0.0000,1.3480,PASS
+sales_all_time,Internet | CurrencyKey 98,order_completeness_range,True,True,,PASS
+sales_all_time,Internet | CurrencyKey 98,date_scope,True,True,,PASS
+sales_all_time,Internet | CurrencyKey 98,gross_margin_pct,40.97982677316819560738685857,40.979827,0.000001,PASS
+sales_all_time,Internet | CurrencyKey 98,avg_order_value,1142.012029288843950117964274,1142.0120,0.0001,PASS
+sales_all_time,Internet | CurrencyKey 98,avg_selling_price,502.7225060682492581602373887,502.7225,0.0001,PASS
+sales_all_time,Internet | CurrencyKey 98,discount_rate_pct,0,0.000000,0.000001,PASS
+sales_all_time,Internet | CurrencyKey 100,sales_lines,33400,33400,,PASS
+sales_all_time,Internet | CurrencyKey 100,order_count,14860,14860,,PASS
+sales_all_time,Internet | CurrencyKey 100,units_sold,33400,33400,,PASS
+sales_all_time,Internet | CurrencyKey 100,active_products,158,158,,PASS
+sales_all_time,Internet | CurrencyKey 100,active_buyers,11818,11818,,PASS
+sales_all_time,Internet | CurrencyKey 100,first_order_date,2010-12-29,2010-12-29,,PASS
+sales_all_time,Internet | CurrencyKey 100,last_order_date,2014-01-28,2014-01-28,,PASS
+sales_all_time,Internet | CurrencyKey 100,observed_order_days,1083,1083,,PASS
+sales_all_time,Internet | CurrencyKey 100,extended_amount,14693465.3186,14693465.3186,,PASS
+sales_all_time,Internet | CurrencyKey 100,discount_amount,0.0000,0.0000,,PASS
+sales_all_time,Internet | CurrencyKey 100,net_sales,14693465.3186,14693465.3186,,PASS
+sales_all_time,Internet | CurrencyKey 100,product_cost,8611268.3850,8611268.3850,,PASS
+sales_all_time,Internet | CurrencyKey 100,gross_profit,6082196.9336,6082196.9336,,PASS
+sales_all_time,Internet | CurrencyKey 100,tax_amount,1175477.2496,1175477.2496,,PASS
+sales_all_time,Internet | CurrencyKey 100,freight_amount,367338.1052,367338.1052,,PASS
+sales_all_time,Internet | CurrencyKey 100,gross_profit_identity,6082196.9336,6082196.9336,,PASS
+sales_all_time,Internet | CurrencyKey 100,discount_reconciliation_residual,0,0.0000,6.6800,PASS
+sales_all_time,Internet | CurrencyKey 100,order_completeness_range,True,True,,PASS
+sales_all_time,Internet | CurrencyKey 100,date_scope,True,True,,PASS
+sales_all_time,Internet | CurrencyKey 100,gross_margin_pct,41.39389042488660847738273709,41.393890,0.000001,PASS
+sales_all_time,Internet | CurrencyKey 100,avg_order_value,988.7930900807537012113055182,988.7931,0.0001,PASS
+sales_all_time,Internet | CurrencyKey 100,avg_selling_price,439.9241113353293413173652695,439.9241,0.0001,PASS
+sales_all_time,Internet | CurrencyKey 100,discount_rate_pct,0,0.000000,0.000001,PASS
+sales_all_time,Reseller | CurrencyKey 6,sales_lines,1713,1713,,PASS
+sales_all_time,Reseller | CurrencyKey 6,order_count,125,125,,PASS
+sales_all_time,Reseller | CurrencyKey 6,units_sold,4948,4948,,PASS
+sales_all_time,Reseller | CurrencyKey 6,active_products,117,117,,PASS
+sales_all_time,Reseller | CurrencyKey 6,active_buyers,34,34,,PASS
+sales_all_time,Reseller | CurrencyKey 6,first_order_date,2012-12-28,2012-12-28,,PASS
+sales_all_time,Reseller | CurrencyKey 6,last_order_date,2013-11-29,2013-11-29,,PASS
+sales_all_time,Reseller | CurrencyKey 6,observed_order_days,12,12,,PASS
+sales_all_time,Reseller | CurrencyKey 6,extended_amount,1622869.4219,1622869.4219,,PASS
+sales_all_time,Reseller | CurrencyKey 6,discount_amount,28534.0476,28534.0476,,PASS
+sales_all_time,Reseller | CurrencyKey 6,net_sales,1594335.3767,1594335.3767,,PASS
+sales_all_time,Reseller | CurrencyKey 6,product_cost,1703056.2588,1703056.2588,,PASS
+sales_all_time,Reseller | CurrencyKey 6,gross_profit,-108720.8821,-108720.8821,,PASS
+sales_all_time,Reseller | CurrencyKey 6,tax_amount,127546.8332,127546.8332,,PASS
+sales_all_time,Reseller | CurrencyKey 6,freight_amount,39858.4205,39858.4205,,PASS
+sales_all_time,Reseller | CurrencyKey 6,gross_profit_identity,-108720.8821,-108720.8821,,PASS
+sales_all_time,Reseller | CurrencyKey 6,discount_reconciliation_residual,0,-0.0024,0.3426,PASS
+sales_all_time,Reseller | CurrencyKey 6,order_completeness_range,True,True,,PASS
+sales_all_time,Reseller | CurrencyKey 6,date_scope,True,True,,PASS
+sales_all_time,Reseller | CurrencyKey 6,gross_margin_pct,-6.819197747780866888669848581,-6.819198,0.000001,PASS
+sales_all_time,Reseller | CurrencyKey 6,avg_order_value,12754.6830136,12754.6830,0.0001,PASS
+sales_all_time,Reseller | CurrencyKey 6,avg_selling_price,322.2181440379951495553759095,322.2181,0.0001,PASS
+sales_all_time,Reseller | CurrencyKey 6,discount_rate_pct,1.758246671909888673218829597,1.758247,0.000001,PASS
+sales_all_time,Reseller | CurrencyKey 19,sales_lines,11444,11444,,PASS
+sales_all_time,Reseller | CurrencyKey 19,order_count,692,692,,PASS
+sales_all_time,Reseller | CurrencyKey 19,units_sold,41761,41761,,PASS
+sales_all_time,Reseller | CurrencyKey 19,active_products,329,329,,PASS
+sales_all_time,Reseller | CurrencyKey 19,active_buyers,106,106,,PASS
+sales_all_time,Reseller | CurrencyKey 19,first_order_date,2010-12-29,2010-12-29,,PASS
+sales_all_time,Reseller | CurrencyKey 19,last_order_date,2013-11-29,2013-11-29,,PASS
+sales_all_time,Reseller | CurrencyKey 19,observed_order_days,36,36,,PASS
+sales_all_time,Reseller | CurrencyKey 19,extended_amount,14463280.1510,14463280.1510,,PASS
+sales_all_time,Reseller | CurrencyKey 19,discount_amount,85354.5609,85354.5609,,PASS
+sales_all_time,Reseller | CurrencyKey 19,net_sales,14377925.5965,14377925.5965,,PASS
+sales_all_time,Reseller | CurrencyKey 19,product_cost,14199698.5051,14199698.5051,,PASS
+sales_all_time,Reseller | CurrencyKey 19,gross_profit,178227.0914,178227.0914,,PASS
+sales_all_time,Reseller | CurrencyKey 19,tax_amount,1150234.0170,1150234.0170,,PASS
+sales_all_time,Reseller | CurrencyKey 19,freight_amount,359448.3141,359448.3141,,PASS
+sales_all_time,Reseller | CurrencyKey 19,gross_profit_identity,178227.0914,178227.0914,,PASS
+sales_all_time,Reseller | CurrencyKey 19,discount_reconciliation_residual,0,-0.0064,2.2888,PASS
+sales_all_time,Reseller | CurrencyKey 19,order_completeness_range,True,True,,PASS
+sales_all_time,Reseller | CurrencyKey 19,date_scope,True,True,,PASS
+sales_all_time,Reseller | CurrencyKey 19,gross_margin_pct,1.239588355105868627034107076,1.239588,0.000001,PASS
+sales_all_time,Reseller | CurrencyKey 19,avg_order_value,20777.34912789017341040462428,20777.3491,0.0001,PASS
+sales_all_time,Reseller | CurrencyKey 19,avg_selling_price,344.2907400804578434424463016,344.2907,0.0001,PASS
+sales_all_time,Reseller | CurrencyKey 19,discount_rate_pct,0.5901466334668110101243658058,0.590147,0.000001,PASS
+sales_all_time,Reseller | CurrencyKey 36,sales_lines,2295,2295,,PASS
+sales_all_time,Reseller | CurrencyKey 36,order_count,163,163,,PASS
+sales_all_time,Reseller | CurrencyKey 36,units_sold,9452,9452,,PASS
+sales_all_time,Reseller | CurrencyKey 36,active_products,222,222,,PASS
+sales_all_time,Reseller | CurrencyKey 36,active_buyers,38,38,,PASS
+sales_all_time,Reseller | CurrencyKey 36,first_order_date,2011-12-29,2011-12-29,,PASS
+sales_all_time,Reseller | CurrencyKey 36,last_order_date,2013-11-29,2013-11-29,,PASS
+sales_all_time,Reseller | CurrencyKey 36,observed_order_days,24,24,,PASS
+sales_all_time,Reseller | CurrencyKey 36,extended_amount,2511175.3767,2511175.3767,,PASS
+sales_all_time,Reseller | CurrencyKey 36,discount_amount,36639.6708,36639.6708,,PASS
+sales_all_time,Reseller | CurrencyKey 36,net_sales,2474535.7092,2474535.7092,,PASS
+sales_all_time,Reseller | CurrencyKey 36,product_cost,2604092.7073,2604092.7073,,PASS
+sales_all_time,Reseller | CurrencyKey 36,gross_profit,-129556.9981,-129556.9981,,PASS
+sales_all_time,Reseller | CurrencyKey 36,tax_amount,197962.8533,197962.8533,,PASS
+sales_all_time,Reseller | CurrencyKey 36,freight_amount,61863.4355,61863.4355,,PASS
+sales_all_time,Reseller | CurrencyKey 36,gross_profit_identity,-129556.9981,-129556.9981,,PASS
+sales_all_time,Reseller | CurrencyKey 36,discount_reconciliation_residual,0,-0.0033,0.4590,PASS
+sales_all_time,Reseller | CurrencyKey 36,order_completeness_range,True,True,,PASS
+sales_all_time,Reseller | CurrencyKey 36,date_scope,True,True,,PASS
+sales_all_time,Reseller | CurrencyKey 36,gross_margin_pct,-5.235608345368548622114990168,-5.235608,0.000001,PASS
+sales_all_time,Reseller | CurrencyKey 36,avg_order_value,15181.20066993865030674846626,15181.2007,0.0001,PASS
+sales_all_time,Reseller | CurrencyKey 36,avg_selling_price,261.8002231485399915361828185,261.8002,0.0001,PASS
+sales_all_time,Reseller | CurrencyKey 36,discount_rate_pct,1.459064593415579424114699667,1.459065,0.000001,PASS
+sales_all_time,Reseller | CurrencyKey 98,sales_lines,3520,3520,,PASS
+sales_all_time,Reseller | CurrencyKey 98,order_count,188,188,,PASS
+sales_all_time,Reseller | CurrencyKey 98,units_sold,13193,13193,,PASS
+sales_all_time,Reseller | CurrencyKey 98,active_products,273,273,,PASS
+sales_all_time,Reseller | CurrencyKey 98,active_buyers,38,38,,PASS
+sales_all_time,Reseller | CurrencyKey 98,first_order_date,2011-12-29,2011-12-29,,PASS
+sales_all_time,Reseller | CurrencyKey 98,last_order_date,2013-11-29,2013-11-29,,PASS
+sales_all_time,Reseller | CurrencyKey 98,observed_order_days,24,24,,PASS
+sales_all_time,Reseller | CurrencyKey 98,extended_amount,4311126.8860,4311126.8860,,PASS
+sales_all_time,Reseller | CurrencyKey 98,discount_amount,32118.0617,32118.0617,,PASS
+sales_all_time,Reseller | CurrencyKey 98,net_sales,4279008.8266,4279008.8266,,PASS
+sales_all_time,Reseller | CurrencyKey 98,product_cost,4272626.9193,4272626.9193,,PASS
+sales_all_time,Reseller | CurrencyKey 98,gross_profit,6381.9073,6381.9073,,PASS
+sales_all_time,Reseller | CurrencyKey 98,tax_amount,342320.6972,342320.6972,,PASS
+sales_all_time,Reseller | CurrencyKey 98,freight_amount,106975.2828,106975.2828,,PASS
+sales_all_time,Reseller | CurrencyKey 98,gross_profit_identity,6381.9073,6381.9073,,PASS
+sales_all_time,Reseller | CurrencyKey 98,discount_reconciliation_residual,0,-0.0023,0.7040,PASS
+sales_all_time,Reseller | CurrencyKey 98,order_completeness_range,True,True,,PASS
+sales_all_time,Reseller | CurrencyKey 98,date_scope,True,True,,PASS
+sales_all_time,Reseller | CurrencyKey 98,gross_margin_pct,0.1491445229167922464691650655,0.149145,0.000001,PASS
+sales_all_time,Reseller | CurrencyKey 98,avg_order_value,22760.68524787234042553191489,22760.6852,0.0001,PASS
+sales_all_time,Reseller | CurrencyKey 98,avg_selling_price,324.3393334798756916546653528,324.3393,0.0001,PASS
+sales_all_time,Reseller | CurrencyKey 98,discount_rate_pct,0.7450038597634539676130516006,0.745004,0.000001,PASS
+sales_all_time,Reseller | CurrencyKey 100,sales_lines,41883,41883,,PASS
+sales_all_time,Reseller | CurrencyKey 100,order_count,2628,2628,,PASS
+sales_all_time,Reseller | CurrencyKey 100,units_sold,145024,145024,,PASS
+sales_all_time,Reseller | CurrencyKey 100,active_products,333,333,,PASS
+sales_all_time,Reseller | CurrencyKey 100,active_buyers,421,421,,PASS
+sales_all_time,Reseller | CurrencyKey 100,first_order_date,2010-12-29,2010-12-29,,PASS
+sales_all_time,Reseller | CurrencyKey 100,last_order_date,2013-11-29,2013-11-29,,PASS
+sales_all_time,Reseller | CurrencyKey 100,observed_order_days,36,36,,PASS
+sales_all_time,Reseller | CurrencyKey 100,extended_amount,58069653.0351,58069653.0351,,PASS
+sales_all_time,Reseller | CurrencyKey 100,discount_amount,344861.5852,344861.5852,,PASS
+sales_all_time,Reseller | CurrencyKey 100,net_sales,57724791.4733,57724791.4733,,PASS
+sales_all_time,Reseller | CurrencyKey 100,product_cost,57200639.9885,57200639.9885,,PASS
+sales_all_time,Reseller | CurrencyKey 100,gross_profit,524151.4848,524151.4848,,PASS
+sales_all_time,Reseller | CurrencyKey 100,tax_amount,4617983.2059,4617983.2059,,PASS
+sales_all_time,Reseller | CurrencyKey 100,freight_amount,1443120.4629,1443120.4629,,PASS
+sales_all_time,Reseller | CurrencyKey 100,gross_profit_identity,524151.4848,524151.4848,,PASS
+sales_all_time,Reseller | CurrencyKey 100,discount_reconciliation_residual,0,-0.0234,8.3766,PASS
+sales_all_time,Reseller | CurrencyKey 100,order_completeness_range,True,True,,PASS
+sales_all_time,Reseller | CurrencyKey 100,date_scope,True,True,,PASS
+sales_all_time,Reseller | CurrencyKey 100,gross_margin_pct,0.9080179787958884188234828147,0.908018,0.000001,PASS
+sales_all_time,Reseller | CurrencyKey 100,avg_order_value,21965.29355909436834094368341,21965.2936,0.0001,PASS
+sales_all_time,Reseller | CurrencyKey 100,avg_selling_price,398.0361283187610326566637246,398.0361,0.0001,PASS
+sales_all_time,Reseller | CurrencyKey 100,discount_rate_pct,0.5938757460657628057996441879,0.593876,0.000001,PASS
+sales_common_period,,unique_kpi_groups,11,11,,PASS
+sales_common_period,,unique_source_groups,11,11,,PASS
+sales_common_period,,channel_currency_scope,"[('Internet', 6), ('Internet', 19), ('Internet', 29), ('Internet', 39), ('Internet', 98), ('Internet', 100), ('Reseller', 6), ('Reseller', 19), ('Reseller', 36), ('Reseller', 98), ('Reseller', 100)]","[('Internet', 6), ('Internet', 19), ('Internet', 29), ('Internet', 39), ('Internet', 98), ('Internet', 100), ('Reseller', 6), ('Reseller', 19), ('Reseller', 36), ('Reseller', 98), ('Reseller', 100)]",,PASS
+sales_common_period,Internet | CurrencyKey 6,sales_lines,11817,11817,,PASS
+sales_common_period,Internet | CurrencyKey 6,order_count,6065,6065,,PASS
+sales_common_period,Internet | CurrencyKey 6,units_sold,11817,11817,,PASS
+sales_common_period,Internet | CurrencyKey 6,active_products,158,158,,PASS
+sales_common_period,Internet | CurrencyKey 6,active_buyers,3427,3427,,PASS
+sales_common_period,Internet | CurrencyKey 6,first_order_date,2010-12-29,2010-12-29,,PASS
+sales_common_period,Internet | CurrencyKey 6,last_order_date,2013-11-29,2013-11-29,,PASS
+sales_common_period,Internet | CurrencyKey 6,observed_order_days,998,998,,PASS
+sales_common_period,Internet | CurrencyKey 6,extended_amount,8580008.8444,8580008.8444,,PASS
+sales_common_period,Internet | CurrencyKey 6,discount_amount,0.0000,0.0000,,PASS
+sales_common_period,Internet | CurrencyKey 6,net_sales,8580008.8444,8580008.8444,,PASS
+sales_common_period,Internet | CurrencyKey 6,product_cost,5087658.5215,5087658.5215,,PASS
+sales_common_period,Internet | CurrencyKey 6,gross_profit,3492350.3229,3492350.3229,,PASS
+sales_common_period,Internet | CurrencyKey 6,tax_amount,686400.7274,686400.7274,,PASS
+sales_common_period,Internet | CurrencyKey 6,freight_amount,214500.7492,214500.7492,,PASS
+sales_common_period,Internet | CurrencyKey 6,gross_profit_identity,3492350.3229,3492350.3229,,PASS
+sales_common_period,Internet | CurrencyKey 6,discount_reconciliation_residual,0,0.0000,2.3634,PASS
+sales_common_period,Internet | CurrencyKey 6,order_completeness_range,True,True,,PASS
+sales_common_period,Internet | CurrencyKey 6,date_scope,True,True,,PASS
+sales_common_period,Internet | CurrencyKey 6,gross_margin_pct,40.70334175913335029382245470,40.703342,0.000001,PASS
+sales_common_period,Internet | CurrencyKey 6,avg_order_value,1414.675819356966199505358615,1414.6758,0.0001,PASS
+sales_common_period,Internet | CurrencyKey 6,avg_selling_price,726.0733557078784801557078785,726.0734,0.0001,PASS
+sales_common_period,Internet | CurrencyKey 6,discount_rate_pct,0,0.000000,0.000001,PASS
+sales_common_period,Internet | CurrencyKey 19,sales_lines,6496,6496,,PASS
+sales_common_period,Internet | CurrencyKey 19,order_count,2877,2877,,PASS
+sales_common_period,Internet | CurrencyKey 19,units_sold,6496,6496,,PASS
+sales_common_period,Internet | CurrencyKey 19,active_products,149,149,,PASS
+sales_common_period,Internet | CurrencyKey 19,active_buyers,1430,1430,,PASS
+sales_common_period,Internet | CurrencyKey 19,first_order_date,2010-12-29,2010-12-29,,PASS
+sales_common_period,Internet | CurrencyKey 19,last_order_date,2013-11-29,2013-11-29,,PASS
+sales_common_period,Internet | CurrencyKey 19,observed_order_days,541,541,,PASS
+sales_common_period,Internet | CurrencyKey 19,extended_amount,1677079.2746,1677079.2746,,PASS
+sales_common_period,Internet | CurrencyKey 19,discount_amount,0.0000,0.0000,,PASS
+sales_common_period,Internet | CurrencyKey 19,net_sales,1677079.2746,1677079.2746,,PASS
+sales_common_period,Internet | CurrencyKey 19,product_cost,969651.6738,969651.6738,,PASS
+sales_common_period,Internet | CurrencyKey 19,gross_profit,707427.6008,707427.6008,,PASS
+sales_common_period,Internet | CurrencyKey 19,tax_amount,134166.3445,134166.3445,,PASS
+sales_common_period,Internet | CurrencyKey 19,freight_amount,41927.2598,41927.2598,,PASS
+sales_common_period,Internet | CurrencyKey 19,gross_profit_identity,707427.6008,707427.6008,,PASS
+sales_common_period,Internet | CurrencyKey 19,discount_reconciliation_residual,0,0.0000,1.2992,PASS
+sales_common_period,Internet | CurrencyKey 19,order_completeness_range,True,True,,PASS
+sales_common_period,Internet | CurrencyKey 19,date_scope,True,True,,PASS
+sales_common_period,Internet | CurrencyKey 19,gross_margin_pct,42.18212051834749923037418711,42.182121,0.000001,PASS
+sales_common_period,Internet | CurrencyKey 19,avg_order_value,582.9264075773375043448036149,582.9264,0.0001,PASS
+sales_common_period,Internet | CurrencyKey 19,avg_selling_price,258.1710705972906403940886700,258.1711,0.0001,PASS
+sales_common_period,Internet | CurrencyKey 19,discount_rate_pct,0,0.000000,0.000001,PASS
+sales_common_period,Internet | CurrencyKey 29,sales_lines,76,76,,PASS
+sales_common_period,Internet | CurrencyKey 29,order_count,76,76,,PASS
+sales_common_period,Internet | CurrencyKey 29,units_sold,76,76,,PASS
+sales_common_period,Internet | CurrencyKey 29,active_products,18,18,,PASS
+sales_common_period,Internet | CurrencyKey 29,active_buyers,76,76,,PASS
+sales_common_period,Internet | CurrencyKey 29,first_order_date,2011-01-01,2011-01-01,,PASS
+sales_common_period,Internet | CurrencyKey 29,last_order_date,2011-06-30,2011-06-30,,PASS
+sales_common_period,Internet | CurrencyKey 29,observed_order_days,64,64,,PASS
+sales_common_period,Internet | CurrencyKey 29,extended_amount,237784.9902,237784.9902,,PASS
+sales_common_period,Internet | CurrencyKey 29,discount_amount,0.0000,0.0000,,PASS
+sales_common_period,Internet | CurrencyKey 29,net_sales,237784.9902,237784.9902,,PASS
+sales_common_period,Internet | CurrencyKey 29,product_cost,142211.4949,142211.4949,,PASS
+sales_common_period,Internet | CurrencyKey 29,gross_profit,95573.4953,95573.4953,,PASS
+sales_common_period,Internet | CurrencyKey 29,tax_amount,19022.7997,19022.7997,,PASS
+sales_common_period,Internet | CurrencyKey 29,freight_amount,5944.6285,5944.6285,,PASS
+sales_common_period,Internet | CurrencyKey 29,gross_profit_identity,95573.4953,95573.4953,,PASS
+sales_common_period,Internet | CurrencyKey 29,discount_reconciliation_residual,0,0.0000,0.0152,PASS
+sales_common_period,Internet | CurrencyKey 29,order_completeness_range,True,True,,PASS
+sales_common_period,Internet | CurrencyKey 29,date_scope,True,True,,PASS
+sales_common_period,Internet | CurrencyKey 29,gross_margin_pct,40.19324147399443381687428309,40.193241,0.000001,PASS
+sales_common_period,Internet | CurrencyKey 29,avg_order_value,3128.749871052631578947368421,3128.7499,0.0001,PASS
+sales_common_period,Internet | CurrencyKey 29,avg_selling_price,3128.749871052631578947368421,3128.7499,0.0001,PASS
+sales_common_period,Internet | CurrencyKey 29,discount_rate_pct,0,0.000000,0.000001,PASS
+sales_common_period,Internet | CurrencyKey 39,sales_lines,59,59,,PASS
+sales_common_period,Internet | CurrencyKey 39,order_count,59,59,,PASS
+sales_common_period,Internet | CurrencyKey 39,units_sold,59,59,,PASS
+sales_common_period,Internet | CurrencyKey 39,active_products,18,18,,PASS
+sales_common_period,Internet | CurrencyKey 39,active_buyers,59,59,,PASS
+sales_common_period,Internet | CurrencyKey 39,first_order_date,2010-12-29,2010-12-29,,PASS
+sales_common_period,Internet | CurrencyKey 39,last_order_date,2011-06-27,2011-06-27,,PASS
+sales_common_period,Internet | CurrencyKey 39,observed_order_days,51,51,,PASS
+sales_common_period,Internet | CurrencyKey 39,extended_amount,180571.6920,180571.6920,,PASS
+sales_common_period,Internet | CurrencyKey 39,discount_amount,0.0000,0.0000,,PASS
+sales_common_period,Internet | CurrencyKey 39,net_sales,180571.6920,180571.6920,,PASS
+sales_common_period,Internet | CurrencyKey 39,product_cost,108108.2606,108108.2606,,PASS
+sales_common_period,Internet | CurrencyKey 39,gross_profit,72463.4314,72463.4314,,PASS
+sales_common_period,Internet | CurrencyKey 39,tax_amount,14445.7358,14445.7358,,PASS
+sales_common_period,Internet | CurrencyKey 39,freight_amount,4514.2952,4514.2952,,PASS
+sales_common_period,Internet | CurrencyKey 39,gross_profit_identity,72463.4314,72463.4314,,PASS
+sales_common_period,Internet | CurrencyKey 39,discount_reconciliation_residual,0,0.0000,0.0118,PASS
+sales_common_period,Internet | CurrencyKey 39,order_completeness_range,True,True,,PASS
+sales_common_period,Internet | CurrencyKey 39,date_scope,True,True,,PASS
+sales_common_period,Internet | CurrencyKey 39,gross_margin_pct,40.13000631350344770541331584,40.130006,0.000001,PASS
+sales_common_period,Internet | CurrencyKey 39,avg_order_value,3060.537152542372881355932203,3060.5372,0.0001,PASS
+sales_common_period,Internet | CurrencyKey 39,avg_selling_price,3060.537152542372881355932203,3060.5372,0.0001,PASS
+sales_common_period,Internet | CurrencyKey 39,discount_rate_pct,0,0.000000,0.000001,PASS
+sales_common_period,Internet | CurrencyKey 98,sales_lines,6056,6056,,PASS
+sales_common_period,Internet | CurrencyKey 98,order_count,2705,2705,,PASS
+sales_common_period,Internet | CurrencyKey 98,units_sold,6056,6056,,PASS
+sales_common_period,Internet | CurrencyKey 98,active_products,155,155,,PASS
+sales_common_period,Internet | CurrencyKey 98,active_buyers,1784,1784,,PASS
+sales_common_period,Internet | CurrencyKey 98,first_order_date,2010-12-31,2010-12-31,,PASS
+sales_common_period,Internet | CurrencyKey 98,last_order_date,2013-11-29,2013-11-29,,PASS
+sales_common_period,Internet | CurrencyKey 98,observed_order_days,722,722,,PASS
+sales_common_period,Internet | CurrencyKey 98,extended_amount,3131120.3709,3131120.3709,,PASS
+sales_common_period,Internet | CurrencyKey 98,discount_amount,0.0000,0.0000,,PASS
+sales_common_period,Internet | CurrencyKey 98,net_sales,3131120.3709,3131120.3709,,PASS
+sales_common_period,Internet | CurrencyKey 98,product_cost,1850804.4996,1850804.4996,,PASS
+sales_common_period,Internet | CurrencyKey 98,gross_profit,1280315.8713,1280315.8713,,PASS
+sales_common_period,Internet | CurrencyKey 98,tax_amount,250489.6347,250489.6347,,PASS
+sales_common_period,Internet | CurrencyKey 98,freight_amount,78278.2882,78278.2882,,PASS
+sales_common_period,Internet | CurrencyKey 98,gross_profit_identity,1280315.8713,1280315.8713,,PASS
+sales_common_period,Internet | CurrencyKey 98,discount_reconciliation_residual,0,0.0000,1.2112,PASS
+sales_common_period,Internet | CurrencyKey 98,order_completeness_range,True,True,,PASS
+sales_common_period,Internet | CurrencyKey 98,date_scope,True,True,,PASS
+sales_common_period,Internet | CurrencyKey 98,gross_margin_pct,40.89002400543259165571800343,40.890024,0.000001,PASS
+sales_common_period,Internet | CurrencyKey 98,avg_order_value,1157.530636192236598890942699,1157.5306,0.0001,PASS
+sales_common_period,Internet | CurrencyKey 98,avg_selling_price,517.0278023282694848084544254,517.0278,0.0001,PASS
+sales_common_period,Internet | CurrencyKey 98,discount_rate_pct,0,0.000000,0.000001,PASS
+sales_common_period,Internet | CurrencyKey 100,sales_lines,28264,28264,,PASS
+sales_common_period,Internet | CurrencyKey 100,order_count,12754,12754,,PASS
+sales_common_period,Internet | CurrencyKey 100,units_sold,28264,28264,,PASS
+sales_common_period,Internet | CurrencyKey 100,active_products,158,158,,PASS
+sales_common_period,Internet | CurrencyKey 100,active_buyers,10130,10130,,PASS
+sales_common_period,Internet | CurrencyKey 100,first_order_date,2010-12-29,2010-12-29,,PASS
+sales_common_period,Internet | CurrencyKey 100,last_order_date,2013-11-29,2013-11-29,,PASS
+sales_common_period,Internet | CurrencyKey 100,observed_order_days,1023,1023,,PASS
+sales_common_period,Internet | CurrencyKey 100,extended_amount,13596561.0086,13596561.0086,,PASS
+sales_common_period,Internet | CurrencyKey 100,discount_amount,0.0000,0.0000,,PASS
+sales_common_period,Internet | CurrencyKey 100,net_sales,13596561.0086,13596561.0086,,PASS
+sales_common_period,Internet | CurrencyKey 100,product_cost,7980171.2274,7980171.2274,,PASS
+sales_common_period,Internet | CurrencyKey 100,gross_profit,5616389.7812,5616389.7812,,PASS
+sales_common_period,Internet | CurrencyKey 100,tax_amount,1087724.9048,1087724.9048,,PASS
+sales_common_period,Internet | CurrencyKey 100,freight_amount,339915.2691,339915.2691,,PASS
+sales_common_period,Internet | CurrencyKey 100,gross_profit_identity,5616389.7812,5616389.7812,,PASS
+sales_common_period,Internet | CurrencyKey 100,discount_reconciliation_residual,0,0.0000,5.6528,PASS
+sales_common_period,Internet | CurrencyKey 100,order_completeness_range,True,True,,PASS
+sales_common_period,Internet | CurrencyKey 100,date_scope,True,True,,PASS
+sales_common_period,Internet | CurrencyKey 100,gross_margin_pct,41.30742897154332708430664100,41.307429,0.000001,PASS
+sales_common_period,Internet | CurrencyKey 100,avg_order_value,1066.062490873451466206680257,1066.0625,0.0001,PASS
+sales_common_period,Internet | CurrencyKey 100,avg_selling_price,481.0557956623266345881686952,481.0558,0.0001,PASS
+sales_common_period,Internet | CurrencyKey 100,discount_rate_pct,0,0.000000,0.000001,PASS
+sales_common_period,Reseller | CurrencyKey 6,sales_lines,1713,1713,,PASS
+sales_common_period,Reseller | CurrencyKey 6,order_count,125,125,,PASS
+sales_common_period,Reseller | CurrencyKey 6,units_sold,4948,4948,,PASS
+sales_common_period,Reseller | CurrencyKey 6,active_products,117,117,,PASS
+sales_common_period,Reseller | CurrencyKey 6,active_buyers,34,34,,PASS
+sales_common_period,Reseller | CurrencyKey 6,first_order_date,2012-12-28,2012-12-28,,PASS
+sales_common_period,Reseller | CurrencyKey 6,last_order_date,2013-11-29,2013-11-29,,PASS
+sales_common_period,Reseller | CurrencyKey 6,observed_order_days,12,12,,PASS
+sales_common_period,Reseller | CurrencyKey 6,extended_amount,1622869.4219,1622869.4219,,PASS
+sales_common_period,Reseller | CurrencyKey 6,discount_amount,28534.0476,28534.0476,,PASS
+sales_common_period,Reseller | CurrencyKey 6,net_sales,1594335.3767,1594335.3767,,PASS
+sales_common_period,Reseller | CurrencyKey 6,product_cost,1703056.2588,1703056.2588,,PASS
+sales_common_period,Reseller | CurrencyKey 6,gross_profit,-108720.8821,-108720.8821,,PASS
+sales_common_period,Reseller | CurrencyKey 6,tax_amount,127546.8332,127546.8332,,PASS
+sales_common_period,Reseller | CurrencyKey 6,freight_amount,39858.4205,39858.4205,,PASS
+sales_common_period,Reseller | CurrencyKey 6,gross_profit_identity,-108720.8821,-108720.8821,,PASS
+sales_common_period,Reseller | CurrencyKey 6,discount_reconciliation_residual,0,-0.0024,0.3426,PASS
+sales_common_period,Reseller | CurrencyKey 6,order_completeness_range,True,True,,PASS
+sales_common_period,Reseller | CurrencyKey 6,date_scope,True,True,,PASS
+sales_common_period,Reseller | CurrencyKey 6,gross_margin_pct,-6.819197747780866888669848581,-6.819198,0.000001,PASS
+sales_common_period,Reseller | CurrencyKey 6,avg_order_value,12754.6830136,12754.6830,0.0001,PASS
+sales_common_period,Reseller | CurrencyKey 6,avg_selling_price,322.2181440379951495553759095,322.2181,0.0001,PASS
+sales_common_period,Reseller | CurrencyKey 6,discount_rate_pct,1.758246671909888673218829597,1.758247,0.000001,PASS
+sales_common_period,Reseller | CurrencyKey 19,sales_lines,11444,11444,,PASS
+sales_common_period,Reseller | CurrencyKey 19,order_count,692,692,,PASS
+sales_common_period,Reseller | CurrencyKey 19,units_sold,41761,41761,,PASS
+sales_common_period,Reseller | CurrencyKey 19,active_products,329,329,,PASS
+sales_common_period,Reseller | CurrencyKey 19,active_buyers,106,106,,PASS
+sales_common_period,Reseller | CurrencyKey 19,first_order_date,2010-12-29,2010-12-29,,PASS
+sales_common_period,Reseller | CurrencyKey 19,last_order_date,2013-11-29,2013-11-29,,PASS
+sales_common_period,Reseller | CurrencyKey 19,observed_order_days,36,36,,PASS
+sales_common_period,Reseller | CurrencyKey 19,extended_amount,14463280.1510,14463280.1510,,PASS
+sales_common_period,Reseller | CurrencyKey 19,discount_amount,85354.5609,85354.5609,,PASS
+sales_common_period,Reseller | CurrencyKey 19,net_sales,14377925.5965,14377925.5965,,PASS
+sales_common_period,Reseller | CurrencyKey 19,product_cost,14199698.5051,14199698.5051,,PASS
+sales_common_period,Reseller | CurrencyKey 19,gross_profit,178227.0914,178227.0914,,PASS
+sales_common_period,Reseller | CurrencyKey 19,tax_amount,1150234.0170,1150234.0170,,PASS
+sales_common_period,Reseller | CurrencyKey 19,freight_amount,359448.3141,359448.3141,,PASS
+sales_common_period,Reseller | CurrencyKey 19,gross_profit_identity,178227.0914,178227.0914,,PASS
+sales_common_period,Reseller | CurrencyKey 19,discount_reconciliation_residual,0,-0.0064,2.2888,PASS
+sales_common_period,Reseller | CurrencyKey 19,order_completeness_range,True,True,,PASS
+sales_common_period,Reseller | CurrencyKey 19,date_scope,True,True,,PASS
+sales_common_period,Reseller | CurrencyKey 19,gross_margin_pct,1.239588355105868627034107076,1.239588,0.000001,PASS
+sales_common_period,Reseller | CurrencyKey 19,avg_order_value,20777.34912789017341040462428,20777.3491,0.0001,PASS
+sales_common_period,Reseller | CurrencyKey 19,avg_selling_price,344.2907400804578434424463016,344.2907,0.0001,PASS
+sales_common_period,Reseller | CurrencyKey 19,discount_rate_pct,0.5901466334668110101243658058,0.590147,0.000001,PASS
+sales_common_period,Reseller | CurrencyKey 36,sales_lines,2295,2295,,PASS
+sales_common_period,Reseller | CurrencyKey 36,order_count,163,163,,PASS
+sales_common_period,Reseller | CurrencyKey 36,units_sold,9452,9452,,PASS
+sales_common_period,Reseller | CurrencyKey 36,active_products,222,222,,PASS
+sales_common_period,Reseller | CurrencyKey 36,active_buyers,38,38,,PASS
+sales_common_period,Reseller | CurrencyKey 36,first_order_date,2011-12-29,2011-12-29,,PASS
+sales_common_period,Reseller | CurrencyKey 36,last_order_date,2013-11-29,2013-11-29,,PASS
+sales_common_period,Reseller | CurrencyKey 36,observed_order_days,24,24,,PASS
+sales_common_period,Reseller | CurrencyKey 36,extended_amount,2511175.3767,2511175.3767,,PASS
+sales_common_period,Reseller | CurrencyKey 36,discount_amount,36639.6708,36639.6708,,PASS
+sales_common_period,Reseller | CurrencyKey 36,net_sales,2474535.7092,2474535.7092,,PASS
+sales_common_period,Reseller | CurrencyKey 36,product_cost,2604092.7073,2604092.7073,,PASS
+sales_common_period,Reseller | CurrencyKey 36,gross_profit,-129556.9981,-129556.9981,,PASS
+sales_common_period,Reseller | CurrencyKey 36,tax_amount,197962.8533,197962.8533,,PASS
+sales_common_period,Reseller | CurrencyKey 36,freight_amount,61863.4355,61863.4355,,PASS
+sales_common_period,Reseller | CurrencyKey 36,gross_profit_identity,-129556.9981,-129556.9981,,PASS
+sales_common_period,Reseller | CurrencyKey 36,discount_reconciliation_residual,0,-0.0033,0.4590,PASS
+sales_common_period,Reseller | CurrencyKey 36,order_completeness_range,True,True,,PASS
+sales_common_period,Reseller | CurrencyKey 36,date_scope,True,True,,PASS
+sales_common_period,Reseller | CurrencyKey 36,gross_margin_pct,-5.235608345368548622114990168,-5.235608,0.000001,PASS
+sales_common_period,Reseller | CurrencyKey 36,avg_order_value,15181.20066993865030674846626,15181.2007,0.0001,PASS
+sales_common_period,Reseller | CurrencyKey 36,avg_selling_price,261.8002231485399915361828185,261.8002,0.0001,PASS
+sales_common_period,Reseller | CurrencyKey 36,discount_rate_pct,1.459064593415579424114699667,1.459065,0.000001,PASS
+sales_common_period,Reseller | CurrencyKey 98,sales_lines,3520,3520,,PASS
+sales_common_period,Reseller | CurrencyKey 98,order_count,188,188,,PASS
+sales_common_period,Reseller | CurrencyKey 98,units_sold,13193,13193,,PASS
+sales_common_period,Reseller | CurrencyKey 98,active_products,273,273,,PASS
+sales_common_period,Reseller | CurrencyKey 98,active_buyers,38,38,,PASS
+sales_common_period,Reseller | CurrencyKey 98,first_order_date,2011-12-29,2011-12-29,,PASS
+sales_common_period,Reseller | CurrencyKey 98,last_order_date,2013-11-29,2013-11-29,,PASS
+sales_common_period,Reseller | CurrencyKey 98,observed_order_days,24,24,,PASS
+sales_common_period,Reseller | CurrencyKey 98,extended_amount,4311126.8860,4311126.8860,,PASS
+sales_common_period,Reseller | CurrencyKey 98,discount_amount,32118.0617,32118.0617,,PASS
+sales_common_period,Reseller | CurrencyKey 98,net_sales,4279008.8266,4279008.8266,,PASS
+sales_common_period,Reseller | CurrencyKey 98,product_cost,4272626.9193,4272626.9193,,PASS
+sales_common_period,Reseller | CurrencyKey 98,gross_profit,6381.9073,6381.9073,,PASS
+sales_common_period,Reseller | CurrencyKey 98,tax_amount,342320.6972,342320.6972,,PASS
+sales_common_period,Reseller | CurrencyKey 98,freight_amount,106975.2828,106975.2828,,PASS
+sales_common_period,Reseller | CurrencyKey 98,gross_profit_identity,6381.9073,6381.9073,,PASS
+sales_common_period,Reseller | CurrencyKey 98,discount_reconciliation_residual,0,-0.0023,0.7040,PASS
+sales_common_period,Reseller | CurrencyKey 98,order_completeness_range,True,True,,PASS
+sales_common_period,Reseller | CurrencyKey 98,date_scope,True,True,,PASS
+sales_common_period,Reseller | CurrencyKey 98,gross_margin_pct,0.1491445229167922464691650655,0.149145,0.000001,PASS
+sales_common_period,Reseller | CurrencyKey 98,avg_order_value,22760.68524787234042553191489,22760.6852,0.0001,PASS
+sales_common_period,Reseller | CurrencyKey 98,avg_selling_price,324.3393334798756916546653528,324.3393,0.0001,PASS
+sales_common_period,Reseller | CurrencyKey 98,discount_rate_pct,0.7450038597634539676130516006,0.745004,0.000001,PASS
+sales_common_period,Reseller | CurrencyKey 100,sales_lines,41883,41883,,PASS
+sales_common_period,Reseller | CurrencyKey 100,order_count,2628,2628,,PASS
+sales_common_period,Reseller | CurrencyKey 100,units_sold,145024,145024,,PASS
+sales_common_period,Reseller | CurrencyKey 100,active_products,333,333,,PASS
+sales_common_period,Reseller | CurrencyKey 100,active_buyers,421,421,,PASS
+sales_common_period,Reseller | CurrencyKey 100,first_order_date,2010-12-29,2010-12-29,,PASS
+sales_common_period,Reseller | CurrencyKey 100,last_order_date,2013-11-29,2013-11-29,,PASS
+sales_common_period,Reseller | CurrencyKey 100,observed_order_days,36,36,,PASS
+sales_common_period,Reseller | CurrencyKey 100,extended_amount,58069653.0351,58069653.0351,,PASS
+sales_common_period,Reseller | CurrencyKey 100,discount_amount,344861.5852,344861.5852,,PASS
+sales_common_period,Reseller | CurrencyKey 100,net_sales,57724791.4733,57724791.4733,,PASS
+sales_common_period,Reseller | CurrencyKey 100,product_cost,57200639.9885,57200639.9885,,PASS
+sales_common_period,Reseller | CurrencyKey 100,gross_profit,524151.4848,524151.4848,,PASS
+sales_common_period,Reseller | CurrencyKey 100,tax_amount,4617983.2059,4617983.2059,,PASS
+sales_common_period,Reseller | CurrencyKey 100,freight_amount,1443120.4629,1443120.4629,,PASS
+sales_common_period,Reseller | CurrencyKey 100,gross_profit_identity,524151.4848,524151.4848,,PASS
+sales_common_period,Reseller | CurrencyKey 100,discount_reconciliation_residual,0,-0.0234,8.3766,PASS
+sales_common_period,Reseller | CurrencyKey 100,order_completeness_range,True,True,,PASS
+sales_common_period,Reseller | CurrencyKey 100,date_scope,True,True,,PASS
+sales_common_period,Reseller | CurrencyKey 100,gross_margin_pct,0.9080179787958884188234828147,0.908018,0.000001,PASS
+sales_common_period,Reseller | CurrencyKey 100,avg_order_value,21965.29355909436834094368341,21965.2936,0.0001,PASS
+sales_common_period,Reseller | CurrencyKey 100,avg_selling_price,398.0361283187610326566637246,398.0361,0.0001,PASS
+sales_common_period,Reseller | CurrencyKey 100,discount_rate_pct,0.5938757460657628057996441879,0.593876,0.000001,PASS
+orders,,channel_scope,"['Internet', 'Reseller']","['Internet', 'Reseller']",,PASS
+orders,Internet,sales_lines_vs_fact,60398,60398,,PASS
+orders,Internet,sales_lines_vs_groups,60398,60398,,PASS
+orders,Internet,units_vs_groups,60398,60398,,PASS
+orders,Internet,currency_groups,6,6,,PASS
+orders,Internet,order_membership,True,True,,PASS
+orders,Internet,order_quality_counts,True,True,,PASS
+orders,Internet,observed_days_within_span,True,True,,PASS
+orders,Reseller,sales_lines_vs_fact,60855,60855,,PASS
+orders,Reseller,sales_lines_vs_groups,60855,60855,,PASS
+orders,Reseller,units_vs_groups,214378,214378,,PASS
+orders,Reseller,currency_groups,5,5,,PASS
+orders,Reseller,order_membership,True,True,,PASS
+orders,Reseller,order_quality_counts,True,True,,PASS
+orders,Reseller,observed_days_within_span,True,True,,PASS
+sales_common_period,,both_channels_present,"['Internet', 'Reseller']","['Internet', 'Reseller']",,PASS
+sales_common_period,Internet | CurrencyKey 6,subset_of_all_time,True,True,,PASS
+sales_common_period,Internet | CurrencyKey 19,subset_of_all_time,True,True,,PASS
+sales_common_period,Internet | CurrencyKey 29,subset_of_all_time,True,True,,PASS
+sales_common_period,Internet | CurrencyKey 39,subset_of_all_time,True,True,,PASS
+sales_common_period,Internet | CurrencyKey 98,subset_of_all_time,True,True,,PASS
+sales_common_period,Internet | CurrencyKey 100,subset_of_all_time,True,True,,PASS
+sales_common_period,Reseller | CurrencyKey 6,subset_of_all_time,True,True,,PASS
+sales_common_period,Reseller | CurrencyKey 19,subset_of_all_time,True,True,,PASS
+sales_common_period,Reseller | CurrencyKey 36,subset_of_all_time,True,True,,PASS
+sales_common_period,Reseller | CurrencyKey 98,subset_of_all_time,True,True,,PASS
+sales_common_period,Reseller | CurrencyKey 100,subset_of_all_time,True,True,,PASS
+rate_coverage,,channel_currency_scope,"[('Internet', 6), ('Internet', 19), ('Internet', 29), ('Internet', 39), ('Internet', 98), ('Internet', 100), ('Reseller', 6), ('Reseller', 19), ('Reseller', 36), ('Reseller', 98), ('Reseller', 100)]","[('Internet', 6), ('Internet', 19), ('Internet', 29), ('Internet', 39), ('Internet', 98), ('Internet', 100), ('Reseller', 6), ('Reseller', 19), ('Reseller', 36), ('Reseller', 98), ('Reseller', 100)]",,PASS
+rate_coverage,,unique_groups,11,11,,PASS
+rate_coverage,Internet | CurrencyKey 6,sales_lines,12988,12988,,PASS
+rate_coverage,Internet | CurrencyKey 6,line_partition,12988,12988,,PASS
+rate_coverage,Internet | CurrencyKey 6,matched_partition,12988,12988,,PASS
+rate_coverage,Internet | CurrencyKey 6,counts_nonnegative,True,True,,PASS
+rate_coverage,Internet | CurrencyKey 6,matched_rate_pct,100,100.000000,0.000001,PASS
+rate_coverage,Internet | CurrencyKey 19,sales_lines,7135,7135,,PASS
+rate_coverage,Internet | CurrencyKey 19,line_partition,7135,7135,,PASS
+rate_coverage,Internet | CurrencyKey 19,matched_partition,7135,7135,,PASS
+rate_coverage,Internet | CurrencyKey 19,counts_nonnegative,True,True,,PASS
+rate_coverage,Internet | CurrencyKey 19,matched_rate_pct,100,100.000000,0.000001,PASS
+rate_coverage,Internet | CurrencyKey 29,sales_lines,76,76,,PASS
+rate_coverage,Internet | CurrencyKey 29,line_partition,76,76,,PASS
+rate_coverage,Internet | CurrencyKey 29,matched_partition,76,76,,PASS
+rate_coverage,Internet | CurrencyKey 29,counts_nonnegative,True,True,,PASS
+rate_coverage,Internet | CurrencyKey 29,matched_rate_pct,100,100.000000,0.000001,PASS
+rate_coverage,Internet | CurrencyKey 39,sales_lines,59,59,,PASS
+rate_coverage,Internet | CurrencyKey 39,line_partition,59,59,,PASS
+rate_coverage,Internet | CurrencyKey 39,matched_partition,59,59,,PASS
+rate_coverage,Internet | CurrencyKey 39,counts_nonnegative,True,True,,PASS
+rate_coverage,Internet | CurrencyKey 39,matched_rate_pct,100,100.000000,0.000001,PASS
+rate_coverage,Internet | CurrencyKey 98,sales_lines,6740,6740,,PASS
+rate_coverage,Internet | CurrencyKey 98,line_partition,6740,6740,,PASS
+rate_coverage,Internet | CurrencyKey 98,matched_partition,6740,6740,,PASS
+rate_coverage,Internet | CurrencyKey 98,counts_nonnegative,True,True,,PASS
+rate_coverage,Internet | CurrencyKey 98,matched_rate_pct,100,100.000000,0.000001,PASS
+rate_coverage,Internet | CurrencyKey 100,sales_lines,33400,33400,,PASS
+rate_coverage,Internet | CurrencyKey 100,line_partition,33400,33400,,PASS
+rate_coverage,Internet | CurrencyKey 100,matched_partition,33400,33400,,PASS
+rate_coverage,Internet | CurrencyKey 100,counts_nonnegative,True,True,,PASS
+rate_coverage,Internet | CurrencyKey 100,matched_rate_pct,100,100.000000,0.000001,PASS
+rate_coverage,Reseller | CurrencyKey 6,sales_lines,1713,1713,,PASS
+rate_coverage,Reseller | CurrencyKey 6,line_partition,1713,1713,,PASS
+rate_coverage,Reseller | CurrencyKey 6,matched_partition,1713,1713,,PASS
+rate_coverage,Reseller | CurrencyKey 6,counts_nonnegative,True,True,,PASS
+rate_coverage,Reseller | CurrencyKey 6,matched_rate_pct,100,100.000000,0.000001,PASS
+rate_coverage,Reseller | CurrencyKey 19,sales_lines,11444,11444,,PASS
+rate_coverage,Reseller | CurrencyKey 19,line_partition,11444,11444,,PASS
+rate_coverage,Reseller | CurrencyKey 19,matched_partition,11444,11444,,PASS
+rate_coverage,Reseller | CurrencyKey 19,counts_nonnegative,True,True,,PASS
+rate_coverage,Reseller | CurrencyKey 19,matched_rate_pct,100,100.000000,0.000001,PASS
+rate_coverage,Reseller | CurrencyKey 36,sales_lines,2295,2295,,PASS
+rate_coverage,Reseller | CurrencyKey 36,line_partition,2295,2295,,PASS
+rate_coverage,Reseller | CurrencyKey 36,matched_partition,2295,2295,,PASS
+rate_coverage,Reseller | CurrencyKey 36,counts_nonnegative,True,True,,PASS
+rate_coverage,Reseller | CurrencyKey 36,matched_rate_pct,100,100.000000,0.000001,PASS
+rate_coverage,Reseller | CurrencyKey 98,sales_lines,3520,3520,,PASS
+rate_coverage,Reseller | CurrencyKey 98,line_partition,3520,3520,,PASS
+rate_coverage,Reseller | CurrencyKey 98,matched_partition,3520,3520,,PASS
+rate_coverage,Reseller | CurrencyKey 98,counts_nonnegative,True,True,,PASS
+rate_coverage,Reseller | CurrencyKey 98,matched_rate_pct,100,100.000000,0.000001,PASS
+rate_coverage,Reseller | CurrencyKey 100,sales_lines,41883,41883,,PASS
+rate_coverage,Reseller | CurrencyKey 100,line_partition,41883,41883,,PASS
+rate_coverage,Reseller | CurrencyKey 100,matched_partition,41883,41883,,PASS
+rate_coverage,Reseller | CurrencyKey 100,counts_nonnegative,True,True,,PASS
+rate_coverage,Reseller | CurrencyKey 100,matched_rate_pct,100,100.000000,0.000001,PASS
+quota,,quota_record_count,163,163,,PASS
+quota,,repeated_quota_records,20,20,,PASS
+quota,2010 Q4,grain_partition,10,10,,PASS
+quota,2010 Q4,quota_record_partition,10,10,,PASS
+quota,2010 Q4,sales_coverage_partition,10,10,,PASS
+quota,2010 Q4,unique_sales_groups,True,True,,PASS
+quota,2011 Q1,grain_partition,10,10,,PASS
+quota,2011 Q1,quota_record_partition,10,10,,PASS
+quota,2011 Q1,sales_coverage_partition,10,10,,PASS
+quota,2011 Q1,unique_sales_groups,True,True,,PASS
+quota,2011 Q3,grain_partition,10,10,,PASS
+quota,2011 Q3,quota_record_partition,20,20,,PASS
+quota,2011 Q3,sales_coverage_partition,10,10,,PASS
+quota,2011 Q3,unique_sales_groups,True,True,,PASS
+quota,2011 Q4,grain_partition,13,13,,PASS
+quota,2011 Q4,quota_record_partition,13,13,,PASS
+quota,2011 Q4,sales_coverage_partition,13,13,,PASS
+quota,2011 Q4,unique_sales_groups,True,True,,PASS
+quota,2012 Q1,grain_partition,14,14,,PASS
+quota,2012 Q1,quota_record_partition,14,14,,PASS
+quota,2012 Q1,sales_coverage_partition,14,14,,PASS
+quota,2012 Q1,unique_sales_groups,True,True,,PASS
+quota,2012 Q2,grain_partition,14,14,,PASS
+quota,2012 Q2,quota_record_partition,14,14,,PASS
+quota,2012 Q2,sales_coverage_partition,14,14,,PASS
+quota,2012 Q2,unique_sales_groups,True,True,,PASS
+quota,2012 Q3,grain_partition,14,14,,PASS
+quota,2012 Q3,quota_record_partition,14,14,,PASS
+quota,2012 Q3,sales_coverage_partition,14,14,,PASS
+quota,2012 Q3,unique_sales_groups,True,True,,PASS
+quota,2012 Q4,grain_partition,17,17,,PASS
+quota,2012 Q4,quota_record_partition,17,17,,PASS
+quota,2012 Q4,sales_coverage_partition,17,17,,PASS
+quota,2012 Q4,unique_sales_groups,True,True,,PASS
+quota,2013 Q1,grain_partition,17,17,,PASS
+quota,2013 Q1,quota_record_partition,17,17,,PASS
+quota,2013 Q1,sales_coverage_partition,17,17,,PASS
+quota,2013 Q1,unique_sales_groups,True,True,,PASS
+quota,2013 Q2,grain_partition,17,17,,PASS
+quota,2013 Q2,quota_record_partition,17,17,,PASS
+quota,2013 Q2,sales_coverage_partition,17,17,,PASS
+quota,2013 Q2,unique_sales_groups,True,True,,PASS
+quota,2013 Q3,grain_partition,17,17,,PASS
+quota,2013 Q3,quota_record_partition,17,17,,PASS
+quota,2013 Q3,sales_coverage_partition,17,17,,PASS
+quota,2013 Q3,unique_sales_groups,True,True,,PASS
+finance,,finance_record_count,39409,39409,,PASS
+finance,Scenario 1 | CurrencyKey 6,signed_amount_partition,1402,1402,,PASS
+finance,Scenario 1 | CurrencyKey 19,signed_amount_partition,4325,4325,,PASS
+finance,Scenario 1 | CurrencyKey 36,signed_amount_partition,7310,7310,,PASS
+finance,Scenario 1 | CurrencyKey 100,signed_amount_partition,21526,21526,,PASS
+finance,Scenario 2 | CurrencyKey 19,signed_amount_partition,812,812,,PASS
+finance,Scenario 2 | CurrencyKey 100,signed_amount_partition,4034,4034,,PASS
+inventory,,inventory_record_count,776286,776286,,PASS
+inventory,,negative_balance_records,3319,3319,,PASS
+inventory,,snapshot_key_uniqueness,606,606,,PASS
+inventory,,snapshot_balance_partition,606,606,,PASS
+inventory,,product_coverage,606,606,,PASS
+inventory,,snapshot_coverage_nonnegative,True,True,,PASS

@@ -15,7 +15,7 @@ DOCS_DIR = ROOT / "docs"
 SQL_DIR = ROOT / "sql"
 
 # Use the same server name that you use in SSMS or DataGrip.
-SERVER = r".\SQLEXPRESS"
+SERVER = r"DESKTOP-3BQLPR5"
 DATABASE = "EnterpriseBI_Portfolio"
 ODBC_DRIVER = "ODBC Driver 18 for SQL Server"
 TRUST_SERVER_CERTIFICATE = True  # Local development only; use False for a remote server.

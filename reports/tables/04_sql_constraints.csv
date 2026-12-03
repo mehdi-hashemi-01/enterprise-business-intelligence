@@ -1,0 +1,61 @@
+constraint_type,constraint_name,child_table,child_columns,parent_table,parent_columns,disabled,untrusted,status
+PRIMARY KEY,PK_DimAccount,DimAccount,AccountKey,,,,,PASS
+PRIMARY KEY,PK_DimCurrency,DimCurrency,CurrencyKey,,,,,PASS
+PRIMARY KEY,PK_DimCustomer,DimCustomer,CustomerKey,,,,,PASS
+PRIMARY KEY,PK_DimDate,DimDate,DateKey,,,,,PASS
+PRIMARY KEY,PK_DimDepartmentGroup,DimDepartmentGroup,DepartmentGroupKey,,,,,PASS
+PRIMARY KEY,PK_DimEmployee,DimEmployee,EmployeeKey,,,,,PASS
+PRIMARY KEY,PK_DimGeography,DimGeography,GeographyKey,,,,,PASS
+PRIMARY KEY,PK_DimOrganization,DimOrganization,OrganizationKey,,,,,PASS
+PRIMARY KEY,PK_DimProduct,DimProduct,ProductKey,,,,,PASS
+PRIMARY KEY,PK_DimProductCategory,DimProductCategory,ProductCategoryKey,,,,,PASS
+PRIMARY KEY,PK_DimProductSubcategory,DimProductSubcategory,ProductSubcategoryKey,,,,,PASS
+PRIMARY KEY,PK_DimPromotion,DimPromotion,PromotionKey,,,,,PASS
+PRIMARY KEY,PK_DimReseller,DimReseller,ResellerKey,,,,,PASS
+PRIMARY KEY,PK_DimSalesTerritory,DimSalesTerritory,SalesTerritoryKey,,,,,PASS
+PRIMARY KEY,PK_DimScenario,DimScenario,ScenarioKey,,,,,PASS
+PRIMARY KEY,PK_FactCurrencyRate,FactCurrencyRate,CurrencyKey + DateKey,,,,,PASS
+PRIMARY KEY,PK_FactFinance,FactFinance,FinanceKey,,,,,PASS
+PRIMARY KEY,PK_FactInternetSales,FactInternetSales,SalesOrderNumber + SalesOrderLineNumber,,,,,PASS
+PRIMARY KEY,PK_FactProductInventory,FactProductInventory,ProductKey + DateKey,,,,,PASS
+PRIMARY KEY,PK_FactResellerSales,FactResellerSales,SalesOrderNumber + SalesOrderLineNumber,,,,,PASS
+PRIMARY KEY,PK_FactSalesQuota,FactSalesQuota,SalesQuotaKey,,,,,PASS
+FOREIGN KEY,FK_FactResellerSales_OrderDateKey,FactResellerSales,OrderDateKey,DimDate,DateKey,0,0,PASS
+FOREIGN KEY,FK_FactResellerSales_DueDateKey,FactResellerSales,DueDateKey,DimDate,DateKey,0,0,PASS
+FOREIGN KEY,FK_FactResellerSales_ShipDateKey,FactResellerSales,ShipDateKey,DimDate,DateKey,0,0,PASS
+FOREIGN KEY,FK_FactFinance_DateKey,FactFinance,DateKey,DimDate,DateKey,0,0,PASS
+FOREIGN KEY,FK_FactSalesQuota_DateKey,FactSalesQuota,DateKey,DimDate,DateKey,0,0,PASS
+FOREIGN KEY,FK_FactProductInventory_DateKey,FactProductInventory,DateKey,DimDate,DateKey,0,0,PASS
+FOREIGN KEY,FK_FactCurrencyRate_DateKey,FactCurrencyRate,DateKey,DimDate,DateKey,0,0,PASS
+FOREIGN KEY,FK_FactInternetSales_OrderDateKey,FactInternetSales,OrderDateKey,DimDate,DateKey,0,0,PASS
+FOREIGN KEY,FK_FactInternetSales_DueDateKey,FactInternetSales,DueDateKey,DimDate,DateKey,0,0,PASS
+FOREIGN KEY,FK_FactInternetSales_ShipDateKey,FactInternetSales,ShipDateKey,DimDate,DateKey,0,0,PASS
+FOREIGN KEY,FK_FactResellerSales_ProductKey,FactResellerSales,ProductKey,DimProduct,ProductKey,0,0,PASS
+FOREIGN KEY,FK_FactProductInventory_ProductKey,FactProductInventory,ProductKey,DimProduct,ProductKey,0,0,PASS
+FOREIGN KEY,FK_FactInternetSales_ProductKey,FactInternetSales,ProductKey,DimProduct,ProductKey,0,0,PASS
+FOREIGN KEY,FK_DimProductSubcategory_ProductCategoryKey,DimProductSubcategory,ProductCategoryKey,DimProductCategory,ProductCategoryKey,0,0,PASS
+FOREIGN KEY,FK_DimProduct_ProductSubcategoryKey,DimProduct,ProductSubcategoryKey,DimProductSubcategory,ProductSubcategoryKey,0,0,PASS
+FOREIGN KEY,FK_FactInternetSales_CustomerKey,FactInternetSales,CustomerKey,DimCustomer,CustomerKey,0,0,PASS
+FOREIGN KEY,FK_DimCustomer_GeographyKey,DimCustomer,GeographyKey,DimGeography,GeographyKey,0,0,PASS
+FOREIGN KEY,FK_DimReseller_GeographyKey,DimReseller,GeographyKey,DimGeography,GeographyKey,0,0,PASS
+FOREIGN KEY,FK_FactResellerSales_ResellerKey,FactResellerSales,ResellerKey,DimReseller,ResellerKey,0,0,PASS
+FOREIGN KEY,FK_FactResellerSales_EmployeeKey,FactResellerSales,EmployeeKey,DimEmployee,EmployeeKey,0,0,PASS
+FOREIGN KEY,FK_FactSalesQuota_EmployeeKey,FactSalesQuota,EmployeeKey,DimEmployee,EmployeeKey,0,0,PASS
+FOREIGN KEY,FK_DimEmployee_ParentEmployeeKey,DimEmployee,ParentEmployeeKey,DimEmployee,EmployeeKey,0,0,PASS
+FOREIGN KEY,FK_FactInternetSales_SalesTerritoryKey,FactInternetSales,SalesTerritoryKey,DimSalesTerritory,SalesTerritoryKey,0,0,PASS
+FOREIGN KEY,FK_FactResellerSales_SalesTerritoryKey,FactResellerSales,SalesTerritoryKey,DimSalesTerritory,SalesTerritoryKey,0,0,PASS
+FOREIGN KEY,FK_DimGeography_SalesTerritoryKey,DimGeography,SalesTerritoryKey,DimSalesTerritory,SalesTerritoryKey,0,0,PASS
+FOREIGN KEY,FK_DimEmployee_SalesTerritoryKey,DimEmployee,SalesTerritoryKey,DimSalesTerritory,SalesTerritoryKey,0,0,PASS
+FOREIGN KEY,FK_FactResellerSales_PromotionKey,FactResellerSales,PromotionKey,DimPromotion,PromotionKey,0,0,PASS
+FOREIGN KEY,FK_FactInternetSales_PromotionKey,FactInternetSales,PromotionKey,DimPromotion,PromotionKey,0,0,PASS
+FOREIGN KEY,FK_FactInternetSales_CurrencyKey,FactInternetSales,CurrencyKey,DimCurrency,CurrencyKey,0,0,PASS
+FOREIGN KEY,FK_FactResellerSales_CurrencyKey,FactResellerSales,CurrencyKey,DimCurrency,CurrencyKey,0,0,PASS
+FOREIGN KEY,FK_FactCurrencyRate_CurrencyKey,FactCurrencyRate,CurrencyKey,DimCurrency,CurrencyKey,0,0,PASS
+FOREIGN KEY,FK_DimOrganization_CurrencyKey,DimOrganization,CurrencyKey,DimCurrency,CurrencyKey,0,0,PASS
+FOREIGN KEY,FK_FactFinance_AccountKey,FactFinance,AccountKey,DimAccount,AccountKey,0,0,PASS
+FOREIGN KEY,FK_DimAccount_ParentAccountKey,DimAccount,ParentAccountKey,DimAccount,AccountKey,0,0,PASS
+FOREIGN KEY,FK_FactFinance_OrganizationKey,FactFinance,OrganizationKey,DimOrganization,OrganizationKey,0,0,PASS
+FOREIGN KEY,FK_DimOrganization_ParentOrganizationKey,DimOrganization,ParentOrganizationKey,DimOrganization,OrganizationKey,0,0,PASS
+FOREIGN KEY,FK_FactFinance_DepartmentGroupKey,FactFinance,DepartmentGroupKey,DimDepartmentGroup,DepartmentGroupKey,0,0,PASS
+FOREIGN KEY,FK_DimDepartmentGroup_ParentDepartmentGroupKey,DimDepartmentGroup,ParentDepartmentGroupKey,DimDepartmentGroup,DepartmentGroupKey,0,0,PASS
+FOREIGN KEY,FK_FactFinance_ScenarioKey,FactFinance,ScenarioKey,DimScenario,ScenarioKey,0,0,PASS

@@ -1,0 +1,6 @@
+view,expected_rows,sql_rows,flagged_rows,flag_definition,status
+bi.vDimProduct,606,606,200,Reversed effective-date intervals,PASS
+bi.vFactSales,121253,121253,,,PASS
+bi.vSalesQuota,163,163,20,Rows in repeated employee-quarter target groups,PASS
+bi.vInventory,776286,776286,3319,Rows with negative stock balance,PASS
+bi.vFinance,39409,39409,,,PASS

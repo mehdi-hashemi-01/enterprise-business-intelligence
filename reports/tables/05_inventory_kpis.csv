@@ -1,0 +1,2 @@
+inventory_records,observed_products,first_date,latest_observed_date,negative_balance_records,snapshot_records,snapshot_products,negative_products,zero_balance_products,positive_balance_products,products_not_observed_on_latest_date,snapshot_product_coverage_pct,negative_balance_record_pct
+776286,606,2010-12-28,2014-06-30,3319,606,606,0,0,606,0,100.000000,0.427549

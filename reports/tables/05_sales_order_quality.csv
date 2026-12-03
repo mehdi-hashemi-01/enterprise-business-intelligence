@@ -1,0 +1,3 @@
+sales_channel,sales_lines,order_count,units_sold,multi_currency_orders,multi_date_orders,cross_month_orders,first_order_date,last_order_date,observed_order_days,recorded_currency_keys,calendar_span_days,gap_days_without_observed_orders
+Internet,60398,27659,60398,0,0,0,2010-12-29,2014-01-28,1124,6,1127,3
+Reseller,60855,3796,214378,0,0,0,2010-12-29,2013-11-29,40,5,1067,1027
