@@ -1,0 +1,2 @@
+base_year,comparison_year,matched_months,eligible_groups,sku_comparisons,observed_comparison_sku_groups,cross_channel_pairs,loss_sku_groups,validation_checks,failed_checks,validation_status,currency_conversion
+2012,2013,01;02;03;04;05;06;07;08;09;10,7,1131,898,255,193,180,0,PASS,NOT_APPLIED

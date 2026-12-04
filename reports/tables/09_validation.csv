@@ -1,0 +1,181 @@
+check,actual,expected,status
+Stage 08 summary status,PASS,PASS,PASS
+Stage 08 failed checks,0,0,PASS
+Stage 08 validation count,3234,3234,PASS
+base year,2012,2012,PASS
+comparison year,2013,2013,PASS
+matched months,01;02;03;04;05;06;07;08;09;10,01;02;03;04;05;06;07;08;09;10,PASS
+duplicate SKU groups,0,0,PASS
+missing SKU category mapping,0,0,PASS
+eligible group count,7,7,PASS
+Stage 06 group coverage,True,True,PASS
+Stage 06 matched months,0,0,PASS
+Stage 06 duplicate groups,0,0,PASS
+base: invalid unit counts,0,0,PASS
+base: negative sales or costs,0,0,PASS
+base: zero-unit nonzero amount,0,0,PASS
+base: gross profit identity exceptions,0,0,PASS
+comparison: invalid unit counts,0,0,PASS
+comparison: negative sales or costs,0,0,PASS
+comparison: zero-unit nonzero amount,0,0,PASS
+comparison: gross profit identity exceptions,0,0,PASS
+"('Internet', 6, 'AUD') base units_sold",898,898,PASS
+"('Internet', 6, 'AUD') base extended_amount (0.0001 ticks)",17041915573,17041915573,PASS
+"('Internet', 6, 'AUD') base discount_amount (0.0001 ticks)",0,0,PASS
+"('Internet', 6, 'AUD') base net_sales (0.0001 ticks)",17041915573,17041915573,PASS
+"('Internet', 6, 'AUD') base product_cost (0.0001 ticks)",9920454703,9920454703,PASS
+"('Internet', 6, 'AUD') base gross_profit (0.0001 ticks)",7121460870,7121460870,PASS
+"('Internet', 6, 'AUD') comparison units_sold",8839,8839,PASS
+"('Internet', 6, 'AUD') comparison extended_amount (0.0001 ticks)",34654693100,34654693100,PASS
+"('Internet', 6, 'AUD') comparison discount_amount (0.0001 ticks)",0,0,PASS
+"('Internet', 6, 'AUD') comparison net_sales (0.0001 ticks)",34654693100,34654693100,PASS
+"('Internet', 6, 'AUD') comparison product_cost (0.0001 ticks)",20737273676,20737273676,PASS
+"('Internet', 6, 'AUD') comparison gross_profit (0.0001 ticks)",13917419424,13917419424,PASS
+"('Internet', 19, 'CAD') base units_sold",126,126,PASS
+"('Internet', 19, 'CAD') base extended_amount (0.0001 ticks)",2259867603,2259867603,PASS
+"('Internet', 19, 'CAD') base discount_amount (0.0001 ticks)",0,0,PASS
+"('Internet', 19, 'CAD') base net_sales (0.0001 ticks)",2259867603,2259867603,PASS
+"('Internet', 19, 'CAD') base product_cost (0.0001 ticks)",1321928810,1321928810,PASS
+"('Internet', 19, 'CAD') base gross_profit (0.0001 ticks)",937938793,937938793,PASS
+"('Internet', 19, 'CAD') comparison units_sold",5576,5576,PASS
+"('Internet', 19, 'CAD') comparison extended_amount (0.0001 ticks)",8218302600,8218302600,PASS
+"('Internet', 19, 'CAD') comparison discount_amount (0.0001 ticks)",0,0,PASS
+"('Internet', 19, 'CAD') comparison net_sales (0.0001 ticks)",8218302600,8218302600,PASS
+"('Internet', 19, 'CAD') comparison product_cost (0.0001 ticks)",4651541618,4651541618,PASS
+"('Internet', 19, 'CAD') comparison gross_profit (0.0001 ticks)",3566760982,3566760982,PASS
+"('Internet', 98, 'GBP') base units_sold",325,325,PASS
+"('Internet', 98, 'GBP') base extended_amount (0.0001 ticks)",5756991296,5756991296,PASS
+"('Internet', 98, 'GBP') base discount_amount (0.0001 ticks)",0,0,PASS
+"('Internet', 98, 'GBP') base net_sales (0.0001 ticks)",5756991296,5756991296,PASS
+"('Internet', 98, 'GBP') base product_cost (0.0001 ticks)",3398990307,3398990307,PASS
+"('Internet', 98, 'GBP') base gross_profit (0.0001 ticks)",2358000989,2358000989,PASS
+"('Internet', 98, 'GBP') comparison units_sold",4913,4913,PASS
+"('Internet', 98, 'GBP') comparison extended_amount (0.0001 ticks)",16730591900,16730591900,PASS
+"('Internet', 98, 'GBP') comparison discount_amount (0.0001 ticks)",0,0,PASS
+"('Internet', 98, 'GBP') comparison net_sales (0.0001 ticks)",16730591900,16730591900,PASS
+"('Internet', 98, 'GBP') comparison product_cost (0.0001 ticks)",9858133706,9858133706,PASS
+"('Internet', 98, 'GBP') comparison gross_profit (0.0001 ticks)",6872458194,6872458194,PASS
+"('Internet', 100, 'USD') base units_sold",1241,1241,PASS
+"('Internet', 100, 'USD') base extended_amount (0.0001 ticks)",21741500643,21741500643,PASS
+"('Internet', 100, 'USD') base discount_amount (0.0001 ticks)",0,0,PASS
+"('Internet', 100, 'USD') base net_sales (0.0001 ticks)",21741500643,21741500643,PASS
+"('Internet', 100, 'USD') base product_cost (0.0001 ticks)",12787169133,12787169133,PASS
+"('Internet', 100, 'USD') base gross_profit (0.0001 ticks)",8954331510,8954331510,PASS
+"('Internet', 100, 'USD') comparison units_sold",22729,22729,PASS
+"('Internet', 100, 'USD') comparison extended_amount (0.0001 ticks)",67359112300,67359112300,PASS
+"('Internet', 100, 'USD') comparison discount_amount (0.0001 ticks)",0,0,PASS
+"('Internet', 100, 'USD') comparison net_sales (0.0001 ticks)",67359112300,67359112300,PASS
+"('Internet', 100, 'USD') comparison product_cost (0.0001 ticks)",39219088389,39219088389,PASS
+"('Internet', 100, 'USD') comparison gross_profit (0.0001 ticks)",28140023911,28140023911,PASS
+"('Reseller', 19, 'CAD') base units_sold",13777,13777,PASS
+"('Reseller', 19, 'CAD') base extended_amount (0.0001 ticks)",45413806786,45413806786,PASS
+"('Reseller', 19, 'CAD') base discount_amount (0.0001 ticks)",78219632,78219632,PASS
+"('Reseller', 19, 'CAD') base net_sales (0.0001 ticks)",45335587159,45335587159,PASS
+"('Reseller', 19, 'CAD') base product_cost (0.0001 ticks)",43430793730,43430793730,PASS
+"('Reseller', 19, 'CAD') base gross_profit (0.0001 ticks)",1904793429,1904793429,PASS
+"('Reseller', 19, 'CAD') comparison units_sold",16178,16178,PASS
+"('Reseller', 19, 'CAD') comparison extended_amount (0.0001 ticks)",46328373648,46328373648,PASS
+"('Reseller', 19, 'CAD') comparison discount_amount (0.0001 ticks)",361310341,361310341,PASS
+"('Reseller', 19, 'CAD') comparison net_sales (0.0001 ticks)",45967063338,45967063338,PASS
+"('Reseller', 19, 'CAD') comparison product_cost (0.0001 ticks)",46262378195,46262378195,PASS
+"('Reseller', 19, 'CAD') comparison gross_profit (0.0001 ticks)",-295314857,-295314857,PASS
+"('Reseller', 98, 'GBP') base units_sold",3429,3429,PASS
+"('Reseller', 98, 'GBP') base extended_amount (0.0001 ticks)",11965638057,11965638057,PASS
+"('Reseller', 98, 'GBP') base discount_amount (0.0001 ticks)",12871589,12871589,PASS
+"('Reseller', 98, 'GBP') base net_sales (0.0001 ticks)",11952766469,11952766469,PASS
+"('Reseller', 98, 'GBP') base product_cost (0.0001 ticks)",11248725380,11248725380,PASS
+"('Reseller', 98, 'GBP') base gross_profit (0.0001 ticks)",704041089,704041089,PASS
+"('Reseller', 98, 'GBP') comparison units_sold",7178,7178,PASS
+"('Reseller', 98, 'GBP') comparison extended_amount (0.0001 ticks)",23186406574,23186406574,PASS
+"('Reseller', 98, 'GBP') comparison discount_amount (0.0001 ticks)",245873910,245873910,PASS
+"('Reseller', 98, 'GBP') comparison net_sales (0.0001 ticks)",22940532679,22940532679,PASS
+"('Reseller', 98, 'GBP') comparison product_cost (0.0001 ticks)",23521149359,23521149359,PASS
+"('Reseller', 98, 'GBP') comparison gross_profit (0.0001 ticks)",-580616680,-580616680,PASS
+"('Reseller', 100, 'USD') base units_sold",47653,47653,PASS
+"('Reseller', 100, 'USD') base extended_amount (0.0001 ticks)",177645017238,177645017238,PASS
+"('Reseller', 100, 'USD') base discount_amount (0.0001 ticks)",286969827,286969827,PASS
+"('Reseller', 100, 'USD') base net_sales (0.0001 ticks)",177358047431,177358047431,PASS
+"('Reseller', 100, 'USD') base product_cost (0.0001 ticks)",170051299037,170051299037,PASS
+"('Reseller', 100, 'USD') base gross_profit (0.0001 ticks)",7306748394,7306748394,PASS
+"('Reseller', 100, 'USD') comparison units_sold",58793,58793,PASS
+"('Reseller', 100, 'USD') comparison extended_amount (0.0001 ticks)",200818367820,200818367820,PASS
+"('Reseller', 100, 'USD') comparison discount_amount (0.0001 ticks)",1435308549,1435308549,PASS
+"('Reseller', 100, 'USD') comparison net_sales (0.0001 ticks)",199383059380,199383059380,PASS
+"('Reseller', 100, 'USD') comparison product_cost (0.0001 ticks)",201454797343,201454797343,PASS
+"('Reseller', 100, 'USD') comparison gross_profit (0.0001 ticks)",-2071737963,-2071737963,PASS
+SKU observation states,0,0,PASS
+SKU observation status agreement,0,0,PASS
+SKU profit bridge exceptions,0,0,PASS
+"('Internet', 6, 'AUD') bridge reconciliation",679595.8554,679595.8554000001,PASS
+"('Internet', 19, 'CAD') bridge reconciliation",262882.2189,262882.21890000004,PASS
+"('Internet', 98, 'GBP') bridge reconciliation",451445.7205,451445.7205,PASS
+"('Internet', 100, 'USD') bridge reconciliation",1918569.2400999998,1918569.2401000003,PASS
+"('Reseller', 19, 'CAD') bridge reconciliation",-220010.82860000004,-220010.82859999998,PASS
+"('Reseller', 98, 'GBP') bridge reconciliation",-128465.77689999997,-128465.77690000001,PASS
+"('Reseller', 100, 'USD') bridge reconciliation",-937848.6356999999,-937848.6357,PASS
+category group coverage,True,True,PASS
+category base gross profit exceptions,0,0,PASS
+category comparison gross profit exceptions,0,0,PASS
+loss SKUs excluded from positive profit ABC,0,0,PASS
+break-even price identity exceptions,0,0,PASS
+5% target price identity exceptions,0,0,PASS
+10% target price identity exceptions,0,0,PASS
+reseller loss SKU keys match Stage 08,True,True,PASS
+reseller loss amounts match Stage 08,0,0,PASS
+"('Internet', 6, 'AUD') scenario baseline profit",1391741.9423999998,1391741.9423999998,PASS
+"('Internet', 6, 'AUD') scenario fixed units",0,0,PASS
+"('Internet', 6, 'AUD') nonnegative scenario improvement",0,0,PASS
+"('Internet', 6, 'AUD') REMOVE_DISCOUNTS improvement",0.0,0.0,PASS
+"('Internet', 6, 'AUD') PRICE_PLUS_5_PCT improvement",0.0,0.0,PASS
+"('Internet', 6, 'AUD') COST_MINUS_5_PCT improvement",0.0,0.0,PASS
+"('Internet', 6, 'AUD') COMBINED improvement",0.0,0.0,PASS
+"('Internet', 19, 'CAD') scenario baseline profit",356676.09819999995,356676.0981999999,PASS
+"('Internet', 19, 'CAD') scenario fixed units",0,0,PASS
+"('Internet', 19, 'CAD') nonnegative scenario improvement",0,0,PASS
+"('Internet', 19, 'CAD') REMOVE_DISCOUNTS improvement",5.820766091346741e-11,0.0,PASS
+"('Internet', 19, 'CAD') PRICE_PLUS_5_PCT improvement",5.820766091346741e-11,0.0,PASS
+"('Internet', 19, 'CAD') COST_MINUS_5_PCT improvement",5.820766091346741e-11,0.0,PASS
+"('Internet', 19, 'CAD') COMBINED improvement",5.820766091346741e-11,0.0,PASS
+"('Internet', 98, 'GBP') scenario baseline profit",687245.8193999999,687245.8193999999,PASS
+"('Internet', 98, 'GBP') scenario fixed units",0,0,PASS
+"('Internet', 98, 'GBP') nonnegative scenario improvement",0,0,PASS
+"('Internet', 98, 'GBP') REMOVE_DISCOUNTS improvement",0.0,0.0,PASS
+"('Internet', 98, 'GBP') PRICE_PLUS_5_PCT improvement",0.0,0.0,PASS
+"('Internet', 98, 'GBP') COST_MINUS_5_PCT improvement",0.0,0.0,PASS
+"('Internet', 98, 'GBP') COMBINED improvement",0.0,0.0,PASS
+"('Internet', 100, 'USD') scenario baseline profit",2814002.3910999997,2814002.3910999997,PASS
+"('Internet', 100, 'USD') scenario fixed units",0,0,PASS
+"('Internet', 100, 'USD') nonnegative scenario improvement",0,0,PASS
+"('Internet', 100, 'USD') REMOVE_DISCOUNTS improvement",0.0,0.0,PASS
+"('Internet', 100, 'USD') PRICE_PLUS_5_PCT improvement",0.0,0.0,PASS
+"('Internet', 100, 'USD') COST_MINUS_5_PCT improvement",0.0,0.0,PASS
+"('Internet', 100, 'USD') COMBINED improvement",0.0,0.0,PASS
+"('Reseller', 19, 'CAD') scenario baseline profit",-29531.485699999997,-29531.485700000012,PASS
+"('Reseller', 19, 'CAD') scenario fixed units",0,0,PASS
+"('Reseller', 19, 'CAD') nonnegative scenario improvement",0,0,PASS
+"('Reseller', 19, 'CAD') REMOVE_DISCOUNTS improvement",32713.784699999982,32713.784700000004,PASS
+"('Reseller', 19, 'CAD') PRICE_PLUS_5_PCT improvement",130716.58042500014,130716.58042499996,PASS
+"('Reseller', 19, 'CAD') COST_MINUS_5_PCT improvement",143117.45580000014,143117.4558,PASS
+"('Reseller', 19, 'CAD') COMBINED improvement",273834.0362250003,273834.03622499993,PASS
+"('Reseller', 98, 'GBP') scenario baseline profit",-58061.667999999976,-58061.668,PASS
+"('Reseller', 98, 'GBP') scenario fixed units",0,0,PASS
+"('Reseller', 98, 'GBP') nonnegative scenario improvement",0,0,PASS
+"('Reseller', 98, 'GBP') REMOVE_DISCOUNTS improvement",22020.11240000002,22020.112399999998,PASS
+"('Reseller', 98, 'GBP') PRICE_PLUS_5_PCT improvement",74014.65550500009,74014.655505,PASS
+"('Reseller', 98, 'GBP') COST_MINUS_5_PCT improvement",81213.54976000011,81213.54976000002,PASS
+"('Reseller', 98, 'GBP') COMBINED improvement",155228.20526500017,155228.20526500003,PASS
+"('Reseller', 100, 'USD') scenario baseline profit",-207173.79630000013,-207173.7963,PASS
+"('Reseller', 100, 'USD') scenario fixed units",0,0,PASS
+"('Reseller', 100, 'USD') nonnegative scenario improvement",0,0,PASS
+"('Reseller', 100, 'USD') REMOVE_DISCOUNTS improvement",123328.85629999975,123328.8563,PASS
+"('Reseller', 100, 'USD') PRICE_PLUS_5_PCT improvement",625780.7723250003,625780.772325,PASS
+"('Reseller', 100, 'USD') COST_MINUS_5_PCT improvement",675947.3852450005,675947.3852450001,PASS
+"('Reseller', 100, 'USD') COMBINED improvement",1301728.1575700012,1301728.1575700003,PASS
+matrix SKU count,898,898,PASS
+"('Internet', 6, 'AUD') matrix profit total",1391741.9424,1391741.9423999998,PASS
+"('Internet', 19, 'CAD') matrix profit total",356676.0982,356676.0981999999,PASS
+"('Internet', 98, 'GBP') matrix profit total",687245.8194,687245.8193999999,PASS
+"('Internet', 100, 'USD') matrix profit total",2814002.3910999997,2814002.3910999997,PASS
+"('Reseller', 19, 'CAD') matrix profit total",-29531.485700000027,-29531.485700000012,PASS
+"('Reseller', 98, 'GBP') matrix profit total",-58061.66799999999,-58061.668,PASS
+"('Reseller', 100, 'USD') matrix profit total",-207173.7963,-207173.7963,PASS

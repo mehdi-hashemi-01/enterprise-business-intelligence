@@ -9,7 +9,7 @@
 ![SQL Server](https://img.shields.io/badge/SQL_Server-Reporting_Model-CC2927?logo=microsoftsqlserver&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power_BI-Planned-F2C811?logo=powerbi&logoColor=black)
 [![Dataset](https://img.shields.io/badge/Dataset-AdventureWorksDW-087E8B)](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure)
-![Status](https://img.shields.io/badge/Analysis-Stage_08_Validated-158A87)
+![Status](https://img.shields.io/badge/Analysis-Stage_09_Validated-158A87)
 
 [Overview](#overview) · [Results](#results) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
@@ -36,6 +36,8 @@ The monthly and yearly analysis passed **2,853 of 2,853 validation checks**. In 
 The Stage 07 growth analysis passed **465 of 465 configured checks**. In the matched 2012–2013 internet comparison, the increase in orders accounts for 63.44% of the recorded unit-volume change under midpoint allocation; increased units per order accounts for the remaining 36.56%. The short, uneven calendar history supports exploratory profiles, but not a reliable seasonal forecast. Across observed reseller currency-month groups, 46 have negative gross margins, and 40 of those are already negative before discounts.
 
 Stage 08 reconciled **121,253 sales lines, 274,776 units and 31,455 channel-orders**, representing 350 sold product versions and 266 business SKUs. All 3,234 configured checks passed. In the matched January–October comparison, accessories and clothing contributed 87.57% of internet unit growth. The USD-key ASP decline is primarily associated with a changing SKU mix and products observed only in one period, rather than a negative within-SKU price effect. Reseller bicycle gross profit fell by 777,636.04 recorded amount units, accounting for 82.92% of the net USD-key gross profit decline.
+
+Stage 09 uses the actual Stage 08 reports to investigate gross profitability within matched January–October 2012 and 2013 periods. All 180 configured checks passed. In the eligible USD-key reseller group, 68 of 166 observed SKU groups had negative gross profit; 36 sales class A loss-makers accounted for 86.26% of their combined losses. Removing recorded discounts from these products alone leaves the channel group with a gross loss of 83,844.94. A fixed-volume sensitivity scenario combining a 5% increase in net price and a 5% reduction in product cost produces a 5.32% gross margin, with 21 SKU groups still loss-making. These are illustrative accounting scenarios, not forecasts.
 
 ## Results
 
@@ -921,7 +923,93 @@ Within the common date bounds and USD-key group, 34 of 130 internet SKUs (26.15%
 
 [SKU performance](reports/tables/08_product_performance.csv) · [Product version performance](reports/tables/08_product_version_performance.csv) · [Stage 08 summary](reports/tables/08_summary.csv) · [Validation](reports/tables/08_validation.csv) · [Methodology](docs/08_product_performance.md)
 
-The next stage will compare shared-SKU profitability across channels and investigate cost, discount and price contributions to changes in gross profit. It will retain the recorded monetary basis until the exchange-rate convention is established. Sales-based ABC classes should not be interpreted as profitability or inventory priorities.
+Stage 09 extends this analysis by comparing shared-SKU profitability across channels and investigating cost, discount and price contributions to changes in gross profit. It will retain the recorded monetary basis until the exchange-rate convention is established. Sales-based ABC classes should not be interpreted as profitability or inventory priorities.
+
+### Stage 09 — Product profitability analysis
+
+The analysis compares the seven eligible channel/currency groups from Stage 08 across the matched January–October 2012 and 2013 periods. It uses 1,131 SKU-group comparisons, 898 observed comparison-period SKU groups and 255 shared channel pairs. All 180 validation checks passed on the actual exported reports. No SQL Server connection is required. Internet DEM and FRF and reseller AUD and EUR are outside this matched-period scope; no currencies are aggregated monetarily.
+
+#### Local execution and profitability coverage
+
+The local Stage 09 run was checked against the previously generated results. All 12 CSV reports agree in their analytical values, including all 180 validation outcomes. Some validation labels differ only in the printed representation of NumPy integer keys. Independent checks of SKU-level gross profit, group totals, the detailed profit bridge and scenario arithmetic also reconcile within floating-point tolerance.
+
+| Recorded currency group | Internet margin | Reseller margin | Reseller loss-making SKU groups |
+|:--|--:|--:|--:|
+| AUD | 40.16% | Not in scope | Not in scope |
+| CAD | 43.40% | -0.64% | 61 |
+| GBP | 41.08% | -2.53% | 64 |
+| USD | 41.78% | -1.04% | 68 |
+
+Across the eligible groups, 193 of 493 reseller SKU/currency combinations (39.15%) have negative gross profit, compared with none of the 405 internet combinations. Of those 193 loss-making combinations, 189 (97.93%) were already loss-making before recorded discounts. Counts across currency groups are not counts of unique products. These results concern product gross profit, not operating profit.
+
+#### Gross profit change drivers
+
+| USD-key effect | Internet | Reseller |
+|:--|--:|--:|
+| Continuing SKU volume | 737,135.98 | -67,434.13 |
+| Pre-discount price | 275,602.96 | 1,035,948.62 |
+| Unit cost | -192,712.18 | -1,330,108.77 |
+| Discount | 0.00 | -8,654.37 |
+| Entering SKUs | 1,339,295.36 | -443,636.65 |
+| Exiting SKUs | -240,752.87 | -123,963.34 |
+| Net gross profit change | **1,918,569.24** | **-937,848.64** |
+
+A small recorded rounding residual is retained in the detailed bridge. The midpoint method assigns the interaction equally for continuing SKUs. In the reseller group, rising average recorded pre-discount prices partly offset rising costs, but the cost contribution and entering-SKU losses dominate. The effects are accounting allocations, not causal estimates.
+
+![Reseller gross profit bridge](assets/figures/09_reseller_profit_bridge.png)
+
+#### Shared SKU profitability
+
+| Recorded currency key | Shared SKUs | Internet profit / reseller loss | Median margin gap (pp) |
+|:--|--:|--:|--:|
+| CAD | 83 | 44 | 41.44 |
+| GBP | 86 | 48 | 42.43 |
+| USD | 86 | 52 | 42.43 |
+
+For Touring-1000 Yellow, 60 in the USD-key group, the recorded cost per unit is 1,481.94 in both channels. The internet net price is 2,384.07, versus 1,234.92 for resellers; margins are 37.84% and -20.00%, respectively. This is a matched-SKU descriptive comparison, not a controlled estimate of the channel effect.
+
+![Cross-channel margins](assets/figures/09_cross_channel_margin.png)
+
+#### Break-even prices and loss concentration
+
+The 68 USD-key reseller loss-makers have combined gross losses of 1,003,332.26. The median required net-price increase to break even is 6.07%; reaching a 5% gross margin requires a median increase of 11.65%, assuming recorded unit cost is unchanged. For Touring-1000 Yellow, 60, the corresponding required increases are 20.00% and 26.32%.
+
+![Break-even prices](assets/figures/09_break_even_prices.png)
+
+#### Fixed-volume margin scenarios
+
+| USD-key reseller scenario | Gross profit | Gross margin | Remaining loss SKUs |
+|:--|--:|--:|--:|
+| Baseline | -207,173.80 | -1.04% | 68 |
+| Remove discounts | -83,844.94 | -0.42% | 65 |
+| Net price +5% | 418,606.98 | 2.04% | 41 |
+| Product cost -5% | 468,773.59 | 2.35% | 39 |
+| Combined | 1,094,554.36 | 5.32% | 21 |
+
+The changes apply only to loss-making SKUs. All quantities, other products and recorded currency keys remain unchanged. The results are sensitivity calculations; they do not model customer response or establish whether a cost reduction is achievable.
+
+![Margin sensitivity](assets/figures/09_margin_scenarios.png)
+
+The same scenarios were also evaluated separately for the CAD and GBP keys.
+
+| Scenario | CAD reseller margin | GBP reseller margin | USD reseller margin |
+|:--|--:|--:|--:|
+| Baseline | -0.64% | -2.53% | -1.04% |
+| Remove discounts | 0.07% | -1.56% | -0.42% |
+| Net price +5% | 2.14% | 0.67% | 2.04% |
+| Product cost -5% | 2.47% | 1.01% | 2.35% |
+| Combined | 5.17% | 4.10% | 5.32% |
+
+Under the combined scenario, 131 of 193 initially loss-making SKU/currency combinations reach non-negative gross profit, leaving 62 loss-making combinations (21 CAD, 20 GBP and 21 USD). Removing discounts alone leaves 189 loss-makers. The GBP group remains below a 5% aggregate margin even under the combined scenario. None of these scenarios is a demand forecast or a recommendation to implement a uniform price change.
+
+
+#### Sales and profit classification
+
+In the USD-key reseller group, 36 of the 48 comparison-period sales class A SKUs are loss-making. They account for 865,469.64 of combined gross losses (86.26%). Profit ABC uses positive gross profit only; losses are reported separately. The classes are recalculated for this period, so they differ from Stage 08 common-period classes.
+
+![Sales and profit ABC matrix](assets/figures/09_sales_profit_abc_matrix.png)
+
+[Group summary](reports/tables/09_group_summary.csv) · [Profit bridge](reports/tables/09_profit_decomposition_summary.csv) · [Scenarios](reports/tables/09_margin_scenarios.csv) · [Validation](reports/tables/09_validation.csv) · [Methodology](docs/09_product_profitability.md)
 
 ## Business questions
 
@@ -958,7 +1046,7 @@ The next stage will compare shared-SKU profitability across channels and investi
 | Repeated employee-quarter quota grains affect 20 records. | Clarify retained quota versions or additive targets before reporting attainment. |
 | Negative units balance affects 0.43% of inventory records. | Flag and interpret the records instead of discarding them or assigning a zero balance. |
 
-The first seven stages establish validated sales activity and gross profitability measures by channel and recorded currency key. They do not yet establish a consolidated currency total, budget variance, target attainment or stockout events.
+The first nine stages establish validated sales activity and gross profitability measures by channel and recorded currency key. They do not yet establish a consolidated currency total, budget variance, target attainment or stockout events.
 
 ## Definitions and limitations
 
@@ -1039,6 +1127,8 @@ The fact tables keep their own grain and share compatible dimensions. Relationsh
 | `sql/08_product_sales.sql` | Read-only sales-line extraction, surrogate-key joins and exact amount scaling | Deployed SQL warehouse | Product-enriched sales lines |
 | `scripts/08_analyze_product_performance.py` | Product grouping, SKU matching, category KPIs, Pareto, ASP decomposition and reconciliation | SQL query and validated Stage 05–07 reports | Twelve CSV reports |
 | `scripts/08_plot_product_performance.py` | Product growth, loss analysis and concentration visualization | Validated Stage 08 reports | Five PNG figures |
+| `scripts/09_analyze_product_profitability.py` | Profit bridges, cross-channel comparisons, break-even, ABC and scenarios | Stage 06 and 08 CSV reports | Twelve CSV reports |
+| `scripts/09_plot_product_profitability.py` | Profit bridge, comparisons and scenario visualization | Validated Stage 09 reports | Five PNG figures |
 
 ### Stage 01 — Data understanding output files
 
@@ -1226,6 +1316,23 @@ The nine read-only queries are in `sql/05_*.sql`. The [KPI guide](docs/05_busine
 | [08_product_pareto.png](assets/figures/08_product_pareto.png) | Product pareto |
 | [08_reseller_loss_products.png](assets/figures/08_reseller_loss_products.png) | Reseller loss products |
 
+### Stage 09 — Analytical output files
+
+| Report | Contents |
+|:--|:--|
+| [09_profit_decomposition_detail.csv](reports/tables/09_profit_decomposition_detail.csv) | SKU-level midpoint decomposition |
+| [09_profit_decomposition_summary.csv](reports/tables/09_profit_decomposition_summary.csv) | Channel/currency profit bridges |
+| [09_category_profit_bridge.csv](reports/tables/09_category_profit_bridge.csv) | Category profit bridges |
+| [09_product_profitability.csv](reports/tables/09_product_profitability.csv) | Comparison-period margins, break-even prices and ABC classes |
+| [09_loss_product_actions.csv](reports/tables/09_loss_product_actions.csv) | Loss-making SKU groups and pricing/cost thresholds |
+| [09_cross_channel_profitability.csv](reports/tables/09_cross_channel_profitability.csv) | Shared SKU comparisons |
+| [09_cross_channel_summary.csv](reports/tables/09_cross_channel_summary.csv) | Matched channel statistics |
+| [09_margin_scenarios.csv](reports/tables/09_margin_scenarios.csv) | Fixed-volume scenarios |
+| [09_profitability_matrix.csv](reports/tables/09_profitability_matrix.csv) | Sales and positive-profit classification |
+| [09_group_summary.csv](reports/tables/09_group_summary.csv) | Profit and loss group totals |
+| [09_summary.csv](reports/tables/09_summary.csv) | Scope and status |
+| [09_validation.csv](reports/tables/09_validation.csv) | Validation checks |
+
 ### Implementation status
 
 | Stage | Activity | Status |
@@ -1238,7 +1345,8 @@ The nine read-only queries are in `sql/05_*.sql`. The [KPI guide](docs/05_busine
 | 06 | Monthly & yearly sales trends | Complete; 2,853 / 2,853 validations passed |
 | 07 | Growth and seasonality analysis | Complete; 465 / 465 configured validations passed |
 | 08 | Product & category performance analysis | Complete; 3,234 / 3,234 validations passed |
-| 09–13 | Profitability, customer and channel analysis | Planned |
+| 09 | Product profitability analysis | Complete; 180 / 180 validations passed on exported reports |
+| 10–13 | Customer and channel analysis | Planned |
 | 14–17 | Sales targets, financial performance, inventory and KPI validation | Planned |
 | 18–20 | Power BI semantic model, management dashboards and business report | Planned |
 
@@ -1286,7 +1394,11 @@ Run `scripts/07_analyze_growth_seasonality.py` directly in PyCharm after the suc
 
 Run `scripts/08_analyze_product_performance.py` using the working SQL Server settings from Stage 06. The script reads individual sales lines without modifying the warehouse, reconciles the results against earlier reports and exports twelve tables. Run `scripts/08_plot_product_performance.py` only after a successful validation. See [Stage 08 methodology](docs/08_product_performance.md).
 
-### 11. Generate the figures
+### 11. Analyze product profitability
+
+Run `scripts/09_analyze_product_profitability.py` after Stage 08, then `scripts/09_plot_product_profitability.py`. This stage uses local CSV reports only. See [Stage 09 methodology](docs/09_product_profitability.md).
+
+### 12. Generate the figures
 
 Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.py` and `scripts/03_plot_quality_results.py` in PyCharm after their respective CSV reports are available. Each exports three PNG figures to `assets/figures/`; `scripts/04_plot_dimensional_model.py` exports the design matrix and does not require the original data or a SQL Server connection. Run `scripts/05_plot_kpi_results.py` after the successful KPI execution to generate four additional result figures. After Stage 06 passes, run `scripts/06_plot_sales_trends.py` to generate five additional trend figures. Run `scripts/07_plot_growth_seasonality.py` after Stage 07 passes to generate six more growth and seasonality figures. After Stage 08 passes, run `scripts/08_plot_product_performance.py` to generate five additional product figures.
 
@@ -1299,7 +1411,7 @@ Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.p
 | `scripts/` | Numbered Python inspection, preparation and plotting scripts |
 | `sql/` | SQL Server warehouse DDL, relationships, indexes, reporting views, KPI queries and reconciliation |
 | `reports/tables/` | Exported CSV summaries and analysis reports |
-| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures, five Stage 08 result figures and future dashboard screenshots |
+| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures, five Stage 08 result figures, five Stage 09 result figures and future dashboard screenshots |
 | `docs/` | KPI definitions and data-model documentation |
 | `powerbi/` | Semantic model, DAX measures and dashboard files |
 
