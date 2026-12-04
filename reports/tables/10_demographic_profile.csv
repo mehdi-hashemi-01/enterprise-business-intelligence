@@ -1,0 +1,723 @@
+sales_channel,currency_key,currency_code,segment,value,buyer_count,attribute,share_within_segment_pct
+Internet,6,AUD,At Risk,25–34,282,age_band,32.118451
+Internet,6,AUD,At Risk,35–44,315,age_band,35.876993
+Internet,6,AUD,At Risk,45–54,172,age_band,19.589977
+Internet,6,AUD,At Risk,55–64,76,age_band,8.656036
+Internet,6,AUD,At Risk,65+,33,age_band,3.758542
+Internet,6,AUD,Champions,25–34,46,age_band,20.175439
+Internet,6,AUD,Champions,35–44,97,age_band,42.543860
+Internet,6,AUD,Champions,45–54,48,age_band,21.052632
+Internet,6,AUD,Champions,55–64,30,age_band,13.157895
+Internet,6,AUD,Champions,65+,7,age_band,3.070175
+Internet,6,AUD,High Value,25–34,146,age_band,29.200000
+Internet,6,AUD,High Value,35–44,185,age_band,37.000000
+Internet,6,AUD,High Value,45–54,120,age_band,24.000000
+Internet,6,AUD,High Value,55–64,33,age_band,6.600000
+Internet,6,AUD,High Value,65+,16,age_band,3.200000
+Internet,6,AUD,Inactive,25–34,122,age_band,22.803738
+Internet,6,AUD,Inactive,35–44,193,age_band,36.074766
+Internet,6,AUD,Inactive,45–54,96,age_band,17.943925
+Internet,6,AUD,Inactive,55–64,87,age_band,16.261682
+Internet,6,AUD,Inactive,65+,37,age_band,6.915888
+Internet,6,AUD,Loyal Customers,25–34,53,age_band,26.237624
+Internet,6,AUD,Loyal Customers,35–44,81,age_band,40.099010
+Internet,6,AUD,Loyal Customers,45–54,50,age_band,24.752475
+Internet,6,AUD,Loyal Customers,55–64,7,age_band,3.465347
+Internet,6,AUD,Loyal Customers,65+,11,age_band,5.445545
+Internet,6,AUD,Recent One-time Buyers,25–34,62,age_band,20.875421
+Internet,6,AUD,Recent One-time Buyers,35–44,110,age_band,37.037037
+Internet,6,AUD,Recent One-time Buyers,45–54,61,age_band,20.538721
+Internet,6,AUD,Recent One-time Buyers,55–64,44,age_band,14.814815
+Internet,6,AUD,Recent One-time Buyers,65+,20,age_band,6.734007
+Internet,6,AUD,Regular Customers,25–34,249,age_band,27.790179
+Internet,6,AUD,Regular Customers,35–44,298,age_band,33.258929
+Internet,6,AUD,Regular Customers,45–54,165,age_band,18.415179
+Internet,6,AUD,Regular Customers,55–64,143,age_band,15.959821
+Internet,6,AUD,Regular Customers,65+,41,age_band,4.575893
+Internet,19,CAD,At Risk,25–34,38,age_band,21.839080
+Internet,19,CAD,At Risk,35–44,63,age_band,36.206897
+Internet,19,CAD,At Risk,45–54,48,age_band,27.586207
+Internet,19,CAD,At Risk,55–64,14,age_band,8.045977
+Internet,19,CAD,At Risk,65+,11,age_band,6.321839
+Internet,19,CAD,Champions,25–34,25,age_band,17.857143
+Internet,19,CAD,Champions,35–44,52,age_band,37.142857
+Internet,19,CAD,Champions,45–54,35,age_band,25.000000
+Internet,19,CAD,Champions,55–64,22,age_band,15.714286
+Internet,19,CAD,Champions,65+,6,age_band,4.285714
+Internet,19,CAD,High Value,25–34,58,age_band,26.363636
+Internet,19,CAD,High Value,35–44,73,age_band,33.181818
+Internet,19,CAD,High Value,45–54,52,age_band,23.636364
+Internet,19,CAD,High Value,55–64,30,age_band,13.636364
+Internet,19,CAD,High Value,65+,7,age_band,3.181818
+Internet,19,CAD,Inactive,25–34,62,age_band,25.000000
+Internet,19,CAD,Inactive,35–44,70,age_band,28.225806
+Internet,19,CAD,Inactive,45–54,50,age_band,20.161290
+Internet,19,CAD,Inactive,55–64,40,age_band,16.129032
+Internet,19,CAD,Inactive,65+,26,age_band,10.483871
+Internet,19,CAD,Loyal Customers,25–34,97,age_band,25.459318
+Internet,19,CAD,Loyal Customers,35–44,128,age_band,33.595801
+Internet,19,CAD,Loyal Customers,45–54,84,age_band,22.047244
+Internet,19,CAD,Loyal Customers,55–64,34,age_band,8.923885
+Internet,19,CAD,Loyal Customers,65+,38,age_band,9.973753
+Internet,19,CAD,Recent One-time Buyers,25–34,42,age_band,18.340611
+Internet,19,CAD,Recent One-time Buyers,35–44,55,age_band,24.017467
+Internet,19,CAD,Recent One-time Buyers,45–54,79,age_band,34.497817
+Internet,19,CAD,Recent One-time Buyers,55–64,35,age_band,15.283843
+Internet,19,CAD,Recent One-time Buyers,65+,18,age_band,7.860262
+Internet,19,CAD,Regular Customers,25–34,26,age_band,22.807018
+Internet,19,CAD,Regular Customers,35–44,34,age_band,29.824561
+Internet,19,CAD,Regular Customers,45–54,27,age_band,23.684211
+Internet,19,CAD,Regular Customers,55–64,17,age_band,14.912281
+Internet,19,CAD,Regular Customers,65+,10,age_band,8.771930
+Internet,29,DEM,High Value,25–34,3,age_band,8.333333
+Internet,29,DEM,High Value,35–44,15,age_band,41.666667
+Internet,29,DEM,High Value,45–54,11,age_band,30.555556
+Internet,29,DEM,High Value,55–64,4,age_band,11.111111
+Internet,29,DEM,High Value,65+,3,age_band,8.333333
+Internet,29,DEM,Inactive,35–44,3,age_band,75.000000
+Internet,29,DEM,Inactive,45–54,1,age_band,25.000000
+Internet,29,DEM,Recent One-time Buyers,25–34,8,age_band,26.666667
+Internet,29,DEM,Recent One-time Buyers,35–44,12,age_band,40.000000
+Internet,29,DEM,Recent One-time Buyers,45–54,6,age_band,20.000000
+Internet,29,DEM,Recent One-time Buyers,55–64,3,age_band,10.000000
+Internet,29,DEM,Recent One-time Buyers,65+,1,age_band,3.333333
+Internet,29,DEM,Regular Customers,35–44,5,age_band,83.333333
+Internet,29,DEM,Regular Customers,65+,1,age_band,16.666667
+Internet,39,FRF,High Value,25–34,8,age_band,34.782609
+Internet,39,FRF,High Value,35–44,4,age_band,17.391304
+Internet,39,FRF,High Value,45–54,10,age_band,43.478261
+Internet,39,FRF,High Value,65+,1,age_band,4.347826
+Internet,39,FRF,Inactive,25–34,1,age_band,12.500000
+Internet,39,FRF,Inactive,35–44,7,age_band,87.500000
+Internet,39,FRF,Recent One-time Buyers,25–34,4,age_band,16.666667
+Internet,39,FRF,Recent One-time Buyers,35–44,10,age_band,41.666667
+Internet,39,FRF,Recent One-time Buyers,45–54,5,age_band,20.833333
+Internet,39,FRF,Recent One-time Buyers,55–64,5,age_band,20.833333
+Internet,39,FRF,Regular Customers,25–34,2,age_band,50.000000
+Internet,39,FRF,Regular Customers,35–44,2,age_band,50.000000
+Internet,98,GBP,At Risk,25–34,64,age_band,24.806202
+Internet,98,GBP,At Risk,35–44,93,age_band,36.046512
+Internet,98,GBP,At Risk,45–54,65,age_band,25.193798
+Internet,98,GBP,At Risk,55–64,23,age_band,8.914729
+Internet,98,GBP,At Risk,65+,13,age_band,5.038760
+Internet,98,GBP,Champions,25–34,52,age_band,19.771863
+Internet,98,GBP,Champions,35–44,99,age_band,37.642586
+Internet,98,GBP,Champions,45–54,70,age_band,26.615970
+Internet,98,GBP,Champions,55–64,32,age_band,12.167300
+Internet,98,GBP,Champions,65+,10,age_band,3.802281
+Internet,98,GBP,High Value,25–34,22,age_band,18.803419
+Internet,98,GBP,High Value,35–44,51,age_band,43.589744
+Internet,98,GBP,High Value,45–54,24,age_band,20.512821
+Internet,98,GBP,High Value,55–64,20,age_band,17.094017
+Internet,98,GBP,Inactive,25–34,102,age_band,24.519231
+Internet,98,GBP,Inactive,35–44,142,age_band,34.134615
+Internet,98,GBP,Inactive,45–54,81,age_band,19.471154
+Internet,98,GBP,Inactive,55–64,61,age_band,14.663462
+Internet,98,GBP,Inactive,65+,30,age_band,7.211538
+Internet,98,GBP,Loyal Customers,25–34,72,age_band,23.920266
+Internet,98,GBP,Loyal Customers,35–44,80,age_band,26.578073
+Internet,98,GBP,Loyal Customers,45–54,80,age_band,26.578073
+Internet,98,GBP,Loyal Customers,55–64,48,age_band,15.946844
+Internet,98,GBP,Loyal Customers,65+,21,age_band,6.976744
+Internet,98,GBP,Recent One-time Buyers,25–34,98,age_band,28.160920
+Internet,98,GBP,Recent One-time Buyers,35–44,131,age_band,37.643678
+Internet,98,GBP,Recent One-time Buyers,45–54,70,age_band,20.114943
+Internet,98,GBP,Recent One-time Buyers,55–64,32,age_band,9.195402
+Internet,98,GBP,Recent One-time Buyers,65+,17,age_band,4.885057
+Internet,98,GBP,Regular Customers,25–34,38,age_band,20.430108
+Internet,98,GBP,Regular Customers,35–44,73,age_band,39.247312
+Internet,98,GBP,Regular Customers,45–54,31,age_band,16.666667
+Internet,98,GBP,Regular Customers,55–64,30,age_band,16.129032
+Internet,98,GBP,Regular Customers,65+,14,age_band,7.526882
+Internet,100,USD,At Risk,25–34,181,age_band,21.120187
+Internet,100,USD,At Risk,35–44,353,age_band,41.190198
+Internet,100,USD,At Risk,45–54,159,age_band,18.553092
+Internet,100,USD,At Risk,55–64,103,age_band,12.018670
+Internet,100,USD,At Risk,65+,61,age_band,7.117853
+Internet,100,USD,Champions,25–34,155,age_band,18.430440
+Internet,100,USD,Champions,35–44,353,age_band,41.973841
+Internet,100,USD,Champions,45–54,221,age_band,26.278240
+Internet,100,USD,Champions,55–64,94,age_band,11.177170
+Internet,100,USD,Champions,65+,18,age_band,2.140309
+Internet,100,USD,High Value,25–34,342,age_band,21.137206
+Internet,100,USD,High Value,35–44,671,age_band,41.470952
+Internet,100,USD,High Value,45–54,390,age_band,24.103832
+Internet,100,USD,High Value,55–64,163,age_band,10.074166
+Internet,100,USD,High Value,65+,52,age_band,3.213844
+Internet,100,USD,Inactive,25–34,672,age_band,25.444907
+Internet,100,USD,Inactive,35–44,732,age_band,27.716774
+Internet,100,USD,Inactive,45–54,613,age_band,23.210905
+Internet,100,USD,Inactive,55–64,400,age_band,15.145778
+Internet,100,USD,Inactive,65+,224,age_band,8.481636
+Internet,100,USD,Loyal Customers,25–34,165,age_band,17.423442
+Internet,100,USD,Loyal Customers,35–44,322,age_band,34.002112
+Internet,100,USD,Loyal Customers,45–54,266,age_band,28.088701
+Internet,100,USD,Loyal Customers,55–64,153,age_band,16.156283
+Internet,100,USD,Loyal Customers,65+,41,age_band,4.329461
+Internet,100,USD,Recent One-time Buyers,25–34,808,age_band,22.506964
+Internet,100,USD,Recent One-time Buyers,35–44,1144,age_band,31.866295
+Internet,100,USD,Recent One-time Buyers,45–54,835,age_band,23.259053
+Internet,100,USD,Recent One-time Buyers,55–64,530,age_band,14.763231
+Internet,100,USD,Recent One-time Buyers,65+,273,age_band,7.604457
+Internet,100,USD,Regular Customers,25–34,316,age_band,23.867069
+Internet,100,USD,Regular Customers,35–44,350,age_band,26.435045
+Internet,100,USD,Regular Customers,45–54,344,age_band,25.981873
+Internet,100,USD,Regular Customers,55–64,194,age_band,14.652568
+Internet,100,USD,Regular Customers,65+,120,age_band,9.063444
+Internet,6,AUD,At Risk,F,444,gender,50.569476
+Internet,6,AUD,At Risk,M,434,gender,49.430524
+Internet,6,AUD,Champions,F,118,gender,51.754386
+Internet,6,AUD,Champions,M,110,gender,48.245614
+Internet,6,AUD,High Value,F,256,gender,51.200000
+Internet,6,AUD,High Value,M,244,gender,48.800000
+Internet,6,AUD,Inactive,F,239,gender,44.672897
+Internet,6,AUD,Inactive,M,296,gender,55.327103
+Internet,6,AUD,Loyal Customers,F,111,gender,54.950495
+Internet,6,AUD,Loyal Customers,M,91,gender,45.049505
+Internet,6,AUD,Recent One-time Buyers,F,139,gender,46.801347
+Internet,6,AUD,Recent One-time Buyers,M,158,gender,53.198653
+Internet,6,AUD,Regular Customers,F,444,gender,49.553571
+Internet,6,AUD,Regular Customers,M,452,gender,50.446429
+Internet,19,CAD,At Risk,F,80,gender,45.977011
+Internet,19,CAD,At Risk,M,94,gender,54.022989
+Internet,19,CAD,Champions,F,81,gender,57.857143
+Internet,19,CAD,Champions,M,59,gender,42.142857
+Internet,19,CAD,High Value,F,112,gender,50.909091
+Internet,19,CAD,High Value,M,108,gender,49.090909
+Internet,19,CAD,Inactive,F,116,gender,46.774194
+Internet,19,CAD,Inactive,M,132,gender,53.225806
+Internet,19,CAD,Loyal Customers,F,179,gender,46.981627
+Internet,19,CAD,Loyal Customers,M,202,gender,53.018373
+Internet,19,CAD,Recent One-time Buyers,F,110,gender,48.034934
+Internet,19,CAD,Recent One-time Buyers,M,119,gender,51.965066
+Internet,19,CAD,Regular Customers,F,60,gender,52.631579
+Internet,19,CAD,Regular Customers,M,54,gender,47.368421
+Internet,29,DEM,High Value,F,18,gender,50.000000
+Internet,29,DEM,High Value,M,18,gender,50.000000
+Internet,29,DEM,Inactive,F,2,gender,50.000000
+Internet,29,DEM,Inactive,M,2,gender,50.000000
+Internet,29,DEM,Recent One-time Buyers,F,9,gender,30.000000
+Internet,29,DEM,Recent One-time Buyers,M,21,gender,70.000000
+Internet,29,DEM,Regular Customers,F,5,gender,83.333333
+Internet,29,DEM,Regular Customers,M,1,gender,16.666667
+Internet,39,FRF,High Value,F,11,gender,47.826087
+Internet,39,FRF,High Value,M,12,gender,52.173913
+Internet,39,FRF,Inactive,F,4,gender,50.000000
+Internet,39,FRF,Inactive,M,4,gender,50.000000
+Internet,39,FRF,Recent One-time Buyers,F,11,gender,45.833333
+Internet,39,FRF,Recent One-time Buyers,M,13,gender,54.166667
+Internet,39,FRF,Regular Customers,F,3,gender,75.000000
+Internet,39,FRF,Regular Customers,M,1,gender,25.000000
+Internet,98,GBP,At Risk,F,133,gender,51.550388
+Internet,98,GBP,At Risk,M,125,gender,48.449612
+Internet,98,GBP,Champions,F,125,gender,47.528517
+Internet,98,GBP,Champions,M,138,gender,52.471483
+Internet,98,GBP,High Value,F,59,gender,50.427350
+Internet,98,GBP,High Value,M,58,gender,49.572650
+Internet,98,GBP,Inactive,F,216,gender,51.923077
+Internet,98,GBP,Inactive,M,200,gender,48.076923
+Internet,98,GBP,Loyal Customers,F,145,gender,48.172757
+Internet,98,GBP,Loyal Customers,M,156,gender,51.827243
+Internet,98,GBP,Recent One-time Buyers,F,149,gender,42.816092
+Internet,98,GBP,Recent One-time Buyers,M,199,gender,57.183908
+Internet,98,GBP,Regular Customers,F,90,gender,48.387097
+Internet,98,GBP,Regular Customers,M,96,gender,51.612903
+Internet,100,USD,At Risk,F,435,gender,50.758460
+Internet,100,USD,At Risk,M,422,gender,49.241540
+Internet,100,USD,Champions,F,435,gender,51.724138
+Internet,100,USD,Champions,M,406,gender,48.275862
+Internet,100,USD,High Value,F,811,gender,50.123609
+Internet,100,USD,High Value,M,807,gender,49.876391
+Internet,100,USD,Inactive,F,1294,gender,48.996592
+Internet,100,USD,Inactive,M,1347,gender,51.003408
+Internet,100,USD,Loyal Customers,F,476,gender,50.263992
+Internet,100,USD,Loyal Customers,M,471,gender,49.736008
+Internet,100,USD,Recent One-time Buyers,F,1769,gender,49.275766
+Internet,100,USD,Recent One-time Buyers,M,1821,gender,50.724234
+Internet,100,USD,Regular Customers,F,638,gender,48.187311
+Internet,100,USD,Regular Customers,M,686,gender,51.812689
+Internet,6,AUD,At Risk,M,443,marital_status,50.455581
+Internet,6,AUD,At Risk,S,435,marital_status,49.544419
+Internet,6,AUD,Champions,M,112,marital_status,49.122807
+Internet,6,AUD,Champions,S,116,marital_status,50.877193
+Internet,6,AUD,High Value,M,233,marital_status,46.600000
+Internet,6,AUD,High Value,S,267,marital_status,53.400000
+Internet,6,AUD,Inactive,M,287,marital_status,53.644860
+Internet,6,AUD,Inactive,S,248,marital_status,46.355140
+Internet,6,AUD,Loyal Customers,M,104,marital_status,51.485149
+Internet,6,AUD,Loyal Customers,S,98,marital_status,48.514851
+Internet,6,AUD,Recent One-time Buyers,M,173,marital_status,58.249158
+Internet,6,AUD,Recent One-time Buyers,S,124,marital_status,41.750842
+Internet,6,AUD,Regular Customers,M,523,marital_status,58.370536
+Internet,6,AUD,Regular Customers,S,373,marital_status,41.629464
+Internet,19,CAD,At Risk,M,112,marital_status,64.367816
+Internet,19,CAD,At Risk,S,62,marital_status,35.632184
+Internet,19,CAD,Champions,M,84,marital_status,60.000000
+Internet,19,CAD,Champions,S,56,marital_status,40.000000
+Internet,19,CAD,High Value,M,118,marital_status,53.636364
+Internet,19,CAD,High Value,S,102,marital_status,46.363636
+Internet,19,CAD,Inactive,M,149,marital_status,60.080645
+Internet,19,CAD,Inactive,S,99,marital_status,39.919355
+Internet,19,CAD,Loyal Customers,M,235,marital_status,61.679790
+Internet,19,CAD,Loyal Customers,S,146,marital_status,38.320210
+Internet,19,CAD,Recent One-time Buyers,M,118,marital_status,51.528384
+Internet,19,CAD,Recent One-time Buyers,S,111,marital_status,48.471616
+Internet,19,CAD,Regular Customers,M,60,marital_status,52.631579
+Internet,19,CAD,Regular Customers,S,54,marital_status,47.368421
+Internet,29,DEM,High Value,M,24,marital_status,66.666667
+Internet,29,DEM,High Value,S,12,marital_status,33.333333
+Internet,29,DEM,Inactive,M,2,marital_status,50.000000
+Internet,29,DEM,Inactive,S,2,marital_status,50.000000
+Internet,29,DEM,Recent One-time Buyers,M,15,marital_status,50.000000
+Internet,29,DEM,Recent One-time Buyers,S,15,marital_status,50.000000
+Internet,29,DEM,Regular Customers,M,1,marital_status,16.666667
+Internet,29,DEM,Regular Customers,S,5,marital_status,83.333333
+Internet,39,FRF,High Value,M,11,marital_status,47.826087
+Internet,39,FRF,High Value,S,12,marital_status,52.173913
+Internet,39,FRF,Inactive,M,1,marital_status,12.500000
+Internet,39,FRF,Inactive,S,7,marital_status,87.500000
+Internet,39,FRF,Recent One-time Buyers,M,11,marital_status,45.833333
+Internet,39,FRF,Recent One-time Buyers,S,13,marital_status,54.166667
+Internet,39,FRF,Regular Customers,M,2,marital_status,50.000000
+Internet,39,FRF,Regular Customers,S,2,marital_status,50.000000
+Internet,98,GBP,At Risk,M,146,marital_status,56.589147
+Internet,98,GBP,At Risk,S,112,marital_status,43.410853
+Internet,98,GBP,Champions,M,157,marital_status,59.695817
+Internet,98,GBP,Champions,S,106,marital_status,40.304183
+Internet,98,GBP,High Value,M,67,marital_status,57.264957
+Internet,98,GBP,High Value,S,50,marital_status,42.735043
+Internet,98,GBP,Inactive,M,216,marital_status,51.923077
+Internet,98,GBP,Inactive,S,200,marital_status,48.076923
+Internet,98,GBP,Loyal Customers,M,171,marital_status,56.810631
+Internet,98,GBP,Loyal Customers,S,130,marital_status,43.189369
+Internet,98,GBP,Recent One-time Buyers,M,173,marital_status,49.712644
+Internet,98,GBP,Recent One-time Buyers,S,175,marital_status,50.287356
+Internet,98,GBP,Regular Customers,M,86,marital_status,46.236559
+Internet,98,GBP,Regular Customers,S,100,marital_status,53.763441
+Internet,100,USD,At Risk,M,428,marital_status,49.941657
+Internet,100,USD,At Risk,S,429,marital_status,50.058343
+Internet,100,USD,Champions,M,432,marital_status,51.367420
+Internet,100,USD,Champions,S,409,marital_status,48.632580
+Internet,100,USD,High Value,M,836,marital_status,51.668727
+Internet,100,USD,High Value,S,782,marital_status,48.331273
+Internet,100,USD,Inactive,M,1460,marital_status,55.282090
+Internet,100,USD,Inactive,S,1181,marital_status,44.717910
+Internet,100,USD,Loyal Customers,M,554,marital_status,58.500528
+Internet,100,USD,Loyal Customers,S,393,marital_status,41.499472
+Internet,100,USD,Recent One-time Buyers,M,1977,marital_status,55.069638
+Internet,100,USD,Recent One-time Buyers,S,1613,marital_status,44.930362
+Internet,100,USD,Regular Customers,M,734,marital_status,55.438066
+Internet,100,USD,Regular Customers,S,590,marital_status,44.561934
+Internet,6,AUD,At Risk,Bachelors,393,education,44.760820
+Internet,6,AUD,At Risk,Graduate Degree,97,education,11.047836
+Internet,6,AUD,At Risk,High School,174,education,19.817768
+Internet,6,AUD,At Risk,Partial College,179,education,20.387244
+Internet,6,AUD,At Risk,Partial High School,35,education,3.986333
+Internet,6,AUD,Champions,Bachelors,98,education,42.982456
+Internet,6,AUD,Champions,Graduate Degree,29,education,12.719298
+Internet,6,AUD,Champions,High School,36,education,15.789474
+Internet,6,AUD,Champions,Partial College,38,education,16.666667
+Internet,6,AUD,Champions,Partial High School,27,education,11.842105
+Internet,6,AUD,High Value,Bachelors,211,education,42.200000
+Internet,6,AUD,High Value,Graduate Degree,66,education,13.200000
+Internet,6,AUD,High Value,High School,106,education,21.200000
+Internet,6,AUD,High Value,Partial College,89,education,17.800000
+Internet,6,AUD,High Value,Partial High School,28,education,5.600000
+Internet,6,AUD,Inactive,Bachelors,271,education,50.654206
+Internet,6,AUD,Inactive,Graduate Degree,37,education,6.915888
+Internet,6,AUD,Inactive,High School,66,education,12.336449
+Internet,6,AUD,Inactive,Partial College,92,education,17.196262
+Internet,6,AUD,Inactive,Partial High School,69,education,12.897196
+Internet,6,AUD,Loyal Customers,Bachelors,113,education,55.940594
+Internet,6,AUD,Loyal Customers,Graduate Degree,26,education,12.871287
+Internet,6,AUD,Loyal Customers,High School,18,education,8.910891
+Internet,6,AUD,Loyal Customers,Partial College,40,education,19.801980
+Internet,6,AUD,Loyal Customers,Partial High School,5,education,2.475248
+Internet,6,AUD,Recent One-time Buyers,Bachelors,145,education,48.821549
+Internet,6,AUD,Recent One-time Buyers,Graduate Degree,16,education,5.387205
+Internet,6,AUD,Recent One-time Buyers,High School,45,education,15.151515
+Internet,6,AUD,Recent One-time Buyers,Partial College,67,education,22.558923
+Internet,6,AUD,Recent One-time Buyers,Partial High School,24,education,8.080808
+Internet,6,AUD,Regular Customers,Bachelors,393,education,43.861607
+Internet,6,AUD,Regular Customers,Graduate Degree,54,education,6.026786
+Internet,6,AUD,Regular Customers,High School,138,education,15.401786
+Internet,6,AUD,Regular Customers,Partial College,215,education,23.995536
+Internet,6,AUD,Regular Customers,Partial High School,96,education,10.714286
+Internet,19,CAD,At Risk,Bachelors,44,education,25.287356
+Internet,19,CAD,At Risk,Graduate Degree,52,education,29.885057
+Internet,19,CAD,At Risk,High School,22,education,12.643678
+Internet,19,CAD,At Risk,Partial College,37,education,21.264368
+Internet,19,CAD,At Risk,Partial High School,19,education,10.919540
+Internet,19,CAD,Champions,Bachelors,38,education,27.142857
+Internet,19,CAD,Champions,Graduate Degree,33,education,23.571429
+Internet,19,CAD,Champions,High School,26,education,18.571429
+Internet,19,CAD,Champions,Partial College,39,education,27.857143
+Internet,19,CAD,Champions,Partial High School,4,education,2.857143
+Internet,19,CAD,High Value,Bachelors,44,education,20.000000
+Internet,19,CAD,High Value,Graduate Degree,45,education,20.454545
+Internet,19,CAD,High Value,High School,51,education,23.181818
+Internet,19,CAD,High Value,Partial College,57,education,25.909091
+Internet,19,CAD,High Value,Partial High School,23,education,10.454545
+Internet,19,CAD,Inactive,Bachelors,47,education,18.951613
+Internet,19,CAD,Inactive,Graduate Degree,46,education,18.548387
+Internet,19,CAD,Inactive,High School,55,education,22.177419
+Internet,19,CAD,Inactive,Partial College,58,education,23.387097
+Internet,19,CAD,Inactive,Partial High School,42,education,16.935484
+Internet,19,CAD,Loyal Customers,Bachelors,83,education,21.784777
+Internet,19,CAD,Loyal Customers,Graduate Degree,110,education,28.871391
+Internet,19,CAD,Loyal Customers,High School,62,education,16.272966
+Internet,19,CAD,Loyal Customers,Partial College,85,education,22.309711
+Internet,19,CAD,Loyal Customers,Partial High School,41,education,10.761155
+Internet,19,CAD,Recent One-time Buyers,Bachelors,44,education,19.213974
+Internet,19,CAD,Recent One-time Buyers,Graduate Degree,36,education,15.720524
+Internet,19,CAD,Recent One-time Buyers,High School,59,education,25.764192
+Internet,19,CAD,Recent One-time Buyers,Partial College,58,education,25.327511
+Internet,19,CAD,Recent One-time Buyers,Partial High School,32,education,13.973799
+Internet,19,CAD,Regular Customers,Bachelors,28,education,24.561404
+Internet,19,CAD,Regular Customers,Graduate Degree,13,education,11.403509
+Internet,19,CAD,Regular Customers,High School,31,education,27.192982
+Internet,19,CAD,Regular Customers,Partial College,23,education,20.175439
+Internet,19,CAD,Regular Customers,Partial High School,19,education,16.666667
+Internet,29,DEM,High Value,Bachelors,12,education,33.333333
+Internet,29,DEM,High Value,Graduate Degree,5,education,13.888889
+Internet,29,DEM,High Value,High School,7,education,19.444444
+Internet,29,DEM,High Value,Partial College,11,education,30.555556
+Internet,29,DEM,High Value,Partial High School,1,education,2.777778
+Internet,29,DEM,Inactive,Bachelors,2,education,50.000000
+Internet,29,DEM,Inactive,High School,2,education,50.000000
+Internet,29,DEM,Recent One-time Buyers,Bachelors,10,education,33.333333
+Internet,29,DEM,Recent One-time Buyers,Graduate Degree,4,education,13.333333
+Internet,29,DEM,Recent One-time Buyers,High School,1,education,3.333333
+Internet,29,DEM,Recent One-time Buyers,Partial College,12,education,40.000000
+Internet,29,DEM,Recent One-time Buyers,Partial High School,3,education,10.000000
+Internet,29,DEM,Regular Customers,Bachelors,4,education,66.666667
+Internet,29,DEM,Regular Customers,Partial College,2,education,33.333333
+Internet,39,FRF,High Value,Bachelors,3,education,13.043478
+Internet,39,FRF,High Value,Graduate Degree,3,education,13.043478
+Internet,39,FRF,High Value,High School,7,education,30.434783
+Internet,39,FRF,High Value,Partial College,8,education,34.782609
+Internet,39,FRF,High Value,Partial High School,2,education,8.695652
+Internet,39,FRF,Inactive,Bachelors,5,education,62.500000
+Internet,39,FRF,Inactive,High School,3,education,37.500000
+Internet,39,FRF,Recent One-time Buyers,Bachelors,7,education,29.166667
+Internet,39,FRF,Recent One-time Buyers,High School,11,education,45.833333
+Internet,39,FRF,Recent One-time Buyers,Partial College,5,education,20.833333
+Internet,39,FRF,Recent One-time Buyers,Partial High School,1,education,4.166667
+Internet,39,FRF,Regular Customers,Bachelors,2,education,50.000000
+Internet,39,FRF,Regular Customers,Graduate Degree,1,education,25.000000
+Internet,39,FRF,Regular Customers,Partial College,1,education,25.000000
+Internet,98,GBP,At Risk,Bachelors,91,education,35.271318
+Internet,98,GBP,At Risk,Graduate Degree,46,education,17.829457
+Internet,98,GBP,At Risk,High School,35,education,13.565891
+Internet,98,GBP,At Risk,Partial College,73,education,28.294574
+Internet,98,GBP,At Risk,Partial High School,13,education,5.038760
+Internet,98,GBP,Champions,Bachelors,80,education,30.418251
+Internet,98,GBP,Champions,Graduate Degree,55,education,20.912548
+Internet,98,GBP,Champions,High School,44,education,16.730038
+Internet,98,GBP,Champions,Partial College,61,education,23.193916
+Internet,98,GBP,Champions,Partial High School,23,education,8.745247
+Internet,98,GBP,High Value,Bachelors,43,education,36.752137
+Internet,98,GBP,High Value,Graduate Degree,24,education,20.512821
+Internet,98,GBP,High Value,High School,26,education,22.222222
+Internet,98,GBP,High Value,Partial College,19,education,16.239316
+Internet,98,GBP,High Value,Partial High School,5,education,4.273504
+Internet,98,GBP,Inactive,Bachelors,114,education,27.403846
+Internet,98,GBP,Inactive,Graduate Degree,45,education,10.817308
+Internet,98,GBP,Inactive,High School,75,education,18.028846
+Internet,98,GBP,Inactive,Partial College,121,education,29.086538
+Internet,98,GBP,Inactive,Partial High School,61,education,14.663462
+Internet,98,GBP,Loyal Customers,Bachelors,78,education,25.913621
+Internet,98,GBP,Loyal Customers,Graduate Degree,42,education,13.953488
+Internet,98,GBP,Loyal Customers,High School,57,education,18.936877
+Internet,98,GBP,Loyal Customers,Partial College,94,education,31.229236
+Internet,98,GBP,Loyal Customers,Partial High School,30,education,9.966777
+Internet,98,GBP,Recent One-time Buyers,Bachelors,99,education,28.448276
+Internet,98,GBP,Recent One-time Buyers,Graduate Degree,46,education,13.218391
+Internet,98,GBP,Recent One-time Buyers,High School,60,education,17.241379
+Internet,98,GBP,Recent One-time Buyers,Partial College,101,education,29.022989
+Internet,98,GBP,Recent One-time Buyers,Partial High School,42,education,12.068966
+Internet,98,GBP,Regular Customers,Bachelors,44,education,23.655914
+Internet,98,GBP,Regular Customers,Graduate Degree,18,education,9.677419
+Internet,98,GBP,Regular Customers,High School,39,education,20.967742
+Internet,98,GBP,Regular Customers,Partial College,51,education,27.419355
+Internet,98,GBP,Regular Customers,Partial High School,34,education,18.279570
+Internet,100,USD,At Risk,Bachelors,275,education,32.088681
+Internet,100,USD,At Risk,Graduate Degree,203,education,23.687281
+Internet,100,USD,At Risk,High School,98,education,11.435239
+Internet,100,USD,At Risk,Partial College,235,education,27.421237
+Internet,100,USD,At Risk,Partial High School,46,education,5.367561
+Internet,100,USD,Champions,Bachelors,248,education,29.488704
+Internet,100,USD,Champions,Graduate Degree,158,education,18.787158
+Internet,100,USD,Champions,High School,126,education,14.982164
+Internet,100,USD,Champions,Partial College,272,education,32.342449
+Internet,100,USD,Champions,Partial High School,37,education,4.399524
+Internet,100,USD,High Value,Bachelors,481,education,29.728059
+Internet,100,USD,High Value,Graduate Degree,354,education,21.878863
+Internet,100,USD,High Value,High School,203,education,12.546354
+Internet,100,USD,High Value,Partial College,496,education,30.655130
+Internet,100,USD,High Value,Partial High School,84,education,5.191595
+Internet,100,USD,Inactive,Bachelors,541,education,20.484665
+Internet,100,USD,Inactive,Graduate Degree,482,education,18.250663
+Internet,100,USD,Inactive,High School,566,education,21.431276
+Internet,100,USD,Inactive,Partial College,760,education,28.776978
+Internet,100,USD,Inactive,Partial High School,292,education,11.056418
+Internet,100,USD,Loyal Customers,Bachelors,264,education,27.877508
+Internet,100,USD,Loyal Customers,Graduate Degree,210,education,22.175290
+Internet,100,USD,Loyal Customers,High School,115,education,12.143611
+Internet,100,USD,Loyal Customers,Partial College,331,education,34.952482
+Internet,100,USD,Loyal Customers,Partial High School,27,education,2.851109
+Internet,100,USD,Recent One-time Buyers,Bachelors,848,education,23.621170
+Internet,100,USD,Recent One-time Buyers,Graduate Degree,673,education,18.746518
+Internet,100,USD,Recent One-time Buyers,High School,739,education,20.584958
+Internet,100,USD,Recent One-time Buyers,Partial College,1034,education,28.802228
+Internet,100,USD,Recent One-time Buyers,Partial High School,296,education,8.245125
+Internet,100,USD,Regular Customers,Bachelors,269,education,20.317221
+Internet,100,USD,Regular Customers,Graduate Degree,224,education,16.918429
+Internet,100,USD,Regular Customers,High School,279,education,21.072508
+Internet,100,USD,Regular Customers,Partial College,403,education,30.438066
+Internet,100,USD,Regular Customers,Partial High School,149,education,11.253776
+Internet,6,AUD,At Risk,Clerical,89,occupation,10.136674
+Internet,6,AUD,At Risk,Management,210,occupation,23.917995
+Internet,6,AUD,At Risk,Manual,77,occupation,8.769932
+Internet,6,AUD,At Risk,Professional,332,occupation,37.813212
+Internet,6,AUD,At Risk,Skilled Manual,170,occupation,19.362187
+Internet,6,AUD,Champions,Clerical,17,occupation,7.456140
+Internet,6,AUD,Champions,Management,46,occupation,20.175439
+Internet,6,AUD,Champions,Manual,9,occupation,3.947368
+Internet,6,AUD,Champions,Professional,112,occupation,49.122807
+Internet,6,AUD,Champions,Skilled Manual,44,occupation,19.298246
+Internet,6,AUD,High Value,Clerical,38,occupation,7.600000
+Internet,6,AUD,High Value,Management,144,occupation,28.800000
+Internet,6,AUD,High Value,Manual,28,occupation,5.600000
+Internet,6,AUD,High Value,Professional,197,occupation,39.400000
+Internet,6,AUD,High Value,Skilled Manual,93,occupation,18.600000
+Internet,6,AUD,Inactive,Clerical,90,occupation,16.822430
+Internet,6,AUD,Inactive,Management,94,occupation,17.570093
+Internet,6,AUD,Inactive,Manual,20,occupation,3.738318
+Internet,6,AUD,Inactive,Professional,234,occupation,43.738318
+Internet,6,AUD,Inactive,Skilled Manual,97,occupation,18.130841
+Internet,6,AUD,Loyal Customers,Clerical,1,occupation,0.495050
+Internet,6,AUD,Loyal Customers,Management,57,occupation,28.217822
+Internet,6,AUD,Loyal Customers,Professional,100,occupation,49.504950
+Internet,6,AUD,Loyal Customers,Skilled Manual,44,occupation,21.782178
+Internet,6,AUD,Recent One-time Buyers,Clerical,38,occupation,12.794613
+Internet,6,AUD,Recent One-time Buyers,Management,48,occupation,16.161616
+Internet,6,AUD,Recent One-time Buyers,Manual,19,occupation,6.397306
+Internet,6,AUD,Recent One-time Buyers,Professional,123,occupation,41.414141
+Internet,6,AUD,Recent One-time Buyers,Skilled Manual,69,occupation,23.232323
+Internet,6,AUD,Regular Customers,Clerical,155,occupation,17.299107
+Internet,6,AUD,Regular Customers,Management,159,occupation,17.745536
+Internet,6,AUD,Regular Customers,Manual,93,occupation,10.379464
+Internet,6,AUD,Regular Customers,Professional,318,occupation,35.491071
+Internet,6,AUD,Regular Customers,Skilled Manual,171,occupation,19.084821
+Internet,19,CAD,At Risk,Clerical,13,occupation,7.471264
+Internet,19,CAD,At Risk,Management,37,occupation,21.264368
+Internet,19,CAD,At Risk,Manual,2,occupation,1.149425
+Internet,19,CAD,At Risk,Professional,59,occupation,33.908046
+Internet,19,CAD,At Risk,Skilled Manual,63,occupation,36.206897
+Internet,19,CAD,Champions,Clerical,7,occupation,5.000000
+Internet,19,CAD,Champions,Management,26,occupation,18.571429
+Internet,19,CAD,Champions,Professional,61,occupation,43.571429
+Internet,19,CAD,Champions,Skilled Manual,46,occupation,32.857143
+Internet,19,CAD,High Value,Clerical,26,occupation,11.818182
+Internet,19,CAD,High Value,Management,18,occupation,8.181818
+Internet,19,CAD,High Value,Manual,6,occupation,2.727273
+Internet,19,CAD,High Value,Professional,61,occupation,27.727273
+Internet,19,CAD,High Value,Skilled Manual,109,occupation,49.545455
+Internet,19,CAD,Inactive,Clerical,36,occupation,14.516129
+Internet,19,CAD,Inactive,Management,38,occupation,15.322581
+Internet,19,CAD,Inactive,Manual,6,occupation,2.419355
+Internet,19,CAD,Inactive,Professional,86,occupation,34.677419
+Internet,19,CAD,Inactive,Skilled Manual,82,occupation,33.064516
+Internet,19,CAD,Loyal Customers,Clerical,38,occupation,9.973753
+Internet,19,CAD,Loyal Customers,Management,69,occupation,18.110236
+Internet,19,CAD,Loyal Customers,Manual,3,occupation,0.787402
+Internet,19,CAD,Loyal Customers,Professional,135,occupation,35.433071
+Internet,19,CAD,Loyal Customers,Skilled Manual,136,occupation,35.695538
+Internet,19,CAD,Recent One-time Buyers,Clerical,28,occupation,12.227074
+Internet,19,CAD,Recent One-time Buyers,Management,31,occupation,13.537118
+Internet,19,CAD,Recent One-time Buyers,Manual,6,occupation,2.620087
+Internet,19,CAD,Recent One-time Buyers,Professional,85,occupation,37.117904
+Internet,19,CAD,Recent One-time Buyers,Skilled Manual,79,occupation,34.497817
+Internet,19,CAD,Regular Customers,Clerical,17,occupation,14.912281
+Internet,19,CAD,Regular Customers,Management,19,occupation,16.666667
+Internet,19,CAD,Regular Customers,Manual,2,occupation,1.754386
+Internet,19,CAD,Regular Customers,Professional,36,occupation,31.578947
+Internet,19,CAD,Regular Customers,Skilled Manual,40,occupation,35.087719
+Internet,29,DEM,High Value,Clerical,12,occupation,33.333333
+Internet,29,DEM,High Value,Management,4,occupation,11.111111
+Internet,29,DEM,High Value,Manual,8,occupation,22.222222
+Internet,29,DEM,High Value,Professional,8,occupation,22.222222
+Internet,29,DEM,High Value,Skilled Manual,4,occupation,11.111111
+Internet,29,DEM,Inactive,Clerical,1,occupation,25.000000
+Internet,29,DEM,Inactive,Manual,2,occupation,50.000000
+Internet,29,DEM,Inactive,Professional,1,occupation,25.000000
+Internet,29,DEM,Recent One-time Buyers,Clerical,17,occupation,56.666667
+Internet,29,DEM,Recent One-time Buyers,Manual,8,occupation,26.666667
+Internet,29,DEM,Recent One-time Buyers,Skilled Manual,5,occupation,16.666667
+Internet,29,DEM,Regular Customers,Clerical,1,occupation,16.666667
+Internet,29,DEM,Regular Customers,Manual,1,occupation,16.666667
+Internet,29,DEM,Regular Customers,Professional,4,occupation,66.666667
+Internet,39,FRF,High Value,Clerical,3,occupation,13.043478
+Internet,39,FRF,High Value,Manual,17,occupation,73.913043
+Internet,39,FRF,High Value,Professional,3,occupation,13.043478
+Internet,39,FRF,Inactive,Clerical,2,occupation,25.000000
+Internet,39,FRF,Inactive,Manual,3,occupation,37.500000
+Internet,39,FRF,Inactive,Professional,3,occupation,37.500000
+Internet,39,FRF,Recent One-time Buyers,Clerical,8,occupation,33.333333
+Internet,39,FRF,Recent One-time Buyers,Management,3,occupation,12.500000
+Internet,39,FRF,Recent One-time Buyers,Manual,5,occupation,20.833333
+Internet,39,FRF,Recent One-time Buyers,Professional,6,occupation,25.000000
+Internet,39,FRF,Recent One-time Buyers,Skilled Manual,2,occupation,8.333333
+Internet,39,FRF,Regular Customers,Clerical,4,occupation,100.000000
+Internet,98,GBP,At Risk,Clerical,88,occupation,34.108527
+Internet,98,GBP,At Risk,Management,22,occupation,8.527132
+Internet,98,GBP,At Risk,Manual,65,occupation,25.193798
+Internet,98,GBP,At Risk,Professional,29,occupation,11.240310
+Internet,98,GBP,At Risk,Skilled Manual,54,occupation,20.930233
+Internet,98,GBP,Champions,Clerical,101,occupation,38.403042
+Internet,98,GBP,Champions,Management,24,occupation,9.125475
+Internet,98,GBP,Champions,Manual,64,occupation,24.334601
+Internet,98,GBP,Champions,Professional,45,occupation,17.110266
+Internet,98,GBP,Champions,Skilled Manual,29,occupation,11.026616
+Internet,98,GBP,High Value,Clerical,29,occupation,24.786325
+Internet,98,GBP,High Value,Management,17,occupation,14.529915
+Internet,98,GBP,High Value,Manual,20,occupation,17.094017
+Internet,98,GBP,High Value,Professional,20,occupation,17.094017
+Internet,98,GBP,High Value,Skilled Manual,31,occupation,26.495726
+Internet,98,GBP,Inactive,Clerical,106,occupation,25.480769
+Internet,98,GBP,Inactive,Management,38,occupation,9.134615
+Internet,98,GBP,Inactive,Manual,154,occupation,37.019231
+Internet,98,GBP,Inactive,Professional,54,occupation,12.980769
+Internet,98,GBP,Inactive,Skilled Manual,64,occupation,15.384615
+Internet,98,GBP,Loyal Customers,Clerical,92,occupation,30.564784
+Internet,98,GBP,Loyal Customers,Management,33,occupation,10.963455
+Internet,98,GBP,Loyal Customers,Manual,104,occupation,34.551495
+Internet,98,GBP,Loyal Customers,Professional,52,occupation,17.275748
+Internet,98,GBP,Loyal Customers,Skilled Manual,20,occupation,6.644518
+Internet,98,GBP,Recent One-time Buyers,Clerical,127,occupation,36.494253
+Internet,98,GBP,Recent One-time Buyers,Management,21,occupation,6.034483
+Internet,98,GBP,Recent One-time Buyers,Manual,109,occupation,31.321839
+Internet,98,GBP,Recent One-time Buyers,Professional,51,occupation,14.655172
+Internet,98,GBP,Recent One-time Buyers,Skilled Manual,40,occupation,11.494253
+Internet,98,GBP,Regular Customers,Clerical,42,occupation,22.580645
+Internet,98,GBP,Regular Customers,Management,19,occupation,10.215054
+Internet,98,GBP,Regular Customers,Manual,90,occupation,48.387097
+Internet,98,GBP,Regular Customers,Professional,18,occupation,9.677419
+Internet,98,GBP,Regular Customers,Skilled Manual,17,occupation,9.139785
+Internet,100,USD,At Risk,Clerical,136,occupation,15.869312
+Internet,100,USD,At Risk,Management,179,occupation,20.886814
+Internet,100,USD,At Risk,Manual,92,occupation,10.735123
+Internet,100,USD,At Risk,Professional,236,occupation,27.537923
+Internet,100,USD,At Risk,Skilled Manual,214,occupation,24.970828
+Internet,100,USD,Champions,Clerical,215,occupation,25.564804
+Internet,100,USD,Champions,Management,108,occupation,12.841855
+Internet,100,USD,Champions,Manual,101,occupation,12.009512
+Internet,100,USD,Champions,Professional,242,occupation,28.775268
+Internet,100,USD,Champions,Skilled Manual,175,occupation,20.808561
+Internet,100,USD,High Value,Clerical,309,occupation,19.097651
+Internet,100,USD,High Value,Management,167,occupation,10.321384
+Internet,100,USD,High Value,Manual,151,occupation,9.332509
+Internet,100,USD,High Value,Professional,449,occupation,27.750309
+Internet,100,USD,High Value,Skilled Manual,542,occupation,33.498146
+Internet,100,USD,Inactive,Clerical,355,occupation,13.441878
+Internet,100,USD,Inactive,Management,450,occupation,17.039000
+Internet,100,USD,Inactive,Manual,430,occupation,16.281711
+Internet,100,USD,Inactive,Professional,680,occupation,25.747823
+Internet,100,USD,Inactive,Skilled Manual,726,occupation,27.489587
+Internet,100,USD,Loyal Customers,Clerical,105,occupation,11.087645
+Internet,100,USD,Loyal Customers,Management,206,occupation,21.752904
+Internet,100,USD,Loyal Customers,Manual,47,occupation,4.963041
+Internet,100,USD,Loyal Customers,Professional,364,occupation,38.437170
+Internet,100,USD,Loyal Customers,Skilled Manual,225,occupation,23.759240
+Internet,100,USD,Recent One-time Buyers,Clerical,460,occupation,12.813370
+Internet,100,USD,Recent One-time Buyers,Management,621,occupation,17.298050
+Internet,100,USD,Recent One-time Buyers,Manual,492,occupation,13.704735
+Internet,100,USD,Recent One-time Buyers,Professional,1080,occupation,30.083565
+Internet,100,USD,Recent One-time Buyers,Skilled Manual,937,occupation,26.100279
+Internet,100,USD,Regular Customers,Clerical,206,occupation,15.558912
+Internet,100,USD,Regular Customers,Management,230,occupation,17.371601
+Internet,100,USD,Regular Customers,Manual,207,occupation,15.634441
+Internet,100,USD,Regular Customers,Professional,348,occupation,26.283988
+Internet,100,USD,Regular Customers,Skilled Manual,333,occupation,25.151057
+Reseller,6,AUD,At Risk,Specialty Bike Shop,7,business_type,50.000000
+Reseller,6,AUD,At Risk,Value Added Reseller,3,business_type,21.428571
+Reseller,6,AUD,At Risk,Warehouse,4,business_type,28.571429
+Reseller,6,AUD,Champions,Specialty Bike Shop,1,business_type,14.285714
+Reseller,6,AUD,Champions,Value Added Reseller,5,business_type,71.428571
+Reseller,6,AUD,Champions,Warehouse,1,business_type,14.285714
+Reseller,6,AUD,Inactive,Value Added Reseller,1,business_type,33.333333
+Reseller,6,AUD,Inactive,Warehouse,2,business_type,66.666667
+Reseller,6,AUD,Loyal Customers,Specialty Bike Shop,2,business_type,33.333333
+Reseller,6,AUD,Loyal Customers,Value Added Reseller,2,business_type,33.333333
+Reseller,6,AUD,Loyal Customers,Warehouse,2,business_type,33.333333
+Reseller,6,AUD,Recent One-time Buyers,Specialty Bike Shop,1,business_type,100.000000
+Reseller,6,AUD,Regular Customers,Specialty Bike Shop,1,business_type,33.333333
+Reseller,6,AUD,Regular Customers,Value Added Reseller,1,business_type,33.333333
+Reseller,6,AUD,Regular Customers,Warehouse,1,business_type,33.333333
+Reseller,19,CAD,At Risk,Specialty Bike Shop,5,business_type,23.809524
+Reseller,19,CAD,At Risk,Value Added Reseller,6,business_type,28.571429
+Reseller,19,CAD,At Risk,Warehouse,10,business_type,47.619048
+Reseller,19,CAD,Champions,Specialty Bike Shop,1,business_type,12.500000
+Reseller,19,CAD,Champions,Value Added Reseller,5,business_type,62.500000
+Reseller,19,CAD,Champions,Warehouse,2,business_type,25.000000
+Reseller,19,CAD,High Value,Value Added Reseller,6,business_type,42.857143
+Reseller,19,CAD,High Value,Warehouse,8,business_type,57.142857
+Reseller,19,CAD,Inactive,Specialty Bike Shop,9,business_type,50.000000
+Reseller,19,CAD,Inactive,Value Added Reseller,8,business_type,44.444444
+Reseller,19,CAD,Inactive,Warehouse,1,business_type,5.555556
+Reseller,19,CAD,Loyal Customers,Specialty Bike Shop,11,business_type,44.000000
+Reseller,19,CAD,Loyal Customers,Value Added Reseller,5,business_type,20.000000
+Reseller,19,CAD,Loyal Customers,Warehouse,9,business_type,36.000000
+Reseller,19,CAD,Recent One-time Buyers,Specialty Bike Shop,1,business_type,50.000000
+Reseller,19,CAD,Recent One-time Buyers,Value Added Reseller,1,business_type,50.000000
+Reseller,19,CAD,Regular Customers,Specialty Bike Shop,6,business_type,33.333333
+Reseller,19,CAD,Regular Customers,Value Added Reseller,5,business_type,27.777778
+Reseller,19,CAD,Regular Customers,Warehouse,7,business_type,38.888889
+Reseller,36,EUR,At Risk,Specialty Bike Shop,2,business_type,25.000000
+Reseller,36,EUR,At Risk,Value Added Reseller,2,business_type,25.000000
+Reseller,36,EUR,At Risk,Warehouse,4,business_type,50.000000
+Reseller,36,EUR,High Value,Specialty Bike Shop,2,business_type,22.222222
+Reseller,36,EUR,High Value,Value Added Reseller,3,business_type,33.333333
+Reseller,36,EUR,High Value,Warehouse,4,business_type,44.444444
+Reseller,36,EUR,Inactive,Specialty Bike Shop,2,business_type,33.333333
+Reseller,36,EUR,Inactive,Value Added Reseller,1,business_type,16.666667
+Reseller,36,EUR,Inactive,Warehouse,3,business_type,50.000000
+Reseller,36,EUR,Loyal Customers,Specialty Bike Shop,5,business_type,71.428571
+Reseller,36,EUR,Loyal Customers,Value Added Reseller,1,business_type,14.285714
+Reseller,36,EUR,Loyal Customers,Warehouse,1,business_type,14.285714
+Reseller,36,EUR,Regular Customers,Value Added Reseller,4,business_type,50.000000
+Reseller,36,EUR,Regular Customers,Warehouse,4,business_type,50.000000
+Reseller,98,GBP,At Risk,Specialty Bike Shop,3,business_type,37.500000
+Reseller,98,GBP,At Risk,Value Added Reseller,1,business_type,12.500000
+Reseller,98,GBP,At Risk,Warehouse,4,business_type,50.000000
+Reseller,98,GBP,Champions,Value Added Reseller,2,business_type,66.666667
+Reseller,98,GBP,Champions,Warehouse,1,business_type,33.333333
+Reseller,98,GBP,High Value,Specialty Bike Shop,1,business_type,16.666667
+Reseller,98,GBP,High Value,Value Added Reseller,2,business_type,33.333333
+Reseller,98,GBP,High Value,Warehouse,3,business_type,50.000000
+Reseller,98,GBP,Inactive,Value Added Reseller,1,business_type,50.000000
+Reseller,98,GBP,Inactive,Warehouse,1,business_type,50.000000
+Reseller,98,GBP,Loyal Customers,Specialty Bike Shop,4,business_type,40.000000
+Reseller,98,GBP,Loyal Customers,Value Added Reseller,3,business_type,30.000000
+Reseller,98,GBP,Loyal Customers,Warehouse,3,business_type,30.000000
+Reseller,98,GBP,Regular Customers,Specialty Bike Shop,4,business_type,44.444444
+Reseller,98,GBP,Regular Customers,Value Added Reseller,2,business_type,22.222222
+Reseller,98,GBP,Regular Customers,Warehouse,3,business_type,33.333333
+Reseller,100,USD,At Risk,Specialty Bike Shop,11,business_type,29.729730
+Reseller,100,USD,At Risk,Value Added Reseller,15,business_type,40.540541
+Reseller,100,USD,At Risk,Warehouse,11,business_type,29.729730
+Reseller,100,USD,Champions,Specialty Bike Shop,6,business_type,8.333333
+Reseller,100,USD,Champions,Value Added Reseller,31,business_type,43.055556
+Reseller,100,USD,Champions,Warehouse,35,business_type,48.611111
+Reseller,100,USD,High Value,Value Added Reseller,26,business_type,42.622951
+Reseller,100,USD,High Value,Warehouse,35,business_type,57.377049
+Reseller,100,USD,Inactive,Specialty Bike Shop,41,business_type,50.000000
+Reseller,100,USD,Inactive,Value Added Reseller,26,business_type,31.707317
+Reseller,100,USD,Inactive,Warehouse,15,business_type,18.292683
+Reseller,100,USD,Loyal Customers,Specialty Bike Shop,38,business_type,44.186047
+Reseller,100,USD,Loyal Customers,Value Added Reseller,29,business_type,33.720930
+Reseller,100,USD,Loyal Customers,Warehouse,19,business_type,22.093023
+Reseller,100,USD,Regular Customers,Specialty Bike Shop,37,business_type,44.578313
+Reseller,100,USD,Regular Customers,Value Added Reseller,19,business_type,22.891566
+Reseller,100,USD,Regular Customers,Warehouse,27,business_type,32.530120

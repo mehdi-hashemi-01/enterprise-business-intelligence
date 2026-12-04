@@ -1,0 +1,384 @@
+group,check,expected,actual,status
+,required sales nulls,0,0,PASS
+,duplicate sales line keys,0,0,PASS
+,unexpected channels,0,0,PASS
+,nonpositive quantities,0,0,PASS
+,negative sales or cost,0,0,PASS
+,line gross profit identity,0,0,PASS
+,missing master keys,0,0,PASS
+,duplicate master keys,0,0,PASS
+,sales rows present,1,1,PASS
+,orders with conflicting identity or date,0,0,PASS
+,currency keys with conflicting codes,0,0,PASS
+,unmatched sales buyer keys,0,0,PASS
+,duplicate baseline groups,0,0,PASS
+,baseline group coverage,0,0,PASS
+Internet/AUD[6],baseline sales_lines,12988,12988,PASS
+Internet/AUD[6],baseline order_count,6550,6550,PASS
+Internet/AUD[6],baseline units_sold,12988,12988,PASS
+Internet/AUD[6],baseline net_sales,90519880844,90519880844,PASS
+Internet/AUD[6],baseline product_cost,53710317208,53710317208,PASS
+Internet/AUD[6],baseline gross_profit,36809563636,36809563636,PASS
+Internet/AUD[6],baseline active_buyers,3536,3536,PASS
+Internet/AUD[6],baseline first_order_date,2010-12-29,2010-12-29,PASS
+Internet/AUD[6],baseline last_order_date,2013-12-29,2013-12-29,PASS
+Internet/CAD[19],baseline sales_lines,7135,7135,PASS
+Internet/CAD[19],baseline order_count,3147,3147,PASS
+Internet/CAD[19],baseline units_sold,7135,7135,PASS
+Internet/CAD[19],baseline net_sales,18065174446,18065174446,PASS
+Internet/CAD[19],baseline product_cost,10453638573,10453638573,PASS
+Internet/CAD[19],baseline gross_profit,7611535873,7611535873,PASS
+Internet/CAD[19],baseline active_buyers,1506,1506,PASS
+Internet/CAD[19],baseline first_order_date,2010-12-29,2010-12-29,PASS
+Internet/CAD[19],baseline last_order_date,2013-12-29,2013-12-29,PASS
+Internet/DEM[29],baseline sales_lines,76,76,PASS
+Internet/DEM[29],baseline order_count,76,76,PASS
+Internet/DEM[29],baseline units_sold,76,76,PASS
+Internet/DEM[29],baseline net_sales,2377849902,2377849902,PASS
+Internet/DEM[29],baseline product_cost,1422114949,1422114949,PASS
+Internet/DEM[29],baseline gross_profit,955734953,955734953,PASS
+Internet/DEM[29],baseline active_buyers,76,76,PASS
+Internet/DEM[29],baseline first_order_date,2011-01-01,2011-01-01,PASS
+Internet/DEM[29],baseline last_order_date,2011-06-30,2011-06-30,PASS
+Internet/FRF[39],baseline sales_lines,59,59,PASS
+Internet/FRF[39],baseline order_count,59,59,PASS
+Internet/FRF[39],baseline units_sold,59,59,PASS
+Internet/FRF[39],baseline net_sales,1805716920,1805716920,PASS
+Internet/FRF[39],baseline product_cost,1081082606,1081082606,PASS
+Internet/FRF[39],baseline gross_profit,724634314,724634314,PASS
+Internet/FRF[39],baseline active_buyers,59,59,PASS
+Internet/FRF[39],baseline first_order_date,2010-12-29,2010-12-29,PASS
+Internet/FRF[39],baseline last_order_date,2011-06-27,2011-06-27,PASS
+Internet/GBP[98],baseline sales_lines,6740,6740,PASS
+Internet/GBP[98],baseline order_count,2967,2967,PASS
+Internet/GBP[98],baseline units_sold,6740,6740,PASS
+Internet/GBP[98],baseline net_sales,33883496909,33883496909,PASS
+Internet/GBP[98],baseline product_cost,19998098571,19998098571,PASS
+Internet/GBP[98],baseline gross_profit,13885398338,13885398338,PASS
+Internet/GBP[98],baseline active_buyers,1889,1889,PASS
+Internet/GBP[98],baseline first_order_date,2010-12-31,2010-12-31,PASS
+Internet/GBP[98],baseline last_order_date,2013-12-29,2013-12-29,PASS
+Internet/USD[100],baseline sales_lines,33400,33400,PASS
+Internet/USD[100],baseline order_count,14860,14860,PASS
+Internet/USD[100],baseline units_sold,33400,33400,PASS
+Internet/USD[100],baseline net_sales,146934653186,146934653186,PASS
+Internet/USD[100],baseline product_cost,86112683850,86112683850,PASS
+Internet/USD[100],baseline gross_profit,60821969336,60821969336,PASS
+Internet/USD[100],baseline active_buyers,11818,11818,PASS
+Internet/USD[100],baseline first_order_date,2010-12-29,2010-12-29,PASS
+Internet/USD[100],baseline last_order_date,2014-01-28,2014-01-28,PASS
+Reseller/AUD[6],baseline sales_lines,1713,1713,PASS
+Reseller/AUD[6],baseline order_count,125,125,PASS
+Reseller/AUD[6],baseline units_sold,4948,4948,PASS
+Reseller/AUD[6],baseline net_sales,15943353767,15943353767,PASS
+Reseller/AUD[6],baseline product_cost,17030562588,17030562588,PASS
+Reseller/AUD[6],baseline gross_profit,-1087208821,-1087208821,PASS
+Reseller/AUD[6],baseline active_buyers,34,34,PASS
+Reseller/AUD[6],baseline first_order_date,2012-12-28,2012-12-28,PASS
+Reseller/AUD[6],baseline last_order_date,2013-11-29,2013-11-29,PASS
+Reseller/CAD[19],baseline sales_lines,11444,11444,PASS
+Reseller/CAD[19],baseline order_count,692,692,PASS
+Reseller/CAD[19],baseline units_sold,41761,41761,PASS
+Reseller/CAD[19],baseline net_sales,143779255965,143779255965,PASS
+Reseller/CAD[19],baseline product_cost,141996985051,141996985051,PASS
+Reseller/CAD[19],baseline gross_profit,1782270914,1782270914,PASS
+Reseller/CAD[19],baseline active_buyers,106,106,PASS
+Reseller/CAD[19],baseline first_order_date,2010-12-29,2010-12-29,PASS
+Reseller/CAD[19],baseline last_order_date,2013-11-29,2013-11-29,PASS
+Reseller/EUR[36],baseline sales_lines,2295,2295,PASS
+Reseller/EUR[36],baseline order_count,163,163,PASS
+Reseller/EUR[36],baseline units_sold,9452,9452,PASS
+Reseller/EUR[36],baseline net_sales,24745357092,24745357092,PASS
+Reseller/EUR[36],baseline product_cost,26040927073,26040927073,PASS
+Reseller/EUR[36],baseline gross_profit,-1295569981,-1295569981,PASS
+Reseller/EUR[36],baseline active_buyers,38,38,PASS
+Reseller/EUR[36],baseline first_order_date,2011-12-29,2011-12-29,PASS
+Reseller/EUR[36],baseline last_order_date,2013-11-29,2013-11-29,PASS
+Reseller/GBP[98],baseline sales_lines,3520,3520,PASS
+Reseller/GBP[98],baseline order_count,188,188,PASS
+Reseller/GBP[98],baseline units_sold,13193,13193,PASS
+Reseller/GBP[98],baseline net_sales,42790088266,42790088266,PASS
+Reseller/GBP[98],baseline product_cost,42726269193,42726269193,PASS
+Reseller/GBP[98],baseline gross_profit,63819073,63819073,PASS
+Reseller/GBP[98],baseline active_buyers,38,38,PASS
+Reseller/GBP[98],baseline first_order_date,2011-12-29,2011-12-29,PASS
+Reseller/GBP[98],baseline last_order_date,2013-11-29,2013-11-29,PASS
+Reseller/USD[100],baseline sales_lines,41883,41883,PASS
+Reseller/USD[100],baseline order_count,2628,2628,PASS
+Reseller/USD[100],baseline units_sold,145024,145024,PASS
+Reseller/USD[100],baseline net_sales,577247914733,577247914733,PASS
+Reseller/USD[100],baseline product_cost,572006399885,572006399885,PASS
+Reseller/USD[100],baseline gross_profit,5241514848,5241514848,PASS
+Reseller/USD[100],baseline active_buyers,421,421,PASS
+Reseller/USD[100],baseline first_order_date,2010-12-29,2010-12-29,PASS
+Reseller/USD[100],baseline last_order_date,2013-11-29,2013-11-29,PASS
+Internet/AUD[6],buyer grain unique,3536,3536,PASS
+Internet/AUD[6],active buyer count,3536,3536,PASS
+Internet/AUD[6],segment buyer count,3536,3536,PASS
+Internet/AUD[6],buyer total sales_lines,12988,12988,PASS
+Internet/AUD[6],segment total sales_lines,12988,12988,PASS
+Internet/AUD[6],buyer total order_count,6550,6550,PASS
+Internet/AUD[6],segment total order_count,6550,6550,PASS
+Internet/AUD[6],buyer total units_sold,12988,12988,PASS
+Internet/AUD[6],segment total units_sold,12988,12988,PASS
+Internet/AUD[6],buyer total net_sales,90519880844,90519880844,PASS
+Internet/AUD[6],segment total net_sales,90519880844,90519880844,PASS
+Internet/AUD[6],buyer total product_cost,53710317208,53710317208,PASS
+Internet/AUD[6],segment total product_cost,53710317208,53710317208,PASS
+Internet/AUD[6],buyer total gross_profit,36809563636,36809563636,PASS
+Internet/AUD[6],segment total gross_profit,36809563636,36809563636,PASS
+Internet/AUD[6],r_score range,3536,3536,PASS
+Internet/AUD[6],r_score tied values,0,0,PASS
+Internet/AUD[6],f_score range,3536,3536,PASS
+Internet/AUD[6],f_score tied values,0,0,PASS
+Internet/AUD[6],m_score range,3536,3536,PASS
+Internet/AUD[6],m_score tied values,0,0,PASS
+Internet/AUD[6],demographic coverage age_band,3536,3536,PASS
+Internet/AUD[6],demographic coverage education,3536,3536,PASS
+Internet/AUD[6],demographic coverage gender,3536,3536,PASS
+Internet/AUD[6],demographic coverage marital_status,3536,3536,PASS
+Internet/AUD[6],demographic coverage occupation,3536,3536,PASS
+Internet/CAD[19],buyer grain unique,1506,1506,PASS
+Internet/CAD[19],active buyer count,1506,1506,PASS
+Internet/CAD[19],segment buyer count,1506,1506,PASS
+Internet/CAD[19],buyer total sales_lines,7135,7135,PASS
+Internet/CAD[19],segment total sales_lines,7135,7135,PASS
+Internet/CAD[19],buyer total order_count,3147,3147,PASS
+Internet/CAD[19],segment total order_count,3147,3147,PASS
+Internet/CAD[19],buyer total units_sold,7135,7135,PASS
+Internet/CAD[19],segment total units_sold,7135,7135,PASS
+Internet/CAD[19],buyer total net_sales,18065174446,18065174446,PASS
+Internet/CAD[19],segment total net_sales,18065174446,18065174446,PASS
+Internet/CAD[19],buyer total product_cost,10453638573,10453638573,PASS
+Internet/CAD[19],segment total product_cost,10453638573,10453638573,PASS
+Internet/CAD[19],buyer total gross_profit,7611535873,7611535873,PASS
+Internet/CAD[19],segment total gross_profit,7611535873,7611535873,PASS
+Internet/CAD[19],r_score range,1506,1506,PASS
+Internet/CAD[19],r_score tied values,0,0,PASS
+Internet/CAD[19],f_score range,1506,1506,PASS
+Internet/CAD[19],f_score tied values,0,0,PASS
+Internet/CAD[19],m_score range,1506,1506,PASS
+Internet/CAD[19],m_score tied values,0,0,PASS
+Internet/CAD[19],demographic coverage age_band,1506,1506,PASS
+Internet/CAD[19],demographic coverage education,1506,1506,PASS
+Internet/CAD[19],demographic coverage gender,1506,1506,PASS
+Internet/CAD[19],demographic coverage marital_status,1506,1506,PASS
+Internet/CAD[19],demographic coverage occupation,1506,1506,PASS
+Internet/DEM[29],buyer grain unique,76,76,PASS
+Internet/DEM[29],active buyer count,76,76,PASS
+Internet/DEM[29],segment buyer count,76,76,PASS
+Internet/DEM[29],buyer total sales_lines,76,76,PASS
+Internet/DEM[29],segment total sales_lines,76,76,PASS
+Internet/DEM[29],buyer total order_count,76,76,PASS
+Internet/DEM[29],segment total order_count,76,76,PASS
+Internet/DEM[29],buyer total units_sold,76,76,PASS
+Internet/DEM[29],segment total units_sold,76,76,PASS
+Internet/DEM[29],buyer total net_sales,2377849902,2377849902,PASS
+Internet/DEM[29],segment total net_sales,2377849902,2377849902,PASS
+Internet/DEM[29],buyer total product_cost,1422114949,1422114949,PASS
+Internet/DEM[29],segment total product_cost,1422114949,1422114949,PASS
+Internet/DEM[29],buyer total gross_profit,955734953,955734953,PASS
+Internet/DEM[29],segment total gross_profit,955734953,955734953,PASS
+Internet/DEM[29],r_score range,76,76,PASS
+Internet/DEM[29],r_score tied values,0,0,PASS
+Internet/DEM[29],f_score range,76,76,PASS
+Internet/DEM[29],f_score tied values,0,0,PASS
+Internet/DEM[29],m_score range,76,76,PASS
+Internet/DEM[29],m_score tied values,0,0,PASS
+Internet/DEM[29],demographic coverage age_band,76,76,PASS
+Internet/DEM[29],demographic coverage education,76,76,PASS
+Internet/DEM[29],demographic coverage gender,76,76,PASS
+Internet/DEM[29],demographic coverage marital_status,76,76,PASS
+Internet/DEM[29],demographic coverage occupation,76,76,PASS
+Internet/FRF[39],buyer grain unique,59,59,PASS
+Internet/FRF[39],active buyer count,59,59,PASS
+Internet/FRF[39],segment buyer count,59,59,PASS
+Internet/FRF[39],buyer total sales_lines,59,59,PASS
+Internet/FRF[39],segment total sales_lines,59,59,PASS
+Internet/FRF[39],buyer total order_count,59,59,PASS
+Internet/FRF[39],segment total order_count,59,59,PASS
+Internet/FRF[39],buyer total units_sold,59,59,PASS
+Internet/FRF[39],segment total units_sold,59,59,PASS
+Internet/FRF[39],buyer total net_sales,1805716920,1805716920,PASS
+Internet/FRF[39],segment total net_sales,1805716920,1805716920,PASS
+Internet/FRF[39],buyer total product_cost,1081082606,1081082606,PASS
+Internet/FRF[39],segment total product_cost,1081082606,1081082606,PASS
+Internet/FRF[39],buyer total gross_profit,724634314,724634314,PASS
+Internet/FRF[39],segment total gross_profit,724634314,724634314,PASS
+Internet/FRF[39],r_score range,59,59,PASS
+Internet/FRF[39],r_score tied values,0,0,PASS
+Internet/FRF[39],f_score range,59,59,PASS
+Internet/FRF[39],f_score tied values,0,0,PASS
+Internet/FRF[39],m_score range,59,59,PASS
+Internet/FRF[39],m_score tied values,0,0,PASS
+Internet/FRF[39],demographic coverage age_band,59,59,PASS
+Internet/FRF[39],demographic coverage education,59,59,PASS
+Internet/FRF[39],demographic coverage gender,59,59,PASS
+Internet/FRF[39],demographic coverage marital_status,59,59,PASS
+Internet/FRF[39],demographic coverage occupation,59,59,PASS
+Internet/GBP[98],buyer grain unique,1889,1889,PASS
+Internet/GBP[98],active buyer count,1889,1889,PASS
+Internet/GBP[98],segment buyer count,1889,1889,PASS
+Internet/GBP[98],buyer total sales_lines,6740,6740,PASS
+Internet/GBP[98],segment total sales_lines,6740,6740,PASS
+Internet/GBP[98],buyer total order_count,2967,2967,PASS
+Internet/GBP[98],segment total order_count,2967,2967,PASS
+Internet/GBP[98],buyer total units_sold,6740,6740,PASS
+Internet/GBP[98],segment total units_sold,6740,6740,PASS
+Internet/GBP[98],buyer total net_sales,33883496909,33883496909,PASS
+Internet/GBP[98],segment total net_sales,33883496909,33883496909,PASS
+Internet/GBP[98],buyer total product_cost,19998098571,19998098571,PASS
+Internet/GBP[98],segment total product_cost,19998098571,19998098571,PASS
+Internet/GBP[98],buyer total gross_profit,13885398338,13885398338,PASS
+Internet/GBP[98],segment total gross_profit,13885398338,13885398338,PASS
+Internet/GBP[98],r_score range,1889,1889,PASS
+Internet/GBP[98],r_score tied values,0,0,PASS
+Internet/GBP[98],f_score range,1889,1889,PASS
+Internet/GBP[98],f_score tied values,0,0,PASS
+Internet/GBP[98],m_score range,1889,1889,PASS
+Internet/GBP[98],m_score tied values,0,0,PASS
+Internet/GBP[98],demographic coverage age_band,1889,1889,PASS
+Internet/GBP[98],demographic coverage education,1889,1889,PASS
+Internet/GBP[98],demographic coverage gender,1889,1889,PASS
+Internet/GBP[98],demographic coverage marital_status,1889,1889,PASS
+Internet/GBP[98],demographic coverage occupation,1889,1889,PASS
+Internet/USD[100],buyer grain unique,11818,11818,PASS
+Internet/USD[100],active buyer count,11818,11818,PASS
+Internet/USD[100],segment buyer count,11818,11818,PASS
+Internet/USD[100],buyer total sales_lines,33400,33400,PASS
+Internet/USD[100],segment total sales_lines,33400,33400,PASS
+Internet/USD[100],buyer total order_count,14860,14860,PASS
+Internet/USD[100],segment total order_count,14860,14860,PASS
+Internet/USD[100],buyer total units_sold,33400,33400,PASS
+Internet/USD[100],segment total units_sold,33400,33400,PASS
+Internet/USD[100],buyer total net_sales,146934653186,146934653186,PASS
+Internet/USD[100],segment total net_sales,146934653186,146934653186,PASS
+Internet/USD[100],buyer total product_cost,86112683850,86112683850,PASS
+Internet/USD[100],segment total product_cost,86112683850,86112683850,PASS
+Internet/USD[100],buyer total gross_profit,60821969336,60821969336,PASS
+Internet/USD[100],segment total gross_profit,60821969336,60821969336,PASS
+Internet/USD[100],r_score range,11818,11818,PASS
+Internet/USD[100],r_score tied values,0,0,PASS
+Internet/USD[100],f_score range,11818,11818,PASS
+Internet/USD[100],f_score tied values,0,0,PASS
+Internet/USD[100],m_score range,11818,11818,PASS
+Internet/USD[100],m_score tied values,0,0,PASS
+Internet/USD[100],demographic coverage age_band,11818,11818,PASS
+Internet/USD[100],demographic coverage education,11818,11818,PASS
+Internet/USD[100],demographic coverage gender,11818,11818,PASS
+Internet/USD[100],demographic coverage marital_status,11818,11818,PASS
+Internet/USD[100],demographic coverage occupation,11818,11818,PASS
+Reseller/AUD[6],buyer grain unique,34,34,PASS
+Reseller/AUD[6],active buyer count,34,34,PASS
+Reseller/AUD[6],segment buyer count,34,34,PASS
+Reseller/AUD[6],buyer total sales_lines,1713,1713,PASS
+Reseller/AUD[6],segment total sales_lines,1713,1713,PASS
+Reseller/AUD[6],buyer total order_count,125,125,PASS
+Reseller/AUD[6],segment total order_count,125,125,PASS
+Reseller/AUD[6],buyer total units_sold,4948,4948,PASS
+Reseller/AUD[6],segment total units_sold,4948,4948,PASS
+Reseller/AUD[6],buyer total net_sales,15943353767,15943353767,PASS
+Reseller/AUD[6],segment total net_sales,15943353767,15943353767,PASS
+Reseller/AUD[6],buyer total product_cost,17030562588,17030562588,PASS
+Reseller/AUD[6],segment total product_cost,17030562588,17030562588,PASS
+Reseller/AUD[6],buyer total gross_profit,-1087208821,-1087208821,PASS
+Reseller/AUD[6],segment total gross_profit,-1087208821,-1087208821,PASS
+Reseller/AUD[6],r_score range,34,34,PASS
+Reseller/AUD[6],r_score tied values,0,0,PASS
+Reseller/AUD[6],f_score range,34,34,PASS
+Reseller/AUD[6],f_score tied values,0,0,PASS
+Reseller/AUD[6],m_score range,34,34,PASS
+Reseller/AUD[6],m_score tied values,0,0,PASS
+Reseller/AUD[6],demographic coverage business_type,34,34,PASS
+Reseller/CAD[19],buyer grain unique,106,106,PASS
+Reseller/CAD[19],active buyer count,106,106,PASS
+Reseller/CAD[19],segment buyer count,106,106,PASS
+Reseller/CAD[19],buyer total sales_lines,11444,11444,PASS
+Reseller/CAD[19],segment total sales_lines,11444,11444,PASS
+Reseller/CAD[19],buyer total order_count,692,692,PASS
+Reseller/CAD[19],segment total order_count,692,692,PASS
+Reseller/CAD[19],buyer total units_sold,41761,41761,PASS
+Reseller/CAD[19],segment total units_sold,41761,41761,PASS
+Reseller/CAD[19],buyer total net_sales,143779255965,143779255965,PASS
+Reseller/CAD[19],segment total net_sales,143779255965,143779255965,PASS
+Reseller/CAD[19],buyer total product_cost,141996985051,141996985051,PASS
+Reseller/CAD[19],segment total product_cost,141996985051,141996985051,PASS
+Reseller/CAD[19],buyer total gross_profit,1782270914,1782270914,PASS
+Reseller/CAD[19],segment total gross_profit,1782270914,1782270914,PASS
+Reseller/CAD[19],r_score range,106,106,PASS
+Reseller/CAD[19],r_score tied values,0,0,PASS
+Reseller/CAD[19],f_score range,106,106,PASS
+Reseller/CAD[19],f_score tied values,0,0,PASS
+Reseller/CAD[19],m_score range,106,106,PASS
+Reseller/CAD[19],m_score tied values,0,0,PASS
+Reseller/CAD[19],demographic coverage business_type,106,106,PASS
+Reseller/EUR[36],buyer grain unique,38,38,PASS
+Reseller/EUR[36],active buyer count,38,38,PASS
+Reseller/EUR[36],segment buyer count,38,38,PASS
+Reseller/EUR[36],buyer total sales_lines,2295,2295,PASS
+Reseller/EUR[36],segment total sales_lines,2295,2295,PASS
+Reseller/EUR[36],buyer total order_count,163,163,PASS
+Reseller/EUR[36],segment total order_count,163,163,PASS
+Reseller/EUR[36],buyer total units_sold,9452,9452,PASS
+Reseller/EUR[36],segment total units_sold,9452,9452,PASS
+Reseller/EUR[36],buyer total net_sales,24745357092,24745357092,PASS
+Reseller/EUR[36],segment total net_sales,24745357092,24745357092,PASS
+Reseller/EUR[36],buyer total product_cost,26040927073,26040927073,PASS
+Reseller/EUR[36],segment total product_cost,26040927073,26040927073,PASS
+Reseller/EUR[36],buyer total gross_profit,-1295569981,-1295569981,PASS
+Reseller/EUR[36],segment total gross_profit,-1295569981,-1295569981,PASS
+Reseller/EUR[36],r_score range,38,38,PASS
+Reseller/EUR[36],r_score tied values,0,0,PASS
+Reseller/EUR[36],f_score range,38,38,PASS
+Reseller/EUR[36],f_score tied values,0,0,PASS
+Reseller/EUR[36],m_score range,38,38,PASS
+Reseller/EUR[36],m_score tied values,0,0,PASS
+Reseller/EUR[36],demographic coverage business_type,38,38,PASS
+Reseller/GBP[98],buyer grain unique,38,38,PASS
+Reseller/GBP[98],active buyer count,38,38,PASS
+Reseller/GBP[98],segment buyer count,38,38,PASS
+Reseller/GBP[98],buyer total sales_lines,3520,3520,PASS
+Reseller/GBP[98],segment total sales_lines,3520,3520,PASS
+Reseller/GBP[98],buyer total order_count,188,188,PASS
+Reseller/GBP[98],segment total order_count,188,188,PASS
+Reseller/GBP[98],buyer total units_sold,13193,13193,PASS
+Reseller/GBP[98],segment total units_sold,13193,13193,PASS
+Reseller/GBP[98],buyer total net_sales,42790088266,42790088266,PASS
+Reseller/GBP[98],segment total net_sales,42790088266,42790088266,PASS
+Reseller/GBP[98],buyer total product_cost,42726269193,42726269193,PASS
+Reseller/GBP[98],segment total product_cost,42726269193,42726269193,PASS
+Reseller/GBP[98],buyer total gross_profit,63819073,63819073,PASS
+Reseller/GBP[98],segment total gross_profit,63819073,63819073,PASS
+Reseller/GBP[98],r_score range,38,38,PASS
+Reseller/GBP[98],r_score tied values,0,0,PASS
+Reseller/GBP[98],f_score range,38,38,PASS
+Reseller/GBP[98],f_score tied values,0,0,PASS
+Reseller/GBP[98],m_score range,38,38,PASS
+Reseller/GBP[98],m_score tied values,0,0,PASS
+Reseller/GBP[98],demographic coverage business_type,38,38,PASS
+Reseller/USD[100],buyer grain unique,421,421,PASS
+Reseller/USD[100],active buyer count,421,421,PASS
+Reseller/USD[100],segment buyer count,421,421,PASS
+Reseller/USD[100],buyer total sales_lines,41883,41883,PASS
+Reseller/USD[100],segment total sales_lines,41883,41883,PASS
+Reseller/USD[100],buyer total order_count,2628,2628,PASS
+Reseller/USD[100],segment total order_count,2628,2628,PASS
+Reseller/USD[100],buyer total units_sold,145024,145024,PASS
+Reseller/USD[100],segment total units_sold,145024,145024,PASS
+Reseller/USD[100],buyer total net_sales,577247914733,577247914733,PASS
+Reseller/USD[100],segment total net_sales,577247914733,577247914733,PASS
+Reseller/USD[100],buyer total product_cost,572006399885,572006399885,PASS
+Reseller/USD[100],segment total product_cost,572006399885,572006399885,PASS
+Reseller/USD[100],buyer total gross_profit,5241514848,5241514848,PASS
+Reseller/USD[100],segment total gross_profit,5241514848,5241514848,PASS
+Reseller/USD[100],r_score range,421,421,PASS
+Reseller/USD[100],r_score tied values,0,0,PASS
+Reseller/USD[100],f_score range,421,421,PASS
+Reseller/USD[100],f_score tied values,0,0,PASS
+Reseller/USD[100],m_score range,421,421,PASS
+Reseller/USD[100],m_score tied values,0,0,PASS
+Reseller/USD[100],demographic coverage business_type,421,421,PASS
+Internet,channel orders,27659,27659,PASS
+Internet,channel units,60398,60398,PASS
+Reseller,channel orders,3796,3796,PASS
+Reseller,channel units,214378,214378,PASS

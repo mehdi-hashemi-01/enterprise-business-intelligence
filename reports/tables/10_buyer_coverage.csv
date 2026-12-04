@@ -1,0 +1,3 @@
+sales_channel,master_buyers,observed_buyers,buyers_without_observed_orders,repeat_buyers,one_order_buyers,multi_currency_buyers,missing_alternate_keys,repeated_alternate_key_rows
+Internet,18484,18484,0,6865,11619,400,0,0
+Reseller,701,635,66,605,30,2,0,0

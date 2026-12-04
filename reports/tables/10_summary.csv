@@ -1,0 +1,2 @@
+reference_date,sales_lines,channel_orders,units_sold,observed_internet_buyers,observed_resellers,buyer_currency_groups,scored_buyer_currency_groups,currency_channel_groups,minimum_score_group,validation_checks,failed_checks,validation_status,currency_conversion
+2014-01-29,121253,31455,274776,18484,635,19521,19521,11,30,383,0,PASS,NOT_APPLIED
