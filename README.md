@@ -9,7 +9,7 @@
 ![SQL Server](https://img.shields.io/badge/SQL_Server-Reporting_Model-CC2927?logo=microsoftsqlserver&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power_BI-Planned-F2C811?logo=powerbi&logoColor=black)
 [![Dataset](https://img.shields.io/badge/Dataset-AdventureWorksDW-087E8B)](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure)
-![Status](https://img.shields.io/badge/Analysis-Stage_07_Validated-158A87)
+![Status](https://img.shields.io/badge/Analysis-Stage_08_Validated-158A87)
 
 [Overview](#overview) · [Results](#results) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
@@ -34,6 +34,8 @@ The first SQL-based analysis reconciled all 976,065 warehouse records and passed
 The monthly and yearly analysis passed **2,853 of 2,853 validation checks**. In matched January–October periods from 2012 to 2013, internet units increased by 1,523.82%, alongside a 556.76% increase in orders and a rise from 1.00 to 2.47 units per order. The reseller channel continued to grow in volume, but recorded USD-key gross margin fell below zero in the same comparison. These changes establish the main business questions for the subsequent product and profitability analysis.
 
 The Stage 07 growth analysis passed **465 of 465 configured checks**. In the matched 2012–2013 internet comparison, the increase in orders accounts for 63.44% of the recorded unit-volume change under midpoint allocation; increased units per order accounts for the remaining 36.56%. The short, uneven calendar history supports exploratory profiles, but not a reliable seasonal forecast. Across observed reseller currency-month groups, 46 have negative gross margins, and 40 of those are already negative before discounts.
+
+Stage 08 reconciled **121,253 sales lines, 274,776 units and 31,455 channel-orders**, representing 350 sold product versions and 266 business SKUs. All 3,234 configured checks passed. In the matched January–October comparison, accessories and clothing contributed 87.57% of internet unit growth. The USD-key ASP decline is primarily associated with a changing SKU mix and products observed only in one period, rather than a negative within-SKU price effect. Reseller bicycle gross profit fell by 777,636.04 recorded amount units, accounting for 82.92% of the net USD-key gross profit decline.
 
 ## Results
 
@@ -72,7 +74,9 @@ The Stage 07 growth analysis passed **465 of 465 configured checks**. In the mat
 | Can the drivers of internet unit growth be separated? | The 2012–2013 matched increase of 39,467 units comprises an estimated accounting contribution of 25,037 units from order count and 14,430 from units per order. | [Growth drivers](reports/tables/07_growth_drivers.csv) |
 | Can recurring seasonality be established? | Only three of 15 series meet the exploratory three-year coverage threshold; structural trend and sparse dates limit interpretation. | [Seasonality readiness](reports/tables/07_seasonality_readiness.csv) |
 | Are reseller losses attributable only to discounts? | No; 40 of 46 negative recorded currency-month margins are already negative before discounts. | [Margin alerts](reports/tables/07_margin_alerts.csv) |
-
+| What drove the 2013 internet unit increase? | Accessories and clothing explain **87.57%** of net growth in matched months. | [Category growth](reports/tables/08_category_unit_growth.csv) |
+| Why did the USD-key internet ASP decline? | The within-SKU effect is positive (+82.42); mix and entry/exit contributions explain the decline. | [ASP decomposition](reports/tables/08_product_mix_summary.csv) |
+| What drove reseller gross profit deterioration? | Bicycles account for **82.92%** of the net USD-key decline. | [Category comparison](reports/tables/08_category_growth.csv) |
 
 ### Source warehouse coverage
 
@@ -826,7 +830,98 @@ The sales trends point to a change in the products being sold, but the aggregate
 
 The comparison uses January–October 2012 and 2013, with the same eligible currency groups as Stage 06 for monetary measures. Unit counts can be compared across currency keys. The analysis separates continuing-product mix, within-SKU price, entry and exit contributions to average selling price, and identifies reseller SKUs with negative gross profit. Sales-based Pareto and ABC classes are calculated within a channel, currency group and reporting scope.
 
-The scripts are prepared and tested on synthetic data. Results from the actual warehouse are pending; no product rankings or Stage 08 business findings have been added yet. See the [product performance guide](docs/08_product_performance.md) for formulas, population definitions and output files.
+#### Warehouse execution and reconciliation
+
+The actual execution passed **3,234 of 3,234 configured checks**, with no failures. The output contains 12 CSV reports and five figures. A separate review of the exported reports checked 784 exact grouped reconciliations against Stage 05 and Stage 06 (including sales, units, discounts and costs), plus 35 ASP bridge checks within a tolerance of 0.00001. All 819 additional comparisons passed. These checks cover exported aggregates, not an independent rerun of the source SQL.
+
+| Measure | Result |
+|:--|--:|
+| Sales lines | 121,253 |
+| Distinct channel-orders | 31,455 |
+| Units sold | 274,776 |
+| Sold ProductKeys | 350 |
+| Sold business SKUs | 266 |
+| Comparable monetary channel/currency groups | 7 |
+
+#### Category contributions to unit growth
+
+The comparison covers January–October of 2012 and 2013. Unit counts are comparable across recorded currency keys; monetary measures remain separated.
+
+| Category | Internet 2012 | Internet 2013 | Internet change | Reseller change |
+|:--|--:|--:|--:|--:|
+| Accessories | 0 | 27,632 | +27,632 | +7,968 |
+| Clothing | 0 | 6,929 | +6,929 | +8,971 |
+| Bikes | 2,590 | 7,496 | +4,906 | +4,931 |
+| Components | — | — | — | +6,190 |
+| **Total** | **2,590** | **42,057** | **+39,467** | **+28,060** |
+
+Accessories account for 70.01% of internet unit growth; clothing adds 17.56%. The zero values indicate no recorded sales in the base comparison, not zero underlying demand. Reseller growth is distributed across four categories.
+
+![Category contribution to unit growth](assets/figures/08_category_unit_growth.png)
+
+| SKU observation status | Internet SKUs | Base units | Comparison units | Unit change |
+|:--|--:|--:|--:|--:|
+| Comparison only | 86 | 0 | 38,798 | +38,798 |
+| Both periods | 16 | 1,745 | 3,259 | +1,514 |
+| Base only | 15 | 845 | 0 | -845 |
+| Total | 117 | 2,590 | 42,057 | +39,467 |
+
+Comparison-only SKUs contributed 98.30% of net unit growth and 92.25% of 2013 comparison-period units. This describes changes in observed assortment, not verified product launch dates. The ten largest positive SKU contributions sum to 19,638 units (49.76% of net growth), led by Water Bottle – 30 oz. (3,281), Patch Kit/8 Patches (2,474) and Mountain Tire Tube (2,381).
+
+![Internet product growth contributions](assets/figures/08_internet_product_growth.png)
+
+[Category growth](reports/tables/08_category_unit_growth.csv) · [SKU growth](reports/tables/08_product_unit_growth.csv)
+
+#### Why did the average selling price fall?
+
+For the internet USD-key group, the recorded ASP fell from 1,751.93 to 296.36. The 2013 comparison includes 14,968 accessory units at an average recorded amount of 19.40, 3,711 clothing units at 37.66 and 4,050 bicycle units at 1,556.99. Only bicycles were observed in the base period for this group.
+
+| ASP contribution (recorded amount per unit) | Internet USD key | Reseller USD key |
+|:--|--:|--:|
+| Continuing SKU mix | -579.41 | -32.96 |
+| Within-SKU price | +82.42 | +19.70 |
+| Comparison-only SKU entry | -803.24 | -64.31 |
+| Base-only SKU exit | -155.35 | +44.51 |
+| **Overall ASP change** | **-1,455.58** | **-33.06** |
+
+Rounded contributions may differ from the total by 0.01. The positive within-SKU effect offsets part of the decline; the largest negative contribution comes from comparison-only SKUs. All four comparable internet currency groups show a positive within-SKU contribution. This is a descriptive, midpoint-centered decomposition, not a causal estimate or evidence that every continuing SKU increased in price. Entry and exit are defined relative to these two observed periods.
+
+![Average selling price change drivers](assets/figures/08_asp_change_drivers.png)
+
+[ASP bridge](reports/tables/08_product_mix_summary.csv) · [SKU contributions](reports/tables/08_product_mix_detail.csv) · [Category monetary comparison](reports/tables/08_category_growth.csv)
+
+#### Reseller profitability and loss concentration
+
+In the USD-key group, bicycle gross profit fell from 257,031.15 to -520,604.90, a decline of 777,636.04 (82.92% of the net decline across categories). Accessories partly offset losses elsewhere. The bicycle category's comparison-period gross margin was -3.23%.
+
+| Category | Gross profit change, USD key |
+|:--|--:|
+| Accessories | +46,700.13 |
+| Bikes | -777,636.04 |
+| Clothing | -59,870.16 |
+| Components | -147,042.57 |
+| **Net change** | **-937,848.64** |
+
+In Jan–Oct 2013, 68 USD-key reseller SKUs had negative aggregated gross profit, with combined losses of 1,003,332.26 before offsetting positive-profit SKUs. Of these, 65 were loss-making even before recorded discounts. For the entire group of 68 loss-making SKUs, the pre-discount deficit was 880,003.41 and discounts added 123,328.86 to the loss. The ten largest loss-making SKUs account for 532,799.49 (53.10%) of those losses. Touring-1000 Yellow, 60 led with a gross loss of 104,488.78 and a margin of -20.00%. Road-250 Black, 44 lost 36,642.41 with no recorded discount. These are product gross losses, not net business losses or estimates of savings.
+
+![Largest reseller SKU gross losses](assets/figures/08_reseller_loss_products.png)
+
+[Reseller loss products](reports/tables/08_reseller_loss_products.csv)
+
+#### Sales concentration and ABC classification
+
+Within the common date bounds and USD-key group, 34 of 130 internet SKUs (26.15%) generate 80.22% of recorded net sales. For resellers, 66 of 249 SKUs (26.51%) generate 80.12%. The ABC rule includes the SKU that crosses each threshold.
+
+| Channel | Class A SKUs | Class B SKUs | Class C SKUs | A sales share |
+|:--|--:|--:|--:|--:|
+| Internet | 34 | 39 | 57 | 80.22% |
+| Reseller | 66 | 66 | 117 | 80.12% |
+
+![Product sales concentration](assets/figures/08_product_pareto.png)
+
+[SKU performance](reports/tables/08_product_performance.csv) · [Product version performance](reports/tables/08_product_version_performance.csv) · [Stage 08 summary](reports/tables/08_summary.csv) · [Validation](reports/tables/08_validation.csv) · [Methodology](docs/08_product_performance.md)
+
+The next stage will compare shared-SKU profitability across channels and investigate cost, discount and price contributions to changes in gross profit. It will retain the recorded monetary basis until the exchange-rate convention is established. Sales-based ABC classes should not be interpreted as profitability or inventory priorities.
 
 ## Business questions
 
@@ -1104,6 +1199,33 @@ The nine read-only queries are in `sql/05_*.sql`. The [KPI guide](docs/05_busine
 | [07_usd_value_drivers.png](assets/figures/07_usd_value_drivers.png) | Unit-volume and average selling price contribution |
 | [07_reseller_monthly_margin.png](assets/figures/07_reseller_monthly_margin.png) | Currency-month reseller gross margin heatmap |
 
+### Stage 08 — Analytical output files
+
+| Report | Contents |
+|:--|:--|
+| [08_product_performance.csv](reports/tables/08_product_performance.csv) | SKU-level sales, costs, margins and ABC classes |
+| [08_product_version_performance.csv](reports/tables/08_product_version_performance.csv) | ProductKey-level measures and classifications |
+| [08_category_performance.csv](reports/tables/08_category_performance.csv) | Category and subcategory performance |
+| [08_product_unit_growth.csv](reports/tables/08_product_unit_growth.csv) | Matched unit changes by SKU |
+| [08_category_unit_growth.csv](reports/tables/08_category_unit_growth.csv) | Matched unit changes by category |
+| [08_product_currency_growth.csv](reports/tables/08_product_currency_growth.csv) | Matched monetary and unit changes by SKU and currency key |
+| [08_category_growth.csv](reports/tables/08_category_growth.csv) | Matched category-level changes by currency key |
+| [08_product_mix_detail.csv](reports/tables/08_product_mix_detail.csv) | SKU-level ASP bridge contributions |
+| [08_product_mix_summary.csv](reports/tables/08_product_mix_summary.csv) | ASP bridge summary |
+| [08_reseller_loss_products.csv](reports/tables/08_reseller_loss_products.csv) | Negative gross profit and pre-discount diagnostics |
+| [08_summary.csv](reports/tables/08_summary.csv) | Scope and execution status |
+| [08_validation.csv](reports/tables/08_validation.csv) | Configured reconciliation checks |
+
+### Stage 08 — Figures
+
+| Figure | Purpose |
+|:--|:--|
+| [08_asp_change_drivers.png](assets/figures/08_asp_change_drivers.png) | Asp change drivers |
+| [08_category_unit_growth.png](assets/figures/08_category_unit_growth.png) | Category unit growth |
+| [08_internet_product_growth.png](assets/figures/08_internet_product_growth.png) | Internet product growth |
+| [08_product_pareto.png](assets/figures/08_product_pareto.png) | Product pareto |
+| [08_reseller_loss_products.png](assets/figures/08_reseller_loss_products.png) | Reseller loss products |
+
 ### Implementation status
 
 | Stage | Activity | Status |
@@ -1115,7 +1237,7 @@ The nine read-only queries are in `sql/05_*.sql`. The [KPI guide](docs/05_busine
 | 05 | SQL analytics and business KPI development | Complete; 684 / 684 validations passed |
 | 06 | Monthly & yearly sales trends | Complete; 2,853 / 2,853 validations passed |
 | 07 | Growth and seasonality analysis | Complete; 465 / 465 configured validations passed |
-| 08 | Product & category performance analysis | Implementation ready; warehouse execution pending |
+| 08 | Product & category performance analysis | Complete; 3,234 / 3,234 validations passed |
 | 09–13 | Profitability, customer and channel analysis | Planned |
 | 14–17 | Sales targets, financial performance, inventory and KPI validation | Planned |
 | 18–20 | Power BI semantic model, management dashboards and business report | Planned |
@@ -1177,7 +1299,7 @@ Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.p
 | `scripts/` | Numbered Python inspection, preparation and plotting scripts |
 | `sql/` | SQL Server warehouse DDL, relationships, indexes, reporting views, KPI queries and reconciliation |
 | `reports/tables/` | Exported CSV summaries and analysis reports |
-| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures and future dashboard screenshots |
+| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures, five Stage 08 result figures and future dashboard screenshots |
 | `docs/` | KPI definitions and data-model documentation |
 | `powerbi/` | Semantic model, DAX measures and dashboard files |
 
