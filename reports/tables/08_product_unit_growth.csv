@@ -1,0 +1,343 @@
+﻿sales_channel,sku,units_sold_base,units_sold_comparison,units_sold_change,observation_status,observed_product_names
+Internet,SKU:BC-M005,0,1548,1548,COMPARISON_ONLY,Mountain Bottle Cage
+Internet,SKU:BC-R205,0,1350,1350,COMPARISON_ONLY,Road Bottle Cage
+Internet,SKU:BK-M18B-40,0,41,41,COMPARISON_ONLY,"Mountain-500 Black, 40"
+Internet,SKU:BK-M18B-42,0,38,38,COMPARISON_ONLY,"Mountain-500 Black, 42"
+Internet,SKU:BK-M18B-44,0,45,45,COMPARISON_ONLY,"Mountain-500 Black, 44"
+Internet,SKU:BK-M18B-48,0,38,38,COMPARISON_ONLY,"Mountain-500 Black, 48"
+Internet,SKU:BK-M18B-52,0,32,32,COMPARISON_ONLY,"Mountain-500 Black, 52"
+Internet,SKU:BK-M18S-40,0,33,33,COMPARISON_ONLY,"Mountain-500 Silver, 40"
+Internet,SKU:BK-M18S-42,0,36,36,COMPARISON_ONLY,"Mountain-500 Silver, 42"
+Internet,SKU:BK-M18S-44,0,29,29,COMPARISON_ONLY,"Mountain-500 Silver, 44"
+Internet,SKU:BK-M18S-48,0,38,38,COMPARISON_ONLY,"Mountain-500 Silver, 48"
+Internet,SKU:BK-M18S-52,0,37,37,COMPARISON_ONLY,"Mountain-500 Silver, 52"
+Internet,SKU:BK-M38S-38,0,114,114,COMPARISON_ONLY,"Mountain-400-W Silver, 38"
+Internet,SKU:BK-M38S-40,0,106,106,COMPARISON_ONLY,"Mountain-400-W Silver, 40"
+Internet,SKU:BK-M38S-42,0,91,91,COMPARISON_ONLY,"Mountain-400-W Silver, 42"
+Internet,SKU:BK-M38S-46,0,108,108,COMPARISON_ONLY,"Mountain-400-W Silver, 46"
+Internet,SKU:BK-M68B-38,118,317,199,BOTH,"Mountain-200 Black, 38"
+Internet,SKU:BK-M68B-42,143,324,181,BOTH,"Mountain-200 Black, 42"
+Internet,SKU:BK-M68B-46,162,322,160,BOTH,"Mountain-200 Black, 46"
+Internet,SKU:BK-M68S-38,138,310,172,BOTH,"Mountain-200 Silver, 38"
+Internet,SKU:BK-M68S-42,127,294,167,BOTH,"Mountain-200 Silver, 42"
+Internet,SKU:BK-M68S-46,134,301,167,BOTH,"Mountain-200 Silver, 46"
+Internet,SKU:BK-R19B-44,0,271,271,COMPARISON_ONLY,"Road-750 Black, 44"
+Internet,SKU:BK-R19B-48,0,291,291,COMPARISON_ONLY,"Road-750 Black, 48"
+Internet,SKU:BK-R19B-52,0,294,294,COMPARISON_ONLY,"Road-750 Black, 52"
+Internet,SKU:BK-R19B-58,0,259,259,COMPARISON_ONLY,"Road-750 Black, 58"
+Internet,SKU:BK-R50B-44,34,0,-34,BASE_ONLY,"Road-650 Black, 44"
+Internet,SKU:BK-R50B-48,28,0,-28,BASE_ONLY,"Road-650 Black, 48"
+Internet,SKU:BK-R50B-52,45,0,-45,BASE_ONLY,"Road-650 Black, 52"
+Internet,SKU:BK-R50B-58,45,0,-45,BASE_ONLY,"Road-650 Black, 58"
+Internet,SKU:BK-R50B-60,38,0,-38,BASE_ONLY,"Road-650 Black, 60"
+Internet,SKU:BK-R50B-62,33,0,-33,BASE_ONLY,"Road-650 Black, 62"
+Internet,SKU:BK-R50R-44,42,0,-42,BASE_ONLY,"Road-650 Red, 44"
+Internet,SKU:BK-R50R-48,47,0,-47,BASE_ONLY,"Road-650 Red, 48"
+Internet,SKU:BK-R50R-52,33,0,-33,BASE_ONLY,"Road-650 Red, 52"
+Internet,SKU:BK-R50R-58,41,0,-41,BASE_ONLY,"Road-650 Red, 58"
+Internet,SKU:BK-R50R-60,31,0,-31,BASE_ONLY,"Road-650 Red, 60"
+Internet,SKU:BK-R50R-62,49,0,-49,BASE_ONLY,"Road-650 Red, 62"
+Internet,SKU:BK-R64Y-38,48,155,107,BOTH,"Road-550-W Yellow, 38"
+Internet,SKU:BK-R64Y-40,52,150,98,BOTH,"Road-550-W Yellow, 40"
+Internet,SKU:BK-R64Y-42,58,181,123,BOTH,"Road-550-W Yellow, 42"
+Internet,SKU:BK-R64Y-44,56,159,103,BOTH,"Road-550-W Yellow, 44"
+Internet,SKU:BK-R64Y-48,55,139,84,BOTH,"Road-550-W Yellow, 48"
+Internet,SKU:BK-R79Y-40,0,182,182,COMPARISON_ONLY,"Road-350-W Yellow, 40"
+Internet,SKU:BK-R79Y-42,0,178,178,COMPARISON_ONLY,"Road-350-W Yellow, 42"
+Internet,SKU:BK-R79Y-44,0,149,149,COMPARISON_ONLY,"Road-350-W Yellow, 44"
+Internet,SKU:BK-R79Y-48,0,171,171,COMPARISON_ONLY,"Road-350-W Yellow, 48"
+Internet,SKU:BK-R89B-44,104,125,21,BOTH,"Road-250 Black, 44"
+Internet,SKU:BK-R89B-48,131,137,6,BOTH,"Road-250 Black, 48"
+Internet,SKU:BK-R89B-52,154,127,-27,BOTH,"Road-250 Black, 52"
+Internet,SKU:BK-R89B-58,120,102,-18,BOTH,"Road-250 Black, 58"
+Internet,SKU:BK-R89R-44,124,0,-124,BASE_ONLY,"Road-250 Red, 44"
+Internet,SKU:BK-R89R-48,137,0,-137,BASE_ONLY,"Road-250 Red, 48"
+Internet,SKU:BK-R89R-52,118,0,-118,BASE_ONLY,"Road-250 Red, 52"
+Internet,SKU:BK-R89R-58,145,116,-29,BOTH,"Road-250 Red, 58"
+Internet,SKU:BK-T18U-44,0,39,39,COMPARISON_ONLY,"Touring-3000 Blue, 44"
+Internet,SKU:BK-T18U-50,0,36,36,COMPARISON_ONLY,"Touring-3000 Blue, 50"
+Internet,SKU:BK-T18U-54,0,47,47,COMPARISON_ONLY,"Touring-3000 Blue, 54"
+Internet,SKU:BK-T18U-58,0,44,44,COMPARISON_ONLY,"Touring-3000 Blue, 58"
+Internet,SKU:BK-T18U-62,0,46,46,COMPARISON_ONLY,"Touring-3000 Blue, 62"
+Internet,SKU:BK-T18Y-44,0,39,39,COMPARISON_ONLY,"Touring-3000 Yellow, 44"
+Internet,SKU:BK-T18Y-50,0,47,47,COMPARISON_ONLY,"Touring-3000 Yellow, 50"
+Internet,SKU:BK-T18Y-54,0,34,34,COMPARISON_ONLY,"Touring-3000 Yellow, 54"
+Internet,SKU:BK-T18Y-58,0,38,38,COMPARISON_ONLY,"Touring-3000 Yellow, 58"
+Internet,SKU:BK-T18Y-62,0,38,38,COMPARISON_ONLY,"Touring-3000 Yellow, 62"
+Internet,SKU:BK-T44U-46,0,78,78,COMPARISON_ONLY,"Touring-2000 Blue, 46"
+Internet,SKU:BK-T44U-50,0,76,76,COMPARISON_ONLY,"Touring-2000 Blue, 50"
+Internet,SKU:BK-T44U-54,0,65,65,COMPARISON_ONLY,"Touring-2000 Blue, 54"
+Internet,SKU:BK-T44U-60,0,64,64,COMPARISON_ONLY,"Touring-2000 Blue, 60"
+Internet,SKU:BK-T79U-46,0,143,143,COMPARISON_ONLY,"Touring-1000 Blue, 46"
+Internet,SKU:BK-T79U-50,0,119,119,COMPARISON_ONLY,"Touring-1000 Blue, 50"
+Internet,SKU:BK-T79U-54,0,117,117,COMPARISON_ONLY,"Touring-1000 Blue, 54"
+Internet,SKU:BK-T79U-60,0,117,117,COMPARISON_ONLY,"Touring-1000 Blue, 60"
+Internet,SKU:BK-T79Y-46,0,124,124,COMPARISON_ONLY,"Touring-1000 Yellow, 46"
+Internet,SKU:BK-T79Y-50,0,118,118,COMPARISON_ONLY,"Touring-1000 Yellow, 50"
+Internet,SKU:BK-T79Y-54,0,120,120,COMPARISON_ONLY,"Touring-1000 Yellow, 54"
+Internet,SKU:BK-T79Y-60,0,107,107,COMPARISON_ONLY,"Touring-1000 Yellow, 60"
+Internet,SKU:CA-1098,0,1672,1672,COMPARISON_ONLY,AWC Logo Cap
+Internet,SKU:CL-9009,0,686,686,COMPARISON_ONLY,Bike Wash - Dissolver
+Internet,SKU:FE-6654,0,1605,1605,COMPARISON_ONLY,Fender Set - Mountain
+Internet,SKU:GL-H102-L,0,324,324,COMPARISON_ONLY,"Half-Finger Gloves, L"
+Internet,SKU:GL-H102-M,0,377,377,COMPARISON_ONLY,"Half-Finger Gloves, M"
+Internet,SKU:GL-H102-S,0,370,370,COMPARISON_ONLY,"Half-Finger Gloves, S"
+Internet,SKU:HL-U509,0,1592,1592,COMPARISON_ONLY,"Sport-100 Helmet, Black"
+Internet,SKU:HL-U509-B,0,1590,1590,COMPARISON_ONLY,"Sport-100 Helmet, Blue"
+Internet,SKU:HL-U509-R,0,1693,1693,COMPARISON_ONLY,"Sport-100 Helmet, Red"
+Internet,SKU:HY-1023-70,0,559,559,COMPARISON_ONLY,Hydration Pack - 70 oz.
+Internet,SKU:LJ-0192-L,0,354,354,COMPARISON_ONLY,"Long-Sleeve Logo Jersey, L"
+Internet,SKU:LJ-0192-M,0,321,321,COMPARISON_ONLY,"Long-Sleeve Logo Jersey, M"
+Internet,SKU:LJ-0192-S,0,316,316,COMPARISON_ONLY,"Long-Sleeve Logo Jersey, S"
+Internet,SKU:LJ-0192-X,0,326,326,COMPARISON_ONLY,"Long-Sleeve Logo Jersey, XL"
+Internet,SKU:PK-7098,0,2474,2474,COMPARISON_ONLY,Patch Kit/8 Patches
+Internet,SKU:RA-H123,0,239,239,COMPARISON_ONLY,Hitch Rack - 4-Bike
+Internet,SKU:SH-W890-L,0,285,285,COMPARISON_ONLY,"Women's Mountain Shorts, L"
+Internet,SKU:SH-W890-M,0,266,266,COMPARISON_ONLY,"Women's Mountain Shorts, M"
+Internet,SKU:SH-W890-S,0,236,236,COMPARISON_ONLY,"Women's Mountain Shorts, S"
+Internet,SKU:SJ-0194-L,0,281,281,COMPARISON_ONLY,"Short-Sleeve Classic Jersey, L"
+Internet,SKU:SJ-0194-M,0,306,306,COMPARISON_ONLY,"Short-Sleeve Classic Jersey, M"
+Internet,SKU:SJ-0194-S,0,324,324,COMPARISON_ONLY,"Short-Sleeve Classic Jersey, S"
+Internet,SKU:SJ-0194-X,0,304,304,COMPARISON_ONLY,"Short-Sleeve Classic Jersey, XL"
+Internet,SKU:SO-R809-L,0,204,204,COMPARISON_ONLY,"Racing Socks, L"
+Internet,SKU:SO-R809-M,0,236,236,COMPARISON_ONLY,"Racing Socks, M"
+Internet,SKU:ST-1401,0,202,202,COMPARISON_ONLY,All-Purpose Bike Stand
+Internet,SKU:TI-M267,0,677,677,COMPARISON_ONLY,LL Mountain Tire
+Internet,SKU:TI-M602,0,903,903,COMPARISON_ONLY,ML Mountain Tire
+Internet,SKU:TI-M823,0,1045,1045,COMPARISON_ONLY,HL Mountain Tire
+Internet,SKU:TI-R092,0,798,798,COMPARISON_ONLY,LL Road Tire
+Internet,SKU:TI-R628,0,704,704,COMPARISON_ONLY,ML Road Tire
+Internet,SKU:TI-R982,0,684,684,COMPARISON_ONLY,HL Road Tire
+Internet,SKU:TI-T723,0,706,706,COMPARISON_ONLY,Touring Tire
+Internet,SKU:TT-M928,0,2381,2381,COMPARISON_ONLY,Mountain Tire Tube
+Internet,SKU:TT-R982,0,1802,1802,COMPARISON_ONLY,Road Tire Tube
+Internet,SKU:TT-T092,0,1113,1113,COMPARISON_ONLY,Touring Tire Tube
+Internet,SKU:VE-C304-L,0,151,151,COMPARISON_ONLY,"Classic Vest, L"
+Internet,SKU:VE-C304-M,0,154,154,COMPARISON_ONLY,"Classic Vest, M"
+Internet,SKU:VE-C304-S,0,122,122,COMPARISON_ONLY,"Classic Vest, S"
+Internet,SKU:WB-H098,0,3281,3281,COMPARISON_ONLY,Water Bottle - 30 oz.
+Reseller,SKU:BB-7421,0,291,291,COMPARISON_ONLY,LL Bottom Bracket
+Reseller,SKU:BB-9108,0,434,434,COMPARISON_ONLY,HL Bottom Bracket
+Reseller,SKU:BK-M18B-40,0,195,195,COMPARISON_ONLY,"Mountain-500 Black, 40"
+Reseller,SKU:BK-M18B-42,0,296,296,COMPARISON_ONLY,"Mountain-500 Black, 42"
+Reseller,SKU:BK-M18B-44,0,252,252,COMPARISON_ONLY,"Mountain-500 Black, 44"
+Reseller,SKU:BK-M18B-48,0,322,322,COMPARISON_ONLY,"Mountain-500 Black, 48"
+Reseller,SKU:BK-M18B-52,0,197,197,COMPARISON_ONLY,"Mountain-500 Black, 52"
+Reseller,SKU:BK-M18S-40,0,339,339,COMPARISON_ONLY,"Mountain-500 Silver, 40"
+Reseller,SKU:BK-M18S-42,0,336,336,COMPARISON_ONLY,"Mountain-500 Silver, 42"
+Reseller,SKU:BK-M18S-44,0,296,296,COMPARISON_ONLY,"Mountain-500 Silver, 44"
+Reseller,SKU:BK-M18S-48,0,344,344,COMPARISON_ONLY,"Mountain-500 Silver, 48"
+Reseller,SKU:BK-M18S-52,0,377,377,COMPARISON_ONLY,"Mountain-500 Silver, 52"
+Reseller,SKU:BK-M38S-38,0,231,231,COMPARISON_ONLY,"Mountain-400-W Silver, 38"
+Reseller,SKU:BK-M38S-40,0,430,430,COMPARISON_ONLY,"Mountain-400-W Silver, 40"
+Reseller,SKU:BK-M38S-42,0,208,208,COMPARISON_ONLY,"Mountain-400-W Silver, 42"
+Reseller,SKU:BK-M38S-46,0,210,210,COMPARISON_ONLY,"Mountain-400-W Silver, 46"
+Reseller,SKU:BK-M47B-38,563,0,-563,BASE_ONLY,"Mountain-300 Black, 38"
+Reseller,SKU:BK-M47B-40,667,0,-667,BASE_ONLY,"Mountain-300 Black, 40"
+Reseller,SKU:BK-M47B-44,641,0,-641,BASE_ONLY,"Mountain-300 Black, 44"
+Reseller,SKU:BK-M47B-48,631,0,-631,BASE_ONLY,"Mountain-300 Black, 48"
+Reseller,SKU:BK-M68B-38,1020,1014,-6,BOTH,"Mountain-200 Black, 38"
+Reseller,SKU:BK-M68B-42,949,782,-167,BOTH,"Mountain-200 Black, 42"
+Reseller,SKU:BK-M68B-46,632,620,-12,BOTH,"Mountain-200 Black, 46"
+Reseller,SKU:BK-M68S-38,791,709,-82,BOTH,"Mountain-200 Silver, 38"
+Reseller,SKU:BK-M68S-42,824,629,-195,BOTH,"Mountain-200 Silver, 42"
+Reseller,SKU:BK-M68S-46,814,583,-231,BOTH,"Mountain-200 Silver, 46"
+Reseller,SKU:BK-R19B-44,0,260,260,COMPARISON_ONLY,"Road-750 Black, 44"
+Reseller,SKU:BK-R19B-48,0,979,979,COMPARISON_ONLY,"Road-750 Black, 48"
+Reseller,SKU:BK-R19B-52,0,780,780,COMPARISON_ONLY,"Road-750 Black, 52"
+Reseller,SKU:BK-R19B-58,0,461,461,COMPARISON_ONLY,"Road-750 Black, 58"
+Reseller,SKU:BK-R50B-44,600,0,-600,BASE_ONLY,"Road-650 Black, 44"
+Reseller,SKU:BK-R50B-48,351,0,-351,BASE_ONLY,"Road-650 Black, 48"
+Reseller,SKU:BK-R50B-52,1220,0,-1220,BASE_ONLY,"Road-650 Black, 52"
+Reseller,SKU:BK-R50B-58,1029,0,-1029,BASE_ONLY,"Road-650 Black, 58"
+Reseller,SKU:BK-R50B-60,586,0,-586,BASE_ONLY,"Road-650 Black, 60"
+Reseller,SKU:BK-R50B-62,357,0,-357,BASE_ONLY,"Road-650 Black, 62"
+Reseller,SKU:BK-R50R-44,1220,0,-1220,BASE_ONLY,"Road-650 Red, 44"
+Reseller,SKU:BK-R50R-48,1011,0,-1011,BASE_ONLY,"Road-650 Red, 48"
+Reseller,SKU:BK-R50R-52,615,0,-615,BASE_ONLY,"Road-650 Red, 52"
+Reseller,SKU:BK-R50R-58,330,0,-330,BASE_ONLY,"Road-650 Red, 58"
+Reseller,SKU:BK-R50R-60,1226,0,-1226,BASE_ONLY,"Road-650 Red, 60"
+Reseller,SKU:BK-R50R-62,1037,0,-1037,BASE_ONLY,"Road-650 Red, 62"
+Reseller,SKU:BK-R64Y-38,655,594,-61,BOTH,"Road-550-W Yellow, 38"
+Reseller,SKU:BK-R64Y-40,575,477,-98,BOTH,"Road-550-W Yellow, 40"
+Reseller,SKU:BK-R64Y-42,424,367,-57,BOTH,"Road-550-W Yellow, 42"
+Reseller,SKU:BK-R64Y-44,307,264,-43,BOTH,"Road-550-W Yellow, 44"
+Reseller,SKU:BK-R64Y-48,646,609,-37,BOTH,"Road-550-W Yellow, 48"
+Reseller,SKU:BK-R79Y-40,0,1039,1039,COMPARISON_ONLY,"Road-350-W Yellow, 40"
+Reseller,SKU:BK-R79Y-42,0,570,570,COMPARISON_ONLY,"Road-350-W Yellow, 42"
+Reseller,SKU:BK-R79Y-44,0,276,276,COMPARISON_ONLY,"Road-350-W Yellow, 44"
+Reseller,SKU:BK-R79Y-48,0,1149,1149,COMPARISON_ONLY,"Road-350-W Yellow, 48"
+Reseller,SKU:BK-R89B-44,636,533,-103,BOTH,"Road-250 Black, 44"
+Reseller,SKU:BK-R89B-48,544,454,-90,BOTH,"Road-250 Black, 48"
+Reseller,SKU:BK-R89B-52,438,349,-89,BOTH,"Road-250 Black, 52"
+Reseller,SKU:BK-R89B-58,303,258,-45,BOTH,"Road-250 Black, 58"
+Reseller,SKU:BK-R89R-44,637,0,-637,BASE_ONLY,"Road-250 Red, 44"
+Reseller,SKU:BK-R89R-48,542,0,-542,BASE_ONLY,"Road-250 Red, 48"
+Reseller,SKU:BK-R89R-52,437,0,-437,BASE_ONLY,"Road-250 Red, 52"
+Reseller,SKU:BK-R89R-58,301,259,-42,BOTH,"Road-250 Red, 58"
+Reseller,SKU:BK-T18U-44,0,198,198,COMPARISON_ONLY,"Touring-3000 Blue, 44"
+Reseller,SKU:BK-T18U-50,0,650,650,COMPARISON_ONLY,"Touring-3000 Blue, 50"
+Reseller,SKU:BK-T18U-54,0,531,531,COMPARISON_ONLY,"Touring-3000 Blue, 54"
+Reseller,SKU:BK-T18U-58,0,343,343,COMPARISON_ONLY,"Touring-3000 Blue, 58"
+Reseller,SKU:BK-T18U-62,0,172,172,COMPARISON_ONLY,"Touring-3000 Blue, 62"
+Reseller,SKU:BK-T18Y-44,0,659,659,COMPARISON_ONLY,"Touring-3000 Yellow, 44"
+Reseller,SKU:BK-T18Y-50,0,525,525,COMPARISON_ONLY,"Touring-3000 Yellow, 50"
+Reseller,SKU:BK-T18Y-54,0,324,324,COMPARISON_ONLY,"Touring-3000 Yellow, 54"
+Reseller,SKU:BK-T18Y-58,0,196,196,COMPARISON_ONLY,"Touring-3000 Yellow, 58"
+Reseller,SKU:BK-T18Y-62,0,671,671,COMPARISON_ONLY,"Touring-3000 Yellow, 62"
+Reseller,SKU:BK-T44U-46,0,364,364,COMPARISON_ONLY,"Touring-2000 Blue, 46"
+Reseller,SKU:BK-T44U-50,0,185,185,COMPARISON_ONLY,"Touring-2000 Blue, 50"
+Reseller,SKU:BK-T44U-54,0,768,768,COMPARISON_ONLY,"Touring-2000 Blue, 54"
+Reseller,SKU:BK-T44U-60,0,630,630,COMPARISON_ONLY,"Touring-2000 Blue, 60"
+Reseller,SKU:BK-T79U-46,0,674,674,COMPARISON_ONLY,"Touring-1000 Blue, 46"
+Reseller,SKU:BK-T79U-50,0,418,418,COMPARISON_ONLY,"Touring-1000 Blue, 50"
+Reseller,SKU:BK-T79U-54,0,203,203,COMPARISON_ONLY,"Touring-1000 Blue, 54"
+Reseller,SKU:BK-T79U-60,0,836,836,COMPARISON_ONLY,"Touring-1000 Blue, 60"
+Reseller,SKU:BK-T79Y-46,0,676,676,COMPARISON_ONLY,"Touring-1000 Yellow, 46"
+Reseller,SKU:BK-T79Y-50,0,410,410,COMPARISON_ONLY,"Touring-1000 Yellow, 50"
+Reseller,SKU:BK-T79Y-54,0,199,199,COMPARISON_ONLY,"Touring-1000 Yellow, 54"
+Reseller,SKU:BK-T79Y-60,0,810,810,COMPARISON_ONLY,"Touring-1000 Yellow, 60"
+Reseller,SKU:CA-1098,1907,2355,448,BOTH,AWC Logo Cap
+Reseller,SKU:CH-0234,0,650,650,COMPARISON_ONLY,Chain
+Reseller,SKU:CL-9009,0,1946,1946,COMPARISON_ONLY,Bike Wash - Dissolver
+Reseller,SKU:CS-4759,0,334,334,COMPARISON_ONLY,LL Crankset
+Reseller,SKU:CS-6583,0,52,52,COMPARISON_ONLY,ML Crankset
+Reseller,SKU:CS-9183,0,510,510,COMPARISON_ONLY,HL Crankset
+Reseller,SKU:FB-9873,0,656,656,COMPARISON_ONLY,Front Brakes
+Reseller,SKU:FD-2342,0,669,669,COMPARISON_ONLY,Front Derailleur
+Reseller,SKU:FK-1639,155,0,-155,BASE_ONLY,LL Fork
+Reseller,SKU:FK-9939,371,0,-371,BASE_ONLY,HL Fork
+Reseller,SKU:FR-M21B-40,0,7,7,COMPARISON_ONLY,"LL Mountain Frame - Black, 40"
+Reseller,SKU:FR-M21B-42,0,352,352,COMPARISON_ONLY,"LL Mountain Frame - Black, 42"
+Reseller,SKU:FR-M21B-44,0,517,517,COMPARISON_ONLY,"LL Mountain Frame - Black, 44"
+Reseller,SKU:FR-M21B-48,0,311,311,COMPARISON_ONLY,"LL Mountain Frame - Black, 48"
+Reseller,SKU:FR-M21B-52,0,13,13,COMPARISON_ONLY,"LL Mountain Frame - Black, 52"
+Reseller,SKU:FR-M21S-40,0,363,363,COMPARISON_ONLY,"LL Mountain Frame - Silver, 40"
+Reseller,SKU:FR-M21S-42,0,531,531,COMPARISON_ONLY,"LL Mountain Frame - Silver, 42"
+Reseller,SKU:FR-M21S-44,0,300,300,COMPARISON_ONLY,"LL Mountain Frame - Silver, 44"
+Reseller,SKU:FR-M21S-48,0,37,37,COMPARISON_ONLY,"LL Mountain Frame - Silver, 48"
+Reseller,SKU:FR-M21S-52,0,349,349,COMPARISON_ONLY,"LL Mountain Frame - Silver, 52"
+Reseller,SKU:FR-M63B-38,437,0,-437,BASE_ONLY,"ML Mountain Frame - Black, 38"
+Reseller,SKU:FR-M63B-40,51,0,-51,BASE_ONLY,"ML Mountain Frame - Black, 40"
+Reseller,SKU:FR-M63B-44,513,0,-513,BASE_ONLY,"ML Mountain Frame - Black, 44"
+Reseller,SKU:FR-M63B-48,789,0,-789,BASE_ONLY,"ML Mountain Frame - Black, 48"
+Reseller,SKU:FR-M63S-38,0,6,6,COMPARISON_ONLY,"ML Mountain Frame-W - Silver, 38"
+Reseller,SKU:FR-M63S-40,0,724,724,COMPARISON_ONLY,"ML Mountain Frame-W - Silver, 40"
+Reseller,SKU:FR-M63S-42,0,515,515,COMPARISON_ONLY,"ML Mountain Frame-W - Silver, 42"
+Reseller,SKU:FR-M63S-46,0,152,152,COMPARISON_ONLY,"ML Mountain Frame-W - Silver, 46"
+Reseller,SKU:FR-M94B-38,220,217,-3,BOTH,"HL Mountain Frame - Black, 38"
+Reseller,SKU:FR-M94B-42,420,395,-25,BOTH,"HL Mountain Frame - Black, 42"
+Reseller,SKU:FR-M94S-38,426,407,-19,BOTH,"HL Mountain Frame - Silver, 38"
+Reseller,SKU:FR-M94S-42,129,126,-3,BOTH,"HL Mountain Frame - Silver, 42"
+Reseller,SKU:FR-M94S-46,218,207,-11,BOTH,"HL Mountain Frame - Silver, 46"
+Reseller,SKU:FR-R38B-44,93,58,-35,BOTH,"LL Road Frame - Black, 44"
+Reseller,SKU:FR-R38B-52,554,473,-81,BOTH,"LL Road Frame - Black, 52"
+Reseller,SKU:FR-R38B-58,352,245,-107,BOTH,"LL Road Frame - Black, 58"
+Reseller,SKU:FR-R38B-60,43,44,1,BOTH,"LL Road Frame - Black, 60"
+Reseller,SKU:FR-R38R-44,564,0,-564,BASE_ONLY,"LL Road Frame - Red, 44"
+Reseller,SKU:FR-R38R-48,375,0,-375,BASE_ONLY,"LL Road Frame - Red, 48"
+Reseller,SKU:FR-R38R-52,63,0,-63,BASE_ONLY,"LL Road Frame - Red, 52"
+Reseller,SKU:FR-R38R-60,548,0,-548,BASE_ONLY,"LL Road Frame - Red, 60"
+Reseller,SKU:FR-R38R-62,389,0,-389,BASE_ONLY,"LL Road Frame - Red, 62"
+Reseller,SKU:FR-R72Y-38,399,331,-68,BOTH,"ML Road Frame-W - Yellow, 38"
+Reseller,SKU:FR-R72Y-40,106,48,-58,BOTH,"ML Road Frame-W - Yellow, 40"
+Reseller,SKU:FR-R72Y-44,654,516,-138,BOTH,"ML Road Frame-W - Yellow, 44"
+Reseller,SKU:FR-R72Y-48,412,312,-100,BOTH,"ML Road Frame-W - Yellow, 48"
+Reseller,SKU:FR-R92B-44,190,157,-33,BOTH,"HL Road Frame - Black, 44"
+Reseller,SKU:FR-R92B-48,34,41,7,BOTH,"HL Road Frame - Black, 48"
+Reseller,SKU:FR-R92R-44,196,160,-36,BOTH,"HL Road Frame - Red, 44"
+Reseller,SKU:FR-R92R-48,35,45,10,BOTH,"HL Road Frame - Red, 48"
+Reseller,SKU:FR-R92R-62,186,164,-22,BOTH,"HL Road Frame - Red, 62"
+Reseller,SKU:FR-T67U-44,0,23,23,COMPARISON_ONLY,"LL Touring Frame - Blue, 44"
+Reseller,SKU:FR-T67U-50,0,268,268,COMPARISON_ONLY,"LL Touring Frame - Blue, 50"
+Reseller,SKU:FR-T67U-54,0,177,177,COMPARISON_ONLY,"LL Touring Frame - Blue, 54"
+Reseller,SKU:FR-T67U-58,0,4,4,COMPARISON_ONLY,"LL Touring Frame - Blue, 58"
+Reseller,SKU:FR-T67U-62,0,14,14,COMPARISON_ONLY,"LL Touring Frame - Blue, 62"
+Reseller,SKU:FR-T67Y-44,0,252,252,COMPARISON_ONLY,"LL Touring Frame - Yellow, 44"
+Reseller,SKU:FR-T67Y-50,0,198,198,COMPARISON_ONLY,"LL Touring Frame - Yellow, 50"
+Reseller,SKU:FR-T67Y-58,0,31,31,COMPARISON_ONLY,"LL Touring Frame - Yellow, 58"
+Reseller,SKU:FR-T67Y-62,0,274,274,COMPARISON_ONLY,"LL Touring Frame - Yellow, 62"
+Reseller,SKU:FR-T98U-46,0,90,90,COMPARISON_ONLY,"HL Touring Frame - Blue, 46"
+Reseller,SKU:FR-T98U-50,0,89,89,COMPARISON_ONLY,"HL Touring Frame - Blue, 50"
+Reseller,SKU:FR-T98U-54,0,419,419,COMPARISON_ONLY,"HL Touring Frame - Blue, 54"
+Reseller,SKU:FR-T98U-60,0,279,279,COMPARISON_ONLY,"HL Touring Frame - Blue, 60"
+Reseller,SKU:FR-T98Y-46,0,68,68,COMPARISON_ONLY,"HL Touring Frame - Yellow, 46"
+Reseller,SKU:FR-T98Y-50,0,65,65,COMPARISON_ONLY,"HL Touring Frame - Yellow, 50"
+Reseller,SKU:FR-T98Y-54,0,453,453,COMPARISON_ONLY,"HL Touring Frame - Yellow, 54"
+Reseller,SKU:FR-T98Y-60,0,306,306,COMPARISON_ONLY,"HL Touring Frame - Yellow, 60"
+Reseller,SKU:FW-M423,508,0,-508,BASE_ONLY,LL Mountain Front Wheel
+Reseller,SKU:FW-M762,214,0,-214,BASE_ONLY,ML Mountain Front Wheel
+Reseller,SKU:FW-M928,183,0,-183,BASE_ONLY,HL Mountain Front Wheel
+Reseller,SKU:FW-R762,414,0,-414,BASE_ONLY,ML Road Front Wheel
+Reseller,SKU:FW-R820,451,0,-451,BASE_ONLY,HL Road Front Wheel
+Reseller,SKU:GL-F110-L,2774,0,-2774,BASE_ONLY,"Full-Finger Gloves, L"
+Reseller,SKU:GL-F110-M,1819,0,-1819,BASE_ONLY,"Full-Finger Gloves, M"
+Reseller,SKU:GL-F110-S,420,0,-420,BASE_ONLY,"Full-Finger Gloves, S"
+Reseller,SKU:GL-H102-L,227,427,200,BOTH,"Half-Finger Gloves, L"
+Reseller,SKU:GL-H102-M,828,1561,733,BOTH,"Half-Finger Gloves, M"
+Reseller,SKU:GL-H102-S,418,972,554,BOTH,"Half-Finger Gloves, S"
+Reseller,SKU:HB-M243,339,371,32,BOTH,LL Mountain Handlebars
+Reseller,SKU:HB-M763,635,595,-40,BOTH,ML Mountain Handlebars
+Reseller,SKU:HB-M918,207,184,-23,BOTH,HL Mountain Handlebars
+Reseller,SKU:HB-R504,94,79,-15,BOTH,LL Road Handlebars
+Reseller,SKU:HB-R956,246,238,-8,BOTH,HL Road Handlebars
+Reseller,SKU:HB-T721,0,47,47,COMPARISON_ONLY,LL Touring Handlebars
+Reseller,SKU:HB-T928,0,162,162,COMPARISON_ONLY,HL Touring Handlebars
+Reseller,SKU:HL-U509,1355,1779,424,BOTH,"Sport-100 Helmet, Black"
+Reseller,SKU:HL-U509-B,1414,1778,364,BOTH,"Sport-100 Helmet, Blue"
+Reseller,SKU:HL-U509-R,1185,1586,401,BOTH,"Sport-100 Helmet, Red"
+Reseller,SKU:HS-0296,85,0,-85,BASE_ONLY,LL Headset
+Reseller,SKU:HS-2451,572,0,-572,BASE_ONLY,ML Headset
+Reseller,SKU:HS-3479,214,0,-214,BASE_ONLY,HL Headset
+Reseller,SKU:HY-1023-70,0,1652,1652,COMPARISON_ONLY,Hydration Pack - 70 oz.
+Reseller,SKU:LJ-0192-L,1965,2308,343,BOTH,"Long-Sleeve Logo Jersey, L"
+Reseller,SKU:LJ-0192-M,1015,1245,230,BOTH,"Long-Sleeve Logo Jersey, M"
+Reseller,SKU:LJ-0192-X,890,800,-90,BOTH,"Long-Sleeve Logo Jersey, XL"
+Reseller,SKU:LO-C100,887,0,-887,BASE_ONLY,Cable Lock
+Reseller,SKU:PD-M282,0,353,353,COMPARISON_ONLY,LL Mountain Pedal
+Reseller,SKU:PD-M340,0,272,272,COMPARISON_ONLY,ML Mountain Pedal
+Reseller,SKU:PD-M562,0,648,648,COMPARISON_ONLY,HL Mountain Pedal
+Reseller,SKU:PD-R347,0,710,710,COMPARISON_ONLY,LL Road Pedal
+Reseller,SKU:PD-R563,0,549,549,COMPARISON_ONLY,ML Road Pedal
+Reseller,SKU:PD-R853,0,565,565,COMPARISON_ONLY,HL Road Pedal
+Reseller,SKU:PD-T852,0,118,118,COMPARISON_ONLY,Touring Pedal
+Reseller,SKU:PK-7098,0,523,523,COMPARISON_ONLY,Patch Kit/8 Patches
+Reseller,SKU:PU-0452,932,0,-932,BASE_ONLY,Minipump
+Reseller,SKU:RA-H123,0,2364,2364,COMPARISON_ONLY,Hitch Rack - 4-Bike
+Reseller,SKU:RB-9231,0,207,207,COMPARISON_ONLY,Rear Brakes
+Reseller,SKU:RD-2308,0,277,277,COMPARISON_ONLY,Rear Derailleur
+Reseller,SKU:RW-M423,273,0,-273,BASE_ONLY,LL Mountain Rear Wheel
+Reseller,SKU:RW-M762,692,0,-692,BASE_ONLY,ML Mountain Rear Wheel
+Reseller,SKU:RW-M928,706,0,-706,BASE_ONLY,HL Mountain Rear Wheel
+Reseller,SKU:RW-R623,752,0,-752,BASE_ONLY,LL Road Rear Wheel
+Reseller,SKU:RW-R762,54,0,-54,BASE_ONLY,ML Road Rear Wheel
+Reseller,SKU:RW-R820,75,0,-75,BASE_ONLY,HL Road Rear Wheel
+Reseller,SKU:SB-M891-L,498,0,-498,BASE_ONLY,"Men's Bib-Shorts, L"
+Reseller,SKU:SB-M891-M,1323,0,-1323,BASE_ONLY,"Men's Bib-Shorts, M"
+Reseller,SKU:SB-M891-S,688,0,-688,BASE_ONLY,"Men's Bib-Shorts, S"
+Reseller,SKU:SE-M236,0,261,261,COMPARISON_ONLY,LL Mountain Seat/Saddle
+Reseller,SKU:SE-M798,0,423,423,COMPARISON_ONLY,ML Mountain Seat/Saddle
+Reseller,SKU:SE-M940,0,436,436,COMPARISON_ONLY,HL Mountain Seat/Saddle
+Reseller,SKU:SE-R581,0,9,9,COMPARISON_ONLY,LL Road Seat/Saddle
+Reseller,SKU:SE-R995,0,103,103,COMPARISON_ONLY,HL Road Seat/Saddle
+Reseller,SKU:SE-T312,0,74,74,COMPARISON_ONLY,LL Touring Seat/Saddle
+Reseller,SKU:SE-T762,0,67,67,COMPARISON_ONLY,ML Touring Seat/Saddle
+Reseller,SKU:SE-T924,0,349,349,COMPARISON_ONLY,HL Touring Seat/Saddle
+Reseller,SKU:SH-M897-L,362,0,-362,BASE_ONLY,"Men's Sports Shorts, L"
+Reseller,SKU:SH-M897-M,1019,0,-1019,BASE_ONLY,"Men's Sports Shorts, M"
+Reseller,SKU:SH-M897-S,482,0,-482,BASE_ONLY,"Men's Sports Shorts, S"
+Reseller,SKU:SH-W890-L,0,2413,2413,COMPARISON_ONLY,"Women's Mountain Shorts, L"
+Reseller,SKU:SH-W890-M,0,679,679,COMPARISON_ONLY,"Women's Mountain Shorts, M"
+Reseller,SKU:SH-W890-S,0,2551,2551,COMPARISON_ONLY,"Women's Mountain Shorts, S"
+Reseller,SKU:SJ-0194-L,0,1990,1990,COMPARISON_ONLY,"Short-Sleeve Classic Jersey, L"
+Reseller,SKU:SJ-0194-S,0,1243,1243,COMPARISON_ONLY,"Short-Sleeve Classic Jersey, S"
+Reseller,SKU:SJ-0194-X,0,2842,2842,COMPARISON_ONLY,"Short-Sleeve Classic Jersey, XL"
+Reseller,SKU:SO-R809-L,0,1820,1820,COMPARISON_ONLY,"Racing Socks, L"
+Reseller,SKU:SO-R809-M,0,1068,1068,COMPARISON_ONLY,"Racing Socks, M"
+Reseller,SKU:TG-W091-L,1718,0,-1718,BASE_ONLY,"Women's Tights, L"
+Reseller,SKU:TG-W091-M,321,0,-321,BASE_ONLY,"Women's Tights, M"
+Reseller,SKU:TG-W091-S,1692,0,-1692,BASE_ONLY,"Women's Tights, S"
+Reseller,SKU:VE-C304-L,0,12,12,COMPARISON_ONLY,"Classic Vest, L"
+Reseller,SKU:VE-C304-M,0,1688,1688,COMPARISON_ONLY,"Classic Vest, M"
+Reseller,SKU:VE-C304-S,0,3363,3363,COMPARISON_ONLY,"Classic Vest, S"
+Reseller,SKU:WB-H098,0,2113,2113,COMPARISON_ONLY,Water Bottle - 30 oz.

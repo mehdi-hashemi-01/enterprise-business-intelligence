@@ -9,7 +9,7 @@
 ![SQL Server](https://img.shields.io/badge/SQL_Server-Reporting_Model-CC2927?logo=microsoftsqlserver&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power_BI-Planned-F2C811?logo=powerbi&logoColor=black)
 [![Dataset](https://img.shields.io/badge/Dataset-AdventureWorksDW-087E8B)](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure)
-![Status](https://img.shields.io/badge/Analysis-Stage_06_Validated-158A87)
+![Status](https://img.shields.io/badge/Analysis-Stage_07_Validated-158A87)
 
 [Overview](#overview) · [Results](#results) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
@@ -32,6 +32,8 @@ The initial Stage 03 audit passed 338 of 342 checks. The follow-up resolved the 
 The first SQL-based analysis reconciled all 976,065 warehouse records and passed **684 of 684 validation checks**. Across the two channels, 121,253 sales lines represent 31,455 distinct channel-orders and 274,776 units. Resellers account for 78.02% of the units despite only 12.07% of the orders. In the shared reporting window, internet gross margins exceed 40% in every recorded currency group, while reseller margins range from -6.82% to 1.24%.
 
 The monthly and yearly analysis passed **2,853 of 2,853 validation checks**. In matched January–October periods from 2012 to 2013, internet units increased by 1,523.82%, alongside a 556.76% increase in orders and a rise from 1.00 to 2.47 units per order. The reseller channel continued to grow in volume, but recorded USD-key gross margin fell below zero in the same comparison. These changes establish the main business questions for the subsequent product and profitability analysis.
+
+The Stage 07 growth analysis passed **465 of 465 configured checks**. In the matched 2012–2013 internet comparison, the increase in orders accounts for 63.44% of the recorded unit-volume change under midpoint allocation; increased units per order accounts for the remaining 36.56%. The short, uneven calendar history supports exploratory profiles, but not a reliable seasonal forecast. Across observed reseller currency-month groups, 46 have negative gross margins, and 40 of those are already negative before discounts.
 
 ## Results
 
@@ -66,6 +68,10 @@ The monthly and yearly analysis passed **2,853 of 2,853 validation checks**. In 
 | Did the monthly and annual trend queries reconcile? | **2,853 of 2,853** checks passed; all Stage 05 sales activity totals retained. | [Trend summary](reports/tables/06_trend_summary.csv) |
 | What changed in the internet channel during 2013? | In matched January–October periods, units rose **1,523.82%** and orders rose 556.76%. | [Matched-year activity](reports/tables/06_comparable_channel_years.csv) |
 | Did higher reseller sales improve profitability? | In the matched USD-key comparison, recorded sales rose 12.42% while gross margin fell from 4.12% to -1.04%. | [Matched currency comparisons](reports/tables/06_comparable_currency_years.csv) |
+
+| Can the drivers of internet unit growth be separated? | The 2012–2013 matched increase of 39,467 units comprises an estimated accounting contribution of 25,037 units from order count and 14,430 from units per order. | [Growth drivers](reports/tables/07_growth_drivers.csv) |
+| Can recurring seasonality be established? | Only three of 15 series meet the exploratory three-year coverage threshold; structural trend and sparse dates limit interpretation. | [Seasonality readiness](reports/tables/07_seasonality_readiness.csv) |
+| Are reseller losses attributable only to discounts? | No; 40 of 46 negative recorded currency-month margins are already negative before discounts. | [Margin alerts](reports/tables/07_margin_alerts.csv) |
 
 
 ### Source warehouse coverage
@@ -710,6 +716,118 @@ The next analytical priorities are to distinguish changes in product mix from ch
 
 [Stage 06 summary](reports/tables/06_trend_summary.csv) · [Complete validation](reports/tables/06_trend_validation.csv) · [Trend guide](docs/06_sales_trends.md)
 
+### Stage 07 — Growth & Seasonality Analysis
+
+This stage uses the validated Stage 06 monthly exports to examine changes in recorded activity, not just the level of sales. It calculates exact calendar-lag growth rates, trailing means, matched-period growth contributions, descriptive month-of-year profiles and gross margin alerts. The 121,253 lines, 31,455 orders and 274,776 units reconcile with the preceding stage. **All 465 configured validation checks passed.** A separate recalculation of the output growth rates, rolling unit means, normalized year profiles and available driver identities passed 10,297 assertions.
+
+| Measure | Result |
+|:--|--:|
+| Channel-month rows | 76 |
+| Recorded-currency-month rows | 418 |
+| Available channel MoM comparisons | 62 |
+| Available channel YoY comparisons | 43 |
+| Available currency-group MoM comparisons | 243 |
+| Available currency-group YoY comparisons | 148 |
+| Available matched-period driver comparisons | 17 / 26 |
+| Exploratory month-of-year series | 3 / 15 |
+| Level-change candidate windows | 6 |
+| Gross margin alert rows | 49 |
+| Negative gross margin rows | 46 |
+| Configured checks passed | 465 / 465 |
+
+#### Calendar-aware growth and rolling trends
+
+A monthly growth rate is available only when both the current month and the exact preceding calendar month (MoM) or same month one year earlier (YoY) are observed and within their own channel and group date bounds. Percentage growth also requires a positive base. The trailing 3-, 6- and 12-month means require consecutive eligible months; empty months or partial boundary months are not substituted with zero.
+
+![Monthly unit growth](assets/figures/07_monthly_unit_growth.png)
+
+Internet units rise from 324 in November 2012 to 483 in December, 1,662 in January 2013, and 3,453 in February 2013. The January and February MoM increases are 244.10% and 107.76%, respectively. The three-month moving mean rises from 373.33 units in December to 1,866.00 in February and 3,067.33 in March. The pattern indicates a sustained upward change in recorded activity rather than only a single unusually high month.
+
+![Rolling trends and level changes](assets/figures/07_rolling_unit_trends.png)
+
+#### Sustained level-change candidates
+
+The screening rule compares the median of the previous three months with the median of the current and next two months. Every month must be eligible. A candidate is flagged if all three following values are at least twice the preceding median (or at most half for a downward candidate).
+
+| Channel | Metric | Candidate month | Previous 3-month median | Following 3-month median | Ratio |
+|:--|:--|:--|--:|--:|--:|
+| Internet | Units | Jan 2013 | 324 | 3,453 | 10.66× |
+| Internet | Orders | Feb 2013 | 355 | 1,612 | 4.54× |
+| Reseller | Units | Dec 2011 | 2,204 | 8,868 | 4.02× |
+
+These are the strongest flagged upward windows for the displayed series. Six individual candidate rows were produced, five for internet activity and one for reseller units. Adjacent windows can describe the same underlying shift, not six separate events. The rule is a retrospective screen; the timing and cause of the shift require more detailed product and customer analysis.
+
+#### Drivers of unit and sales value growth
+
+Channel unit volume equals distinct orders multiplied by units per order. The midpoint method splits the interaction equally between the two factors, so their signed contributions reconcile to the total observed change. Results use the matched calendar-month pairs from Stage 06; the first pair uses nine months and the second uses January–October.
+
+| Matched year pair | Channel | Unit increase | Order count effect | Units/order effect | Order contribution |
+|:--|:--|--:|--:|--:|--:|
+| 2011 → 2012 | Internet | 915 | 807 | 108 | 88.24% |
+| 2011 → 2012 | Reseller | 32,525 | 9,758 | 22,767 | 30.00% |
+| 2012 → 2013 | Internet | 39,467 | 25,037 | 14,430 | 63.44% |
+| 2012 → 2013 | Reseller | 28,060 | 27,169 | 891 | 96.82% |
+
+![Drivers of matched-period unit growth](assets/figures/07_unit_growth_drivers.png)
+
+The 2013 internet increase is primarily associated with more orders, with a substantial additional contribution from larger baskets. By contrast, the matched reseller unit increase in 2012–2013 is overwhelmingly associated with more orders. The earlier reseller increase (2011–2012) was mostly associated with larger baskets. These allocations describe the observed arithmetic rather than proving causality.
+
+Recorded net sales can similarly be decomposed into sold units and average selling price within a currency key. For the January–October USD-key comparison, the volume and price/mix effects move in opposite directions.
+
+| Channel | Recorded net sales change | Unit volume effect | Average selling price effect |
+|:--|--:|--:|--:|
+| Internet | +4,561,761.17 | +22,006,844.38 | -17,445,083.22 |
+| Reseller | +2,202,501.19 | +3,962,017.52 | -1,759,516.33 |
+
+![USD-key recorded sales value drivers](assets/figures/07_usd_value_drivers.png)
+
+The internet volume contribution greatly exceeds the net recorded sales increase because the average selling price effect offsets much of it. Average selling price is a mix-sensitive measure; these aggregate results do not establish that the same products became cheaper. A product-grain review will be needed to distinguish price changes from the expansion of sales into lower-value items.
+
+#### Exploratory month-of-year profiles
+
+A valid descriptive profile uses only calendar years with all 12 months observed and inside the channel/group bounds. Each month's value is divided by its own year's monthly mean and multiplied by 100. A median profile is reported only when at least three eligible years are available. This is a reporting threshold, not a significance test.
+
+| Series | Eligible years | Readiness |
+|:--|:--|:--|
+| Internet units | 2011, 2012, 2013 | Exploratory only |
+| Internet orders | 2011, 2012, 2013 | Exploratory only |
+| Internet USD-key recorded net sales | 2011, 2012, 2013 | Exploratory only |
+| Reseller units and orders | 2012 | Insufficient years |
+| Other recorded-currency sales series | 0–2 years | Insufficient years |
+
+![Year-normalized monthly unit profiles](assets/figures/07_seasonal_unit_profiles.png)
+
+The internet month-of-year profiles generally show higher relative unit activity toward the end of each year. However, the 2013 level transition and within-year trend remain even after annual normalization. Only one reseller year has 12 eligible months, and its transactions are concentrated on relatively few dates. Neither series establishes reliable recurring seasonality or supports a seasonal demand forecast based on these records alone.
+
+#### Gross margin alerts
+
+The rule flags a negative observed gross margin or a decrease of at least five percentage points in an eligible MoM or YoY comparison. There are 49 alerted currency-month rows, all from Reseller. Of these, 46 have negative gross margins; 36 of the negative rows occur in 2013.
+
+| Recorded currency key | Negative-margin month rows |
+|:--|--:|
+| AUD | 11 |
+| CAD | 5 |
+| EUR | 12 |
+| GBP | 10 |
+| USD | 8 |
+| **Total** | **46** |
+
+![Reseller monthly gross margins by recorded currency key](assets/figures/07_reseller_monthly_margin.png)
+
+For 40 of the 46 negative-margin observations, product cost already exceeds extended amount before recorded discounts; six are nonnegative before discounts. Seven negative rows are ineligible because of group or channel boundary coverage, but their observed losses remain visible. November 2011 has particularly severe losses in the CAD-key (-72.70%) and USD-key (-57.76%) groups. These findings prioritize transaction-level product cost, selling price, discounts and concentration analysis rather than treating discounts or currency conversion as a proven sole explanation.
+
+The combination of sustained internet activity growth, sharply lower average selling prices and persistent reseller margin pressure defines the business questions for product and category performance analysis.
+
+[Stage 07 summary](reports/tables/07_growth_summary.csv) · [Growth validation](reports/tables/07_growth_validation.csv) · [Methodology](docs/07_growth_seasonality.md)
+
+### Stage 08 — Product & Category Performance Analysis
+
+The sales trends point to a change in the products being sold, but the aggregated data cannot distinguish a shift in the product mix from lower recorded prices for the same products. This stage examines the underlying sales lines and groups product versions by their recorded business SKU. It keeps category attributes at the recorded product-version level and retains unclassified products.
+
+The comparison uses January–October 2012 and 2013, with the same eligible currency groups as Stage 06 for monetary measures. Unit counts can be compared across currency keys. The analysis separates continuing-product mix, within-SKU price, entry and exit contributions to average selling price, and identifies reseller SKUs with negative gross profit. Sales-based Pareto and ABC classes are calculated within a channel, currency group and reporting scope.
+
+The scripts are prepared and tested on synthetic data. Results from the actual warehouse are pending; no product rankings or Stage 08 business findings have been added yet. See the [product performance guide](docs/08_product_performance.md) for formulas, population definitions and output files.
+
 ## Business questions
 
 | Reporting area | Question |
@@ -745,7 +863,7 @@ The next analytical priorities are to distinguish changes in product mix from ch
 | Repeated employee-quarter quota grains affect 20 records. | Clarify retained quota versions or additive targets before reporting attainment. |
 | Negative units balance affects 0.43% of inventory records. | Flag and interpret the records instead of discarding them or assigning a zero balance. |
 
-The first six stages establish validated sales activity and gross profitability measures by channel and recorded currency key. They do not yet establish a consolidated currency total, budget variance, target attainment or stockout events.
+The first seven stages establish validated sales activity and gross profitability measures by channel and recorded currency key. They do not yet establish a consolidated currency total, budget variance, target attainment or stockout events.
 
 ## Definitions and limitations
 
@@ -820,7 +938,12 @@ The fact tables keep their own grain and share compatible dimensions. Relationsh
 | `scripts/05_plot_kpi_results.py` | Business KPI and coverage visualization | Validated Stage 05 CSV reports | Four PNG figures |
 | `scripts/06_analyze_sales_trends.py` | Monthly and yearly SQL aggregation, matched periods, coverage and reconciliation | Stage 05 baseline reports and read-only SQL queries | Eight trend CSV reports |
 | `scripts/06_plot_sales_trends.py` | Time-series, annual volume and coverage visualization | Validated Stage 06 reports | Five PNG figures |
+| `scripts/07_analyze_growth_seasonality.py` | MoM/YoY, rolling trends, growth drivers, seasonality readiness and margin alerts | Validated Stage 06 CSV reports | Nine analytical CSV reports |
+| `scripts/07_plot_growth_seasonality.py` | Growth, trend, seasonal-profile, decomposition and margin visualizations | Validated Stage 07 CSV reports | Six PNG figures |
 
+| `sql/08_product_sales.sql` | Read-only sales-line extraction, surrogate-key joins and exact amount scaling | Deployed SQL warehouse | Product-enriched sales lines |
+| `scripts/08_analyze_product_performance.py` | Product grouping, SKU matching, category KPIs, Pareto, ASP decomposition and reconciliation | SQL query and validated Stage 05–07 reports | Twelve CSV reports |
+| `scripts/08_plot_product_performance.py` | Product growth, loss analysis and concentration visualization | Validated Stage 08 reports | Five PNG figures |
 
 ### Stage 01 — Data understanding output files
 
@@ -956,6 +1079,31 @@ The nine read-only queries are in `sql/05_*.sql`. The [KPI guide](docs/05_busine
 | [06_yearly_channel_activity.png](assets/figures/06_yearly_channel_activity.png) | Annual units and observed-month counts |
 | [06_matched_year_unit_change.png](assets/figures/06_matched_year_unit_change.png) | Unit change within matched calendar periods |
 
+### Stage 07 — Analytical output files
+
+| Output | Contents |
+|:--|:--|
+| [07_monthly_channel_growth.csv](reports/tables/07_monthly_channel_growth.csv) | Calendar-aware growth and rolling channel activity |
+| [07_monthly_currency_growth.csv](reports/tables/07_monthly_currency_growth.csv) | Recorded currency growth, rolling metrics and margin changes |
+| [07_growth_drivers.csv](reports/tables/07_growth_drivers.csv) | Matched-period midpoint growth contributions |
+| [07_seasonality_profile.csv](reports/tables/07_seasonality_profile.csv) | Year-normalized indices and exploratory median profiles |
+| [07_seasonality_readiness.csv](reports/tables/07_seasonality_readiness.csv) | Eligible calendar years and seasonality flags |
+| [07_structural_change_candidates.csv](reports/tables/07_structural_change_candidates.csv) | Level-change screening windows and candidate flags |
+| [07_margin_alerts.csv](reports/tables/07_margin_alerts.csv) | Negative margin and margin-drop alerts |
+| [07_growth_summary.csv](reports/tables/07_growth_summary.csv) | Analysis scope and validation status |
+| [07_growth_validation.csv](reports/tables/07_growth_validation.csv) | 465 configured validation checks |
+
+### Stage 07 — Figures
+
+| Figure | Purpose |
+|:--|:--|
+| [07_monthly_unit_growth.png](assets/figures/07_monthly_unit_growth.png) | Calendar MoM and YoY unit growth |
+| [07_rolling_unit_trends.png](assets/figures/07_rolling_unit_trends.png) | Rolling unit activity and strongest upward candidates |
+| [07_seasonal_unit_profiles.png](assets/figures/07_seasonal_unit_profiles.png) | Year-normalized monthly unit profiles |
+| [07_unit_growth_drivers.png](assets/figures/07_unit_growth_drivers.png) | Order count and basket-size contribution |
+| [07_usd_value_drivers.png](assets/figures/07_usd_value_drivers.png) | Unit-volume and average selling price contribution |
+| [07_reseller_monthly_margin.png](assets/figures/07_reseller_monthly_margin.png) | Currency-month reseller gross margin heatmap |
+
 ### Implementation status
 
 | Stage | Activity | Status |
@@ -966,8 +1114,9 @@ The nine read-only queries are in `sql/05_*.sql`. The [KPI guide](docs/05_busine
 | 04 | Dimensional model and SQL Server integration | Complete; actual load reports reconciled |
 | 05 | SQL analytics and business KPI development | Complete; 684 / 684 validations passed |
 | 06 | Monthly & yearly sales trends | Complete; 2,853 / 2,853 validations passed |
-| 07 | Growth and seasonality analysis | Planned |
-| 08–13 | Sales KPIs, trends, product, customer and channel analysis | Planned |
+| 07 | Growth and seasonality analysis | Complete; 465 / 465 configured validations passed |
+| 08 | Product & category performance analysis | Implementation ready; warehouse execution pending |
+| 09–13 | Profitability, customer and channel analysis | Planned |
 | 14–17 | Sales targets, financial performance, inventory and KPI validation | Planned |
 | 18–20 | Power BI semantic model, management dashboards and business report | Planned |
 
@@ -1007,9 +1156,17 @@ After Stage 04 has committed successfully, run `scripts/05_develop_business_kpis
 
 Run `scripts/06_analyze_sales_trends.py` with the same SQL Server configuration as Stage 05. The default `localhost` targets the local default instance; change the setting to your successful server name if needed. Review `06_trend_summary.csv` and `06_trend_validation.csv` before rendering the figures. Stage 06 reads but does not modify the warehouse. See [Stage 06 trend guide](docs/06_sales_trends.md).
 
-### 9. Generate the figures
+### 9. Analyze growth and seasonality
 
-Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.py` and `scripts/03_plot_quality_results.py` in PyCharm after their respective CSV reports are available. Each exports three PNG figures to `assets/figures/`; `scripts/04_plot_dimensional_model.py` exports the design matrix and does not require the original data or a SQL Server connection. Run `scripts/05_plot_kpi_results.py` after the successful KPI execution to generate four additional result figures. After Stage 06 passes, run `scripts/06_plot_sales_trends.py` to generate five additional trend figures.
+Run `scripts/07_analyze_growth_seasonality.py` directly in PyCharm after the successful Stage 06 execution. It uses the exported CSVs only, with no SQL Server connection or warehouse changes. Review `07_growth_summary.csv` and `07_growth_validation.csv`. See the [growth and seasonality guide](docs/07_growth_seasonality.md).
+
+### 10. Analyze product and category performance
+
+Run `scripts/08_analyze_product_performance.py` using the working SQL Server settings from Stage 06. The script reads individual sales lines without modifying the warehouse, reconciles the results against earlier reports and exports twelve tables. Run `scripts/08_plot_product_performance.py` only after a successful validation. See [Stage 08 methodology](docs/08_product_performance.md).
+
+### 11. Generate the figures
+
+Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.py` and `scripts/03_plot_quality_results.py` in PyCharm after their respective CSV reports are available. Each exports three PNG figures to `assets/figures/`; `scripts/04_plot_dimensional_model.py` exports the design matrix and does not require the original data or a SQL Server connection. Run `scripts/05_plot_kpi_results.py` after the successful KPI execution to generate four additional result figures. After Stage 06 passes, run `scripts/06_plot_sales_trends.py` to generate five additional trend figures. Run `scripts/07_plot_growth_seasonality.py` after Stage 07 passes to generate six more growth and seasonality figures. After Stage 08 passes, run `scripts/08_plot_product_performance.py` to generate five additional product figures.
 
 ## Repository structure
 
@@ -1020,7 +1177,7 @@ Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.p
 | `scripts/` | Numbered Python inspection, preparation and plotting scripts |
 | `sql/` | SQL Server warehouse DDL, relationships, indexes, reporting views, KPI queries and reconciliation |
 | `reports/tables/` | Exported CSV summaries and analysis reports |
-| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures and future dashboard screenshots |
+| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures and future dashboard screenshots |
 | `docs/` | KPI definitions and data-model documentation |
 | `powerbi/` | Semantic model, DAX measures and dashboard files |
 

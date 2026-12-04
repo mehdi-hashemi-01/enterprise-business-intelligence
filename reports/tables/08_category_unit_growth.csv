@@ -1,0 +1,8 @@
+﻿sales_channel,category,units_sold_base,units_sold_comparison,units_sold_change,observation_status
+Internet,Accessories,0,27632,27632,COMPARISON_ONLY
+Internet,Bikes,2590,7496,4906,BOTH
+Internet,Clothing,0,6929,6929,COMPARISON_ONLY
+Reseller,Accessories,5773,13741,7968,BOTH
+Reseller,Bikes,23559,28490,4931,BOTH
+Reseller,Clothing,20366,29337,8971,BOTH
+Reseller,Components,15636,21826,6190,BOTH

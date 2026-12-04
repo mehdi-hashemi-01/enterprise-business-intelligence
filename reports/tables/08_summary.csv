@@ -1,0 +1,2 @@
+﻿sales_lines,units_sold,channel_orders,sold_product_versions,sold_skus,common_start,common_end,base_year,comparison_year,matched_months,eligible_currency_groups,validation_checks,failed_checks,validation_status,currency_conversion
+121253,274776,31455,350,266,2010-12-29,2013-11-29,2012,2013,01;02;03;04;05;06;07;08;09;10,7,3234,0,PASS,NOT_APPLIED
