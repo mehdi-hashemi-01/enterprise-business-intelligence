@@ -1,0 +1,131 @@
+group,check,expected,actual,status
+,required field nulls,0,0,PASS
+,duplicate line keys,0,0,PASS
+,both expected channels present,True,True,PASS
+,nonpositive units,0,0,PASS
+,conflicting order metadata,0,0,PASS
+,conflicting currency labels,0,0,PASS
+Stage 10 buyer,duplicate actual keys,0,0,PASS
+Stage 10 buyer,duplicate baseline keys,0,0,PASS
+Stage 10 buyer,key coverage,0,0,PASS
+Stage 10 buyer,sales_lines mismatches,0,0,PASS
+Stage 10 buyer,order_count mismatches,0,0,PASS
+Stage 10 buyer,units_sold mismatches,0,0,PASS
+Stage 10 buyer,first_order_date mismatches,0,0,PASS
+Stage 10 buyer,last_order_date mismatches,0,0,PASS
+Stage 10 buyer,recorded_currency_count mismatches,0,0,PASS
+Stage 10 buyer/currency,duplicate actual keys,0,0,PASS
+Stage 10 buyer/currency,duplicate baseline keys,0,0,PASS
+Stage 10 buyer/currency,key coverage,0,0,PASS
+Stage 10 buyer/currency,sales_lines mismatches,0,0,PASS
+Stage 10 buyer/currency,order_count mismatches,0,0,PASS
+Stage 10 buyer/currency,units_sold mismatches,0,0,PASS
+Stage 10 buyer/currency,first_order_date mismatches,0,0,PASS
+Stage 10 buyer/currency,last_order_date mismatches,0,0,PASS
+,Stage 10 sales_lines,121253,121253,PASS
+,Stage 10 channel_orders,31455,31455,PASS
+,Stage 10 units_sold,274776,274776,PASS
+,Stage 10 buyer_currency_groups,19521,19521,PASS
+,Stage 10 currency_channel_groups,11,11,PASS
+,Stage 10 observed_internet_buyers,18484,18484,PASS
+,Stage 10 observed_resellers,635,635,PASS
+,Stage 10 reference date,2014-01-29,2014-01-29,PASS
+,cohort population total,19119,19119,PASS
+,second orders agree with repeat flags,7470,7470,PASS
+,negative time to second,0,0,PASS
+,negative cohort ages,0,0,PASS
+,duplicate cohort cells,0,0,PASS
+,cohort cell count,845,845,PASS
+,eligible M0 equals cohort,0,0,PASS
+,retention numerator exceeds denominator,0,0,PASS
+,ineligible retention values,0,0,PASS
+,eligible retention missing,0,0,PASS
+,cohort rates out of range,0,0,PASS
+,monthly active partition,0,0,PASS
+,monthly acquisitions,19119,19119,PASS
+,monthly order totals,31455,31455,PASS
+,calendar order totals,31455,31455,PASS
+,all buyer-month activity,30743,30743,PASS
+,reactivation event totals,9352,9352,PASS
+,reactivation gap threshold,0,0,PASS
+,reactivation gap eligibility,0,0,PASS
+,repeat window population partition,0,0,PASS
+,repeat window outcome partition,0,0,PASS
+,repeat window rates missing for eligible,0,0,PASS
+,repeat window rates present without eligible,0,0,PASS
+Internet,30d observed_buyers rollup,18484,18484,PASS
+Internet,30d eligible_buyers rollup,17925,17925,PASS
+Internet,30d repeat_buyers rollup,366,366,PASS
+Internet,30d no_repeat_within_window rollup,17559,17559,PASS
+Internet,30d repeat numerator,366,366,PASS
+Internet,30d denominator,17925,17925,PASS
+Internet,60d observed_buyers rollup,18484,18484,PASS
+Internet,60d eligible_buyers rollup,16788,16788,PASS
+Internet,60d repeat_buyers rollup,630,630,PASS
+Internet,60d no_repeat_within_window rollup,16158,16158,PASS
+Internet,60d repeat numerator,630,630,PASS
+Internet,60d denominator,16788,16788,PASS
+Internet,90d observed_buyers rollup,18484,18484,PASS
+Internet,90d eligible_buyers rollup,15654,15654,PASS
+Internet,90d repeat_buyers rollup,891,891,PASS
+Internet,90d no_repeat_within_window rollup,14763,14763,PASS
+Internet,90d repeat numerator,891,891,PASS
+Internet,90d denominator,15654,15654,PASS
+Internet,180d observed_buyers rollup,18484,18484,PASS
+Internet,180d eligible_buyers rollup,12489,12489,PASS
+Internet,180d repeat_buyers rollup,1342,1342,PASS
+Internet,180d no_repeat_within_window rollup,11147,11147,PASS
+Internet,180d repeat numerator,1342,1342,PASS
+Internet,180d denominator,12489,12489,PASS
+Internet,365d observed_buyers rollup,18484,18484,PASS
+Internet,365d eligible_buyers rollup,5657,5657,PASS
+Internet,365d repeat_buyers rollup,1480,1480,PASS
+Internet,365d no_repeat_within_window rollup,4177,4177,PASS
+Internet,365d repeat numerator,1480,1480,PASS
+Internet,365d denominator,5657,5657,PASS
+Internet,30/60d eligibility nesting,0,0,PASS
+Internet,30/60d repeat outcome monotonicity on shared buyers,0,0,PASS
+Internet,60/90d eligibility nesting,0,0,PASS
+Internet,60/90d repeat outcome monotonicity on shared buyers,0,0,PASS
+Internet,90/180d eligibility nesting,0,0,PASS
+Internet,90/180d repeat outcome monotonicity on shared buyers,0,0,PASS
+Internet,180/365d eligibility nesting,0,0,PASS
+Internet,180/365d repeat outcome monotonicity on shared buyers,0,0,PASS
+Reseller,30d observed_buyers rollup,635,635,PASS
+Reseller,30d eligible_buyers rollup,506,506,PASS
+Reseller,30d repeat_buyers rollup,5,5,PASS
+Reseller,30d no_repeat_within_window rollup,501,501,PASS
+Reseller,30d repeat numerator,5,5,PASS
+Reseller,30d denominator,506,506,PASS
+Reseller,60d observed_buyers rollup,635,635,PASS
+Reseller,60d eligible_buyers rollup,429,429,PASS
+Reseller,60d repeat_buyers rollup,5,5,PASS
+Reseller,60d no_repeat_within_window rollup,424,424,PASS
+Reseller,60d repeat numerator,5,5,PASS
+Reseller,60d denominator,429,429,PASS
+Reseller,90d observed_buyers rollup,635,635,PASS
+Reseller,90d eligible_buyers rollup,429,429,PASS
+Reseller,90d repeat_buyers rollup,14,14,PASS
+Reseller,90d no_repeat_within_window rollup,415,415,PASS
+Reseller,90d repeat numerator,14,14,PASS
+Reseller,90d denominator,429,429,PASS
+Reseller,180d observed_buyers rollup,635,635,PASS
+Reseller,180d eligible_buyers rollup,427,427,PASS
+Reseller,180d repeat_buyers rollup,376,376,PASS
+Reseller,180d no_repeat_within_window rollup,51,51,PASS
+Reseller,180d repeat numerator,376,376,PASS
+Reseller,180d denominator,427,427,PASS
+Reseller,365d observed_buyers rollup,635,635,PASS
+Reseller,365d eligible_buyers rollup,225,225,PASS
+Reseller,365d repeat_buyers rollup,211,211,PASS
+Reseller,365d no_repeat_within_window rollup,14,14,PASS
+Reseller,365d repeat numerator,211,211,PASS
+Reseller,365d denominator,225,225,PASS
+Reseller,30/60d eligibility nesting,0,0,PASS
+Reseller,30/60d repeat outcome monotonicity on shared buyers,0,0,PASS
+Reseller,60/90d eligibility nesting,0,0,PASS
+Reseller,60/90d repeat outcome monotonicity on shared buyers,0,0,PASS
+Reseller,90/180d eligibility nesting,0,0,PASS
+Reseller,90/180d repeat outcome monotonicity on shared buyers,0,0,PASS
+Reseller,180/365d eligibility nesting,0,0,PASS
+Reseller,180/365d repeat outcome monotonicity on shared buyers,0,0,PASS

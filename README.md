@@ -9,7 +9,7 @@
 ![SQL Server](https://img.shields.io/badge/SQL_Server-Reporting_Model-CC2927?logo=microsoftsqlserver&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power_BI-Planned-F2C811?logo=powerbi&logoColor=black)
 [![Dataset](https://img.shields.io/badge/Dataset-AdventureWorksDW-087E8B)](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure)
-![Status](https://img.shields.io/badge/Analysis-Stage_10_Validated-158A87)
+![Status](https://img.shields.io/badge/Analysis-Stage_11_Validated-158A87)
 
 [Overview](#overview) · [Results](#results) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
@@ -40,6 +40,8 @@ Stage 08 reconciled **121,253 sales lines, 274,776 units and 31,455 channel-orde
 Stage 09 uses the actual Stage 08 reports to investigate gross profitability within matched January–October 2012 and 2013 periods. All 180 configured checks passed. In the eligible USD-key reseller group, 68 of 166 observed SKU groups had negative gross profit; 36 sales class A loss-makers accounted for 86.26% of their combined losses. Removing recorded discounts from these products alone leaves the channel group with a gross loss of 83,844.94. A fixed-volume sensitivity scenario combining a 5% increase in net price and a 5% reduction in product cost produces a 5.32% gross margin, with 21 SKU groups still loss-making. These are illustrative accounting scenarios, not forecasts.
 
 Stage 10 passed **383 of 383 validation checks**, covering 18,484 internet customers, 635 resellers and 19,521 scored buyer/currency profiles. Repeat purchase rates are 37.14% and 95.28%, respectively, across observed channel history. In the USD-key group, 857 internet At Risk buyers account for 22.33% of recorded gross profit, while the reseller High Value segment generates a gross loss of 380,879.24 despite representing 20.89% of recorded net sales. Scores are relative to channel and recorded currency; neither currency conversion nor churn prediction is applied.
+
+Stage 11 passed **130 of 130 configured checks**, reconciling 19,119 observed channel-buyers and 31,455 orders to Stage 10. The 65 first-observed acquisition cohorts contain 632 eligible monthly retention cells. Reseller repeat purchasing is strongly concentrated around a 91–92-day interval: 88.06% of buyers with an eligible 180-day window placed a second order, compared with 10.75% of internet buyers. Internet first-observed acquisition increased from 3,225 in 2012 to 12,523 in 2013. Different purchase cadences and observation windows make a common churn threshold inappropriate.
 
 ## Results
 
@@ -85,6 +87,10 @@ Stage 10 passed **383 of 383 validation checks**, covering 18,484 internet custo
 | How does repeat purchase behavior differ? | **37.14%** of internet customers and **95.28%** of resellers placed more than one observed order. | [Buyer coverage](reports/tables/10_buyer_coverage.csv) |
 | Which customer segments deserve further investigation? | USD-key internet At Risk buyers contribute 22.33% of gross profit; reseller High Value buyers contribute 20.89% of net sales but lose 380,879.24 in recorded gross profit. | [Segment summary](reports/tables/10_segment_summary.csv) |
 | How concentrated are recorded sales? | Approximately the top 20% of USD-key buyers account for 69.78% of internet sales and 65.38% of reseller sales. | [Buyer concentration](reports/tables/10_customer_concentration.csv) |
+| Did the longitudinal buyer analysis reconcile? | **130 of 130** configured checks passed; 65 cohorts and 632 eligible retention cells. | [Retention summary](reports/tables/11_summary.csv) |
+| How quickly do buyers make a second purchase? | Among observed repeaters, median elapsed time is **369 days** for internet buyers and **92 days** for resellers. | [Lifecycle summary](reports/tables/11_lifecycle_summary.csv) |
+| How different are eligible 180-day repeat rates? | **10.75%** Internet versus **88.06%** Reseller; different purchase cadences and eligible populations. | [Repeat windows](reports/tables/11_repeat_windows.csv) |
+| Can absence of purchase be treated as churn? | No; 1,955 of the 2,216 internet buyers first observed in 2011 eventually repeat despite no recorded activity during M1–M12. | [Cohort retention](reports/tables/11_cohort_retention.csv) · [Buyer lifecycle](reports/tables/11_buyer_lifecycle.csv) |
 
 ### Source warehouse coverage
 
@@ -1108,9 +1114,105 @@ The age range 35–44 represents 41.97% of USD-key internet Champions, 41.47% of
 | High Value reseller profiles include major gross losses. | Review product mix, prices, discounts and recorded costs by account. |
 | Tied frequencies and old currency groups limit RFM discrimination. | Retain actual order counts and recency days alongside scores; avoid treating ranks as absolute activity. |
 
-Stage 11 will extend buyer-level analysis to cohort retention and repeat-purchase behavior, distinguishing genuine observation windows from right-censored follow-up. No churn probability or customer lifetime value is inferred from this RFM analysis.
+Stage 11 extends buyer-level analysis to cohort retention and repeat-purchase behavior, distinguishing eligible observation windows from right-censored follow-up. No churn probability or customer lifetime value is inferred from this RFM analysis.
 
 [Buyer coverage](reports/tables/10_buyer_coverage.csv) · [Segment summary](reports/tables/10_segment_summary.csv) · [RFM readiness](reports/tables/10_rfm_readiness.csv) · [Concentration](reports/tables/10_customer_concentration.csv) · [Validation](reports/tables/10_validation.csv) · [Methodology](docs/10_customer_segmentation.md)
+
+### Stage 11 — Customer retention and cohort analysis
+
+This stage extends Stage 10 from static RFM segmentation to longitudinal buyer behavior. Acquisition cohorts are defined by the month of the first **observed** order, separately by Internet and Reseller. Monetary amounts and currency conversions are not used; the same channel-buyer is counted once across recorded currencies.
+
+The actual local execution passed **130 of 130 configured checks** and reconciled 121,253 lines, 31,455 distinct channel-orders, 274,776 units, 19,119 observed buyers and 19,521 buyer/currency profiles. Of 845 cohort-age cells (65 cohorts × 13 ages), 632 are eligible for published retention rates. The historical global reference date is 2014-01-29.
+
+| Observed lifecycle measure | Internet | Reseller |
+|:--|--:|--:|
+| Channel-buyers | 18,484 | 635 |
+| Distinct orders | 27,659 | 3,796 |
+| First-observed acquisition cohorts | 38 | 27 |
+| Buyers with multiple recorded orders | 6,865 | 605 |
+| One-order buyers | 11,619 | 30 |
+| Historical observed repeat rate | 37.14% | 95.28% |
+| Median days to second order (conditional on repeat) | 369 | 92 |
+| Eligible cohort-age cells | 390 | 242 |
+| Last observed order date | 2014-01-28 | 2013-11-29 |
+
+#### Monthly cohort retention
+
+The cohort rate equals distinct active buyers at age M divided by the original first-observed cohort size. M0 is 100% by definition for eligible acquisition months. Rates are withheld for partial acquisition/target months, unobserved follow-up months, intervals crossing gaps and targets beyond available history. Gray cells represent unavailable rates rather than zero activity.
+
+![Internet monthly cohort retention](assets/figures/11_internet_cohort_retention.png)
+
+![Reseller monthly cohort retention](assets/figures/11_reseller_cohort_retention.png)
+
+| Cohort age | Internet active / eligible | Internet rate | Reseller active / eligible | Reseller rate |
+|:--|--:|--:|--:|--:|
+| M1 | 337 / 16,822 | 2.00% | 0 / 429 | 0.00% |
+| M3 | 350 / 14,555 | 2.40% | 377 / 428 | 88.08% |
+| M6 | 323 / 11,400 | 2.83% | 359 / 425 | 84.47% |
+| M9 | 264 / 8,017 | 3.29% | 278 / 332 | 83.73% |
+| M12 | 418 / 5,441 | 7.68% | 155 / 223 | 69.51% |
+
+![Observed cohort retention and eligible buyers](assets/figures/11_cohort_age_retention.png)
+
+Reseller activity is concentrated at M3, M6, M9 and M12. This is consistent with periodic ordering, not a repeated loss and recovery of the entire customer base. The pooled rate weights by eligible cohort size; the cohort composition and denominators change by age. It is not a fixed-population survival curve.
+
+#### Fixed-window second-purchase rates
+
+| Follow-up horizon | Internet repeats / eligible | Internet rate | Reseller repeats / eligible | Reseller rate |
+|:--|--:|--:|--:|--:|
+| 30 days | 366 / 17,925 | 2.04% | 5 / 506 | 0.99% |
+| 60 days | 630 / 16,788 | 3.75% | 5 / 429 | 1.17% |
+| 90 days | 891 / 15,654 | 5.69% | 14 / 429 | 3.26% |
+| 180 days | 1,342 / 12,489 | 10.75% | 376 / 427 | 88.06% |
+| 365 days | 1,480 / 5,657 | 26.16% | 211 / 225 | 93.78% |
+
+![Observed repeat purchase within fixed windows](assets/figures/11_fixed_window_repeat.png)
+
+Eligibility requires an in-bounds first-observed acquisition month, enough recorded follow-up time and no unobserved calendar months in the interval. A buyer with insufficient observation is excluded regardless of the known repeat outcome. Horizon-specific denominators differ, so these rates are not a single cumulative time-to-event curve.
+
+![Observed time to second distinct order](assets/figures/11_time_to_second_order.png)
+
+Among the 605 observed repeat resellers, 537 (88.76%) place the second distinct order exactly 91 or 92 days after the first. Among the 6,865 internet repeaters, 3,472 (50.58%) make their second observed purchase more than 365 days later. These distributions are conditional on finding an observed second order and do not estimate the timing of purchases for all buyers.
+
+#### First-observed and returning buyer activity
+
+![Monthly first-observed and returning buyers](assets/figures/11_monthly_buyer_activity.png)
+
+Internet first-observed buyers rise from 2,216 in 2011 and 3,225 in 2012 to 12,523 in 2013 (+288.31% versus 2012). February 2013 alone has 1,087 first-observed buyers, compared with 325 in January. December 2013 has 1,142 first-observed and 991 returning buyers, with returning buyers representing 46.46% of that month's 2,133 active buyers.
+
+All 2,216 buyers in 2011 internet acquisition cohorts have no recorded repurchase activity in M1–M12. However, 1,955 of them (88.22%) eventually place another observed order. The first recorded internet second order occurs on 2012-12-28. This unusual change in behavior during late 2012 and 2013 is consistent with the activity level change identified in Stages 06–08, but the cause is not established by this sample. First-observed buyers need not be first-ever customers.
+
+#### Reactivation and inactivity
+
+| Indicator | Internet | Reseller |
+|:--|--:|--:|
+| Buyers with ≥1 qualifying return after a gap of ≥90 days | 6,072 (32.85%) | 577 (90.87%) |
+| Qualifying reactivation events | 6,772 | 2,580 |
+| Buyers with ≥90 days since last order at channel end | 13,604 (73.60%) | 187 (29.45%) |
+| Buyers with ≥180 days since last order at channel end | 8,637 (46.73%) | 169 (26.61%) |
+
+![Observed reactivation and inactivity indicators](assets/figures/11_reactivation_inactivity.png)
+
+Reactivation refers to an observed order after an eligible gap, not the result of a campaign. Reseller reactivation can reflect its ordinary ordering cadence. Inactivity is calculated at each channel's historical end date, not today. These indicators do not establish true churn.
+
+#### Observation coverage and validation
+
+The Internet calendar contains 36 observed in-bounds months and two partial boundaries. Reseller has 31 observed in-bounds months, two partial boundaries and three unobserved interior months (February, April and June 2011); its observed months contain only one or two distinct order dates each. Calendar observation is not proof of complete reporting. Across the two channels, 632 of 845 cohort cells qualify; unavailable cells are preserved separately.
+
+A separate review of the exported CSVs reconciles Stage 10 buyer counts and per-buyer order measures, and Stage 06 monthly order counts, observation status and observed ordering days. It recalculates all 95,595 buyer/horizon eligibility statuses and repeat flags, checks 335 aggregated repeat-window rows, all 845 cohort cells for denominator, status and retention arithmetic (plus known-date lower bounds), 26 pooled age summaries and lifecycle rollups. The review does not rerun SQL Server or reconstruct every intermediate transaction date from buyer summaries.
+
+#### Business implications
+
+| Observation | Follow-up |
+|:--|:--|
+| Internet second purchase is infrequent in the first 90 days. | Test repeat-purchase initiatives with eligible acquisition cohorts and track subsequent purchases over longer horizons. |
+| Reseller ordering is concentrated around quarterly intervals. | Establish expected-order cadence by account before flagging inactivity; monitor missed expected orders rather than applying a universal 90-day churn rule. |
+| 2013 internet acquisition and returning activity change sharply. | Investigate cohort mix, product mix and source-history coverage before attributing growth to a particular intervention. |
+| RFM High Value reseller profiles include gross losses. | Combine lifecycle and profitability context when prioritizing account follow-up. |
+
+No predictive churn model, survival estimate, consolidated currency amount or customer lifetime value is inferred.
+
+[Cohort retention](reports/tables/11_cohort_retention.csv) · [Pooled retention](reports/tables/11_cohort_age_summary.csv) · [Repeat windows](reports/tables/11_repeat_windows.csv) · [Lifecycle summary](reports/tables/11_lifecycle_summary.csv) · [Validation](reports/tables/11_validation.csv) · [Methodology](docs/11_customer_retention.md)
 
 ## Business questions
 
@@ -1147,7 +1249,7 @@ Stage 11 will extend buyer-level analysis to cohort retention and repeat-purchas
 | Repeated employee-quarter quota grains affect 20 records. | Clarify retained quota versions or additive targets before reporting attainment. |
 | Negative units balance affects 0.43% of inventory records. | Flag and interpret the records instead of discarding them or assigning a zero balance. |
 
-The first ten stages establish validated sales activity, gross profitability and buyer-level segmentation by channel and recorded currency key. They do not yet establish a consolidated currency total, budget variance, target attainment or stockout events.
+The first eleven stages establish validated sales activity, gross profitability, buyer-level segmentation and observed customer lifecycle measures. They do not yet establish a consolidated currency total, budget variance, target attainment or stockout events.
 
 ## Definitions and limitations
 
@@ -1165,6 +1267,7 @@ The first ten stages establish validated sales activity, gross profitability and
 - **Historical coverage:** stage 02 reports valid minimum and maximum dates, but not continuous daily or monthly coverage. Different fact grains, unequal end dates, incomplete boundary years and missing periods must be accounted for before comparing performance.
 - **Audit scope:** all 39 configured relationships passed, but they are reporting-model assumptions rather than a complete inventory of source SQL constraints. The product profile discrepancy is resolved. The reversed source date intervals remain a configured FAIL and the quota and inventory findings remain REVIEW. The technical load and KPI pass do not change the business-quality status. A pass rate counts configured checks, not clean records.
 - **Buyer segmentation:** RFM is relative to each channel/currency population. Repeat purchase rates describe observed history, not cohort retention; relative At Risk and Inactive labels are not verified churn. Buyer-level monetary value is not customer lifetime value. Buyers with multiple recorded keys are counted once per channel for non-monetary behavior, and scored separately by key.
+- **Retention:** cohort acquisition means the first observed purchase, not necessarily a customer’s first lifetime purchase. Monthly and fixed-day rates are restricted to eligible observation windows, and denominators may change with follow-up age. Missing months and censored windows are not zero activity. Historical inactivity and reactivation indicators do not establish churn.
 - **Sample data:** AdventureWorks is a fictional business. This project demonstrates a reporting and analysis workflow rather than making claims about a real company's performance.
 
 ## Dataset
@@ -1234,6 +1337,9 @@ The fact tables keep their own grain and share compatible dimensions. Relationsh
 | `sql/10_customer_sales.sql` and `sql/10_buyer_dimensions.sql` | Read-only extraction, order and buyer grain | Deployed SQL warehouse | Sales lines and buyer master attributes |
 | `scripts/10_analyze_customer_segmentation.py` | RFM scoring, segmentation, buyer economics, concentration and reconciliation | SQL queries and Stage 05 reports | Ten CSV reports |
 | `scripts/10_plot_customer_segmentation.py` | Buyer segments, score matrix, concentration and demographic profiles | Validated Stage 10 reports | Six PNG figures |
+| `sql/11_customer_orders.sql` | Read-only sales-line extraction for activity analysis | Deployed SQL warehouse | Order lines and buyer keys |
+| `scripts/11_analyze_customer_retention.py` | Cohorts, fixed-day repeat purchase, lifecycle and reconciliation | SQL query and validated Stage 10 reports | Nine CSV reports |
+| `scripts/11_plot_customer_retention.py` | Retention heatmaps, repeat rates and lifecycle figures | Validated Stage 11 reports | Seven PNG figures |
 
 ### Stage 01 — Data understanding output files
 
@@ -1455,6 +1561,34 @@ The nine read-only queries are in `sql/05_*.sql`. The [KPI guide](docs/05_busine
 
 The ten exported CSVs are from the actual local run. The six PNG figures are reproducible from these validated reports.
 
+### Stage 11 — Analytical output files
+
+| Output | Contents |
+|:--|:--|
+| [11_calendar_coverage.csv](reports/tables/11_calendar_coverage.csv) | Calendar eligibility and observed buyer/order coverage |
+| [11_buyer_lifecycle.csv](reports/tables/11_buyer_lifecycle.csv) | Per-buyer observed dates, order counts and repeat-window flags |
+| [11_cohort_retention.csv](reports/tables/11_cohort_retention.csv) | Monthly retention cells including eligible denominators |
+| [11_cohort_age_summary.csv](reports/tables/11_cohort_age_summary.csv) | Weighted retention and eligible buyers by cohort age |
+| [11_repeat_windows.csv](reports/tables/11_repeat_windows.csv) | Fixed-day repeat rates and excluded buyers |
+| [11_monthly_lifecycle.csv](reports/tables/11_monthly_lifecycle.csv) | First-observed, returning and reactivated buyer activity |
+| [11_lifecycle_summary.csv](reports/tables/11_lifecycle_summary.csv) | Repeat timing, gap and inactivity indicators |
+| [11_summary.csv](reports/tables/11_summary.csv) | Scope, reference date and validation status |
+| [11_validation.csv](reports/tables/11_validation.csv) | Reconciliation and analytical checks |
+
+The nine exported CSV reports are from the actual local run. The seven PNG figures are reproducible from these validated reports.
+
+### Stage 11 — Figures
+
+| Figure | Purpose |
+|:--|:--|
+| [11_internet_cohort_retention.png](assets/figures/11_internet_cohort_retention.png) | Internet monthly cohort retention |
+| [11_reseller_cohort_retention.png](assets/figures/11_reseller_cohort_retention.png) | Reseller monthly cohort retention |
+| [11_cohort_age_retention.png](assets/figures/11_cohort_age_retention.png) | Pooled retention and eligible denominators |
+| [11_fixed_window_repeat.png](assets/figures/11_fixed_window_repeat.png) | Fixed-window second-purchase rates |
+| [11_monthly_buyer_activity.png](assets/figures/11_monthly_buyer_activity.png) | First-observed and returning buyer activity |
+| [11_time_to_second_order.png](assets/figures/11_time_to_second_order.png) | Conditional second-order time distribution |
+| [11_reactivation_inactivity.png](assets/figures/11_reactivation_inactivity.png) | Observed reactivation and historical inactivity |
+
 ### Implementation status
 
 | Stage | Activity | Status |
@@ -1469,7 +1603,8 @@ The ten exported CSVs are from the actual local run. The six PNG figures are rep
 | 08 | Product & category performance analysis | Complete; 3,234 / 3,234 validations passed |
 | 09 | Product profitability analysis | Complete; 180 / 180 validations passed on exported reports |
 | 10 | Customer segmentation and RFM | Complete; 383 / 383 validations passed |
-| 11–13 | Customer retention, territory and channel analysis | Planned |
+| 11 | Customer retention and cohort analysis | Complete; 130 / 130 validations passed |
+| 12–13 | Territory and channel analysis | Planned |
 | 14–17 | Sales targets, financial performance, inventory and KPI validation | Planned |
 | 18–20 | Power BI semantic model, management dashboards and business report | Planned |
 
@@ -1525,9 +1660,13 @@ Run `scripts/09_analyze_product_profitability.py` after Stage 08, then `scripts/
 
 Run `scripts/10_analyze_customer_segmentation.py` using the working Stage 05 SQL Server settings. Keep the validated Stage 05 all-time KPI and summary reports in `reports/tables/`. After PASS, run `scripts/10_plot_customer_segmentation.py`. See [Stage 10 methodology](docs/10_customer_segmentation.md).
 
-### 13. Generate the figures
+### 13. Analyze customer retention and cohorts
 
-Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.py` and `scripts/03_plot_quality_results.py` in PyCharm after their respective CSV reports are available. Each exports three PNG figures to `assets/figures/`; `scripts/04_plot_dimensional_model.py` exports the design matrix and does not require the original data or a SQL Server connection. Run `scripts/05_plot_kpi_results.py` after the successful KPI execution to generate four additional result figures. After Stage 06 passes, run `scripts/06_plot_sales_trends.py` to generate five additional trend figures. Run `scripts/07_plot_growth_seasonality.py` after Stage 07 passes to generate six more growth and seasonality figures. After Stage 08 passes, run `scripts/08_plot_product_performance.py` to generate five additional product figures. After Stage 09 and Stage 10 pass, run their corresponding plot scripts to generate five profitability figures and six buyer-analysis figures.
+Run `scripts/11_analyze_customer_retention.py` with the working Stage 10 SQL settings. Keep the Stage 10 summary, validation, buyer behavior and customer RFM reports in `reports/tables/`. After Stage 11 passes, run `scripts/11_plot_customer_retention.py`. See [Stage 11 methodology](docs/11_customer_retention.md).
+
+### 14. Generate the figures
+
+Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.py` and `scripts/03_plot_quality_results.py` in PyCharm after their respective CSV reports are available. Each exports three PNG figures to `assets/figures/`; `scripts/04_plot_dimensional_model.py` exports the design matrix and does not require the original data or a SQL Server connection. Run `scripts/05_plot_kpi_results.py` after the successful KPI execution to generate four additional result figures. After Stage 06 passes, run `scripts/06_plot_sales_trends.py` to generate five additional trend figures. Run `scripts/07_plot_growth_seasonality.py` after Stage 07 passes to generate six more growth and seasonality figures. After Stage 08 passes, run `scripts/08_plot_product_performance.py` to generate five additional product figures. After Stage 09 and Stage 10 pass, run their corresponding plot scripts to generate five profitability figures and six buyer-analysis figures. After Stage 11 passes, run its plot script to generate seven retention and lifecycle figures.
 
 ## Repository structure
 
@@ -1538,11 +1677,11 @@ Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.p
 | `scripts/` | Numbered Python inspection, preparation and plotting scripts |
 | `sql/` | SQL Server warehouse DDL, relationships, indexes, reporting views, KPI queries and reconciliation |
 | `reports/tables/` | Exported CSV summaries and analysis reports |
-| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures, five Stage 08 result figures, five Stage 09 result figures, six Stage 10 result figures and future dashboard screenshots |
+| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures, five Stage 08 result figures, five Stage 09 result figures, six Stage 10 result figures, seven Stage 11 result figures and future dashboard screenshots |
 | `docs/` | KPI definitions and data-model documentation |
 | `powerbi/` | Semantic model, DAX measures and dashboard files |
 
-The original source dataset and processed data are excluded from Git. Analytical CSV reports and figures are retained with the analysis code so the findings can be reviewed and reproduced. Stage 10 includes buyer-level reports using only surrogate keys for the fictional sample; no names, contact details or exact birth dates are exported.
+The original source dataset and processed data are excluded from Git. Analytical CSV reports and figures are retained with the analysis code so the findings can be reviewed and reproduced. Stages 10–11 include buyer-level reports using only surrogate keys for the fictional sample; no names, contact details or exact birth dates are exported.
 
 ## Maintainer
 

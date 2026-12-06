@@ -1,0 +1,2 @@
+reference_date,sales_lines,channel_orders,units_sold,observed_buyers,observed_internet_buyers,observed_resellers,buyer_currency_groups,acquisition_cohorts,eligible_cohort_cells,max_cohort_age,reactivation_threshold_days,validation_checks,failed_checks,validation_status
+2014-01-29,121253,31455,274776,19119,18484,635,19521,65,632,12,90,130,0,PASS
