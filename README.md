@@ -9,7 +9,7 @@
 ![SQL Server](https://img.shields.io/badge/SQL_Server-Reporting_Model-CC2927?logo=microsoftsqlserver&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power_BI-Planned-F2C811?logo=powerbi&logoColor=black)
 [![Dataset](https://img.shields.io/badge/Dataset-AdventureWorksDW-087E8B)](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure)
-![Status](https://img.shields.io/badge/Analysis-Stage_09_Validated-158A87)
+![Status](https://img.shields.io/badge/Analysis-Stage_10_Validated-158A87)
 
 [Overview](#overview) · [Results](#results) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
@@ -39,7 +39,7 @@ Stage 08 reconciled **121,253 sales lines, 274,776 units and 31,455 channel-orde
 
 Stage 09 uses the actual Stage 08 reports to investigate gross profitability within matched January–October 2012 and 2013 periods. All 180 configured checks passed. In the eligible USD-key reseller group, 68 of 166 observed SKU groups had negative gross profit; 36 sales class A loss-makers accounted for 86.26% of their combined losses. Removing recorded discounts from these products alone leaves the channel group with a gross loss of 83,844.94. A fixed-volume sensitivity scenario combining a 5% increase in net price and a 5% reduction in product cost produces a 5.32% gross margin, with 21 SKU groups still loss-making. These are illustrative accounting scenarios, not forecasts.
 
-Stage 10 introduces buyer-level RFM segmentation, customer profitability and concentration using read-only SQL Server extraction. The scripts are ready for a local run; customer-level findings are pending. Monetary measures remain separate by recorded currency key.
+Stage 10 passed **383 of 383 validation checks**, covering 18,484 internet customers, 635 resellers and 19,521 scored buyer/currency profiles. Repeat purchase rates are 37.14% and 95.28%, respectively, across observed channel history. In the USD-key group, 857 internet At Risk buyers account for 22.33% of recorded gross profit, while the reseller High Value segment generates a gross loss of 380,879.24 despite representing 20.89% of recorded net sales. Scores are relative to channel and recorded currency; neither currency conversion nor churn prediction is applied.
 
 ## Results
 
@@ -81,6 +81,10 @@ Stage 10 introduces buyer-level RFM segmentation, customer profitability and con
 | What drove the 2013 internet unit increase? | Accessories and clothing explain **87.57%** of net growth in matched months. | [Category growth](reports/tables/08_category_unit_growth.csv) |
 | Why did the USD-key internet ASP decline? | The within-SKU effect is positive (+82.42); mix and entry/exit contributions explain the decline. | [ASP decomposition](reports/tables/08_product_mix_summary.csv) |
 | What drove reseller gross profit deterioration? | Bicycles account for **82.92%** of the net USD-key decline. | [Category comparison](reports/tables/08_category_growth.csv) |
+| Did the buyer-level RFM analysis reconcile? | **383 of 383** checks passed; 19,521 scored profiles, with all 11 channel/currency groups reconciled to Stage 05. | [RFM summary](reports/tables/10_summary.csv) |
+| How does repeat purchase behavior differ? | **37.14%** of internet customers and **95.28%** of resellers placed more than one observed order. | [Buyer coverage](reports/tables/10_buyer_coverage.csv) |
+| Which customer segments deserve further investigation? | USD-key internet At Risk buyers contribute 22.33% of gross profit; reseller High Value buyers contribute 20.89% of net sales but lose 380,879.24 in recorded gross profit. | [Segment summary](reports/tables/10_segment_summary.csv) |
+| How concentrated are recorded sales? | Approximately the top 20% of USD-key buyers account for 69.78% of internet sales and 65.38% of reseller sales. | [Buyer concentration](reports/tables/10_customer_concentration.csv) |
 
 ### Source warehouse coverage
 
@@ -1013,11 +1017,100 @@ In the USD-key reseller group, 36 of the 48 comparison-period sales class A SKUs
 
 [Group summary](reports/tables/09_group_summary.csv) · [Profit bridge](reports/tables/09_profit_decomposition_summary.csv) · [Scenarios](reports/tables/09_margin_scenarios.csv) · [Validation](reports/tables/09_validation.csv) · [Methodology](docs/09_product_profitability.md)
 
-### Stage 10 — Customer segmentation and RFM (implementation ready)
+### Stage 10 — Customer segmentation and RFM analysis
 
-The next analytical layer moves from products to buyers. It uses distinct channel-orders and a historical reference date one day after the last recorded sale (expected January 29, 2014). The analysis retains the customer and reseller populations separately. RFM scores are based on tie-aware within-group ranks, with monetary measures confined to the recorded currency key. A group must contain at least 30 observed buyers before scoring is enabled. Buyers without recorded orders are counted in coverage, not scored.
+The local execution passed all **383 configured checks**. The all-time scope retains all 121,253 sales lines, 31,455 distinct channel-orders and 274,776 units. The historical reference date is January 29, 2014, one day after the last recorded sale. Unlike Stage 09, this stage uses the full observed history of each channel, not matched January–October periods. Monetary measures remain separate by recorded currency key.
 
-The reports will describe repeat purchase behavior, buyer segments, gross profitability, top-buyer sales concentration and aggregated demographic profiles. A separate channel-wide behavioral table counts buyers across currency keys without adding monetary amounts. Relative segment labels are not churn probabilities; stale currency groups and incomplete observation periods remain limitations. The SQL queries and Python scripts are ready to execute, but no real Stage 10 figures or segment counts have been verified yet. See the [methodology and report guide](docs/10_customer_segmentation.md).
+Independent checks of the exported reports reproduced all 19,521 RFM score triples and segment assignments, reconciled buyer and segment rollups to all 11 Stage 05 groups at four-decimal amount precision, and verified the channel-wide behavior, 44 top-buyer concentration rows and demographic-count coverage. These are export-level checks, not a second live SQL Server execution.
+
+#### Buyer coverage and repeat purchase behavior
+
+| Metric | Internet | Reseller |
+|:--|--:|--:|
+| Master buyers | 18,484 | 701 |
+| Observed buyers | 18,484 | 635 |
+| No observed orders | 0 | 66 |
+| Distinct orders | 27,659 | 3,796 |
+| One-order buyers | 11,619 | 30 |
+| Repeat buyers | 6,865 | 605 |
+| Repeat buyer rate | 37.14% | 95.28% |
+| Orders per observed buyer | 1.50 | 5.98 |
+| Buyers with multiple recorded currency keys | 400 | 2 |
+
+There are 19,119 distinct channel-buyers and 19,521 buyer/currency profiles. The 402 additional profiles reflect buyers with multiple recorded keys. No missing or repeated alternate buyer-key rows were reported. Buyers without recorded orders are excluded from RFM scoring, not treated as churned customers. Internet customers are more often one-order buyers, while the reseller population has more repeat orders. These are observed purchase frequencies, not cohort retention rates, and the channel populations and historical coverage differ.
+
+![Buyer order frequency](assets/figures/10_buyer_frequency.png)
+
+#### RFM segment distribution
+
+RFM uses calendar days since the last observed order, distinct order count and recorded net sales. Scores are calculated using tied midranks within a channel/currency group; lower recency days receive higher recency scores. All 11 groups meet the minimum size of 30 buyers, and all 19,521 profiles receive scores.
+
+| USD-key segment | Internet buyers | Internet share | Reseller buyers | Reseller share |
+|:--|--:|--:|--:|--:|
+| Champions | 841 | 7.12% | 72 | 17.10% |
+| Loyal Customers | 947 | 8.01% | 86 | 20.43% |
+| Recent One-time Buyers | 3,590 | 30.38% | 0 | 0.00% |
+| High Value | 1,618 | 13.69% | 61 | 14.49% |
+| At Risk | 857 | 7.25% | 37 | 8.79% |
+| Inactive | 2,641 | 22.35% | 82 | 19.48% |
+| Regular Customers | 1,324 | 11.20% | 83 | 19.71% |
+| Total | **11,818** | **100%** | **421** | **100%** |
+
+![Buyer segments by channel](assets/figures/10_rfm_segments.png)
+
+The USD-key internet group has only two observed frequency-score levels: score 2 for 9,173 profiles and score 5 for 2,645. This is the intended effect of tie-aware ranking, not a scoring failure. The DEM and FRF internet groups have only one distinct order frequency and last recorded orders 944 and 947 days before the reference date. Although they meet the population threshold for scoring, relative recency labels in those groups should not be read as genuinely recent activity. The shared historical reference also places the reseller last order 61 days before the reference date.
+
+![Recency and frequency score matrix](assets/figures/10_rfm_score_matrix.png)
+
+#### Sales concentration
+
+| USD-key top-buyer group | Internet sales share | Reseller sales share |
+|:--|--:|--:|
+| Top 1% | 6.86% | 6.99% |
+| Top 5% | 26.26% | 25.56% |
+| Top 10% | 44.79% | 41.78% |
+| Top 20% | 69.78% | 65.38% |
+| Buyer share required for at least 80% of sales | 25.44% | 30.64% |
+
+The cumulative curves reach 80% of recorded sales at 3,007 of 11,818 internet buyers and 129 of 421 resellers. Concentration is substantial in both channels, but the observed distribution does not follow a literal 80/20 split. Top-buyer percentages use a ceiling count, so actual buyer shares are slightly above nominal thresholds; the 80% threshold is derived from the sorted buyer-level report.
+
+![Buyer sales concentration](assets/figures/10_customer_concentration.png)
+
+#### Buyer profitability
+
+| USD-key segment | Internet gross profit | Reseller gross profit |
+|:--|--:|--:|
+| Champions | 1,502,369.26 | 618,603.85 |
+| Loyal Customers | 1,039,214.63 | 288,625.42 |
+| Recent One-time Buyers | 781,212.06 | No profiles |
+| High Value | 1,216,742.52 | -380,879.24 |
+| At Risk | 1,358,311.04 | 75,104.52 |
+| Inactive | 122,856.94 | -15,656.73 |
+| Regular Customers | 61,490.50 | -61,646.34 |
+| Total | **6,082,196.93** | **524,151.48** |
+
+All amounts are recorded values under USD key 100; no currency conversion is applied. Internet Champions account for 24.70% of gross profit, and At Risk buyers account for 22.33%, making both segments useful candidates for further retention analysis. Reseller High Value buyers represent 14.49% of buyers and 20.89% of sales, but have a -3.16% gross margin. Forty of its 61 profiles are loss-making. Across the USD-key reseller group, 217 of 421 profiles (51.54%) have negative gross profit. Across all keys, 336 reseller buyer/currency profiles are loss-making, versus zero internet profiles. These counts are not distinct organizations across currencies. High monetary RFM value does not imply high profitability, and gross profit is not net customer contribution after service and marketing costs.
+
+![Gross profit by buyer segment](assets/figures/10_segment_profitability.png)
+
+#### Demographic profile
+
+The age range 35–44 represents 41.97% of USD-key internet Champions, 41.47% of High Value profiles and 41.19% of At Risk profiles. Demographics are descriptive master attributes, with age calculated at the historical reference date; they do not establish an age-related cause of purchasing behavior or a person's age when each purchase occurred.
+
+![Internet buyer age profile](assets/figures/10_customer_age_profile.png)
+
+#### Business implications and next analytical step
+
+| Observation | Follow-up |
+|:--|:--|
+| 62.86% of observed internet buyers have one recorded order. | Examine acquisition cohorts and eligible second-purchase windows. |
+| At Risk internet profiles contributed substantial gross profit. | Investigate lapse through comparable recency and retention measures, not a present-day churn label. |
+| High Value reseller profiles include major gross losses. | Review product mix, prices, discounts and recorded costs by account. |
+| Tied frequencies and old currency groups limit RFM discrimination. | Retain actual order counts and recency days alongside scores; avoid treating ranks as absolute activity. |
+
+Stage 11 will extend buyer-level analysis to cohort retention and repeat-purchase behavior, distinguishing genuine observation windows from right-censored follow-up. No churn probability or customer lifetime value is inferred from this RFM analysis.
+
+[Buyer coverage](reports/tables/10_buyer_coverage.csv) · [Segment summary](reports/tables/10_segment_summary.csv) · [RFM readiness](reports/tables/10_rfm_readiness.csv) · [Concentration](reports/tables/10_customer_concentration.csv) · [Validation](reports/tables/10_validation.csv) · [Methodology](docs/10_customer_segmentation.md)
 
 ## Business questions
 
@@ -1054,7 +1147,7 @@ The reports will describe repeat purchase behavior, buyer segments, gross profit
 | Repeated employee-quarter quota grains affect 20 records. | Clarify retained quota versions or additive targets before reporting attainment. |
 | Negative units balance affects 0.43% of inventory records. | Flag and interpret the records instead of discarding them or assigning a zero balance. |
 
-The first nine stages establish validated sales activity and gross profitability measures by channel and recorded currency key. They do not yet establish a consolidated currency total, budget variance, target attainment or stockout events.
+The first ten stages establish validated sales activity, gross profitability and buyer-level segmentation by channel and recorded currency key. They do not yet establish a consolidated currency total, budget variance, target attainment or stockout events.
 
 ## Definitions and limitations
 
@@ -1071,6 +1164,7 @@ The first nine stages establish validated sales activity and gross profitability
 - **Inventory:** `UnitsIn` and `UnitsOut` are movement quantities, while `UnitsBalance` is a balance. Balances should not be summed across dates. Product-date uniqueness passed the initial audit; period coverage, negative balances and stock movement conventions still require interpretation.
 - **Historical coverage:** stage 02 reports valid minimum and maximum dates, but not continuous daily or monthly coverage. Different fact grains, unequal end dates, incomplete boundary years and missing periods must be accounted for before comparing performance.
 - **Audit scope:** all 39 configured relationships passed, but they are reporting-model assumptions rather than a complete inventory of source SQL constraints. The product profile discrepancy is resolved. The reversed source date intervals remain a configured FAIL and the quota and inventory findings remain REVIEW. The technical load and KPI pass do not change the business-quality status. A pass rate counts configured checks, not clean records.
+- **Buyer segmentation:** RFM is relative to each channel/currency population. Repeat purchase rates describe observed history, not cohort retention; relative At Risk and Inactive labels are not verified churn. Buyer-level monetary value is not customer lifetime value. Buyers with multiple recorded keys are counted once per channel for non-monetary behavior, and scored separately by key.
 - **Sample data:** AdventureWorks is a fictional business. This project demonstrates a reporting and analysis workflow rather than making claims about a real company's performance.
 
 ## Dataset
@@ -1344,22 +1438,22 @@ The nine read-only queries are in `sql/05_*.sql`. The [KPI guide](docs/05_busine
 | [09_summary.csv](reports/tables/09_summary.csv) | Scope and status |
 | [09_validation.csv](reports/tables/09_validation.csv) | Validation checks |
 
-### Stage 10 — Expected analytical output files
+### Stage 10 — Analytical output files
 
 | Output | Contents |
 |:--|:--|
-| `10_customer_rfm.csv` | Buyer/currency RFM scores and gross profitability |
-| `10_buyer_behavior.csv` | Channel-wide behavioral measures without monetary aggregation |
-| `10_buyer_coverage.csv` | Buyer master and observed coverage |
-| `10_segment_summary.csv` | Segment-level measures and shares |
-| `10_currency_group_summary.csv` | Group-level totals |
-| `10_rfm_readiness.csv` | Date coverage, ties and scoring eligibility |
-| `10_customer_concentration.csv` | Top buyer sales concentration |
-| `10_demographic_profile.csv` | Aggregated buyer attributes |
-| `10_summary.csv` | Run summary and status |
-| `10_validation.csv` | Reconciliation and quality checks |
+| [10_customer_rfm.csv](reports/tables/10_customer_rfm.csv) | Buyer/currency RFM scores and gross profitability |
+| [10_buyer_behavior.csv](reports/tables/10_buyer_behavior.csv) | Channel-wide behavioral measures without monetary aggregation |
+| [10_buyer_coverage.csv](reports/tables/10_buyer_coverage.csv) | Buyer master and observed coverage |
+| [10_segment_summary.csv](reports/tables/10_segment_summary.csv) | Segment-level measures and shares |
+| [10_currency_group_summary.csv](reports/tables/10_currency_group_summary.csv) | Group-level totals |
+| [10_rfm_readiness.csv](reports/tables/10_rfm_readiness.csv) | Date coverage, ties and scoring eligibility |
+| [10_customer_concentration.csv](reports/tables/10_customer_concentration.csv) | Top buyer sales concentration |
+| [10_demographic_profile.csv](reports/tables/10_demographic_profile.csv) | Aggregated buyer attributes |
+| [10_summary.csv](reports/tables/10_summary.csv) | Run summary and status |
+| [10_validation.csv](reports/tables/10_validation.csv) | Reconciliation and quality checks |
 
-The outputs and six PNG figures will be generated by the local run; they are not included as synthetic findings.
+The ten exported CSVs are from the actual local run. The six PNG figures are reproducible from these validated reports.
 
 ### Implementation status
 
@@ -1374,7 +1468,7 @@ The outputs and six PNG figures will be generated by the local run; they are not
 | 07 | Growth and seasonality analysis | Complete; 465 / 465 configured validations passed |
 | 08 | Product & category performance analysis | Complete; 3,234 / 3,234 validations passed |
 | 09 | Product profitability analysis | Complete; 180 / 180 validations passed on exported reports |
-| 10 | Customer segmentation and RFM | Implementation ready; local execution pending |
+| 10 | Customer segmentation and RFM | Complete; 383 / 383 validations passed |
 | 11–13 | Customer retention, territory and channel analysis | Planned |
 | 14–17 | Sales targets, financial performance, inventory and KPI validation | Planned |
 | 18–20 | Power BI semantic model, management dashboards and business report | Planned |
@@ -1433,7 +1527,7 @@ Run `scripts/10_analyze_customer_segmentation.py` using the working Stage 05 SQL
 
 ### 13. Generate the figures
 
-Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.py` and `scripts/03_plot_quality_results.py` in PyCharm after their respective CSV reports are available. Each exports three PNG figures to `assets/figures/`; `scripts/04_plot_dimensional_model.py` exports the design matrix and does not require the original data or a SQL Server connection. Run `scripts/05_plot_kpi_results.py` after the successful KPI execution to generate four additional result figures. After Stage 06 passes, run `scripts/06_plot_sales_trends.py` to generate five additional trend figures. Run `scripts/07_plot_growth_seasonality.py` after Stage 07 passes to generate six more growth and seasonality figures. After Stage 08 passes, run `scripts/08_plot_product_performance.py` to generate five additional product figures.
+Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.py` and `scripts/03_plot_quality_results.py` in PyCharm after their respective CSV reports are available. Each exports three PNG figures to `assets/figures/`; `scripts/04_plot_dimensional_model.py` exports the design matrix and does not require the original data or a SQL Server connection. Run `scripts/05_plot_kpi_results.py` after the successful KPI execution to generate four additional result figures. After Stage 06 passes, run `scripts/06_plot_sales_trends.py` to generate five additional trend figures. Run `scripts/07_plot_growth_seasonality.py` after Stage 07 passes to generate six more growth and seasonality figures. After Stage 08 passes, run `scripts/08_plot_product_performance.py` to generate five additional product figures. After Stage 09 and Stage 10 pass, run their corresponding plot scripts to generate five profitability figures and six buyer-analysis figures.
 
 ## Repository structure
 
@@ -1444,11 +1538,11 @@ Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.p
 | `scripts/` | Numbered Python inspection, preparation and plotting scripts |
 | `sql/` | SQL Server warehouse DDL, relationships, indexes, reporting views, KPI queries and reconciliation |
 | `reports/tables/` | Exported CSV summaries and analysis reports |
-| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures, five Stage 08 result figures, five Stage 09 result figures, six planned Stage 10 figures and future dashboard screenshots |
+| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures, five Stage 08 result figures, five Stage 09 result figures, six Stage 10 result figures and future dashboard screenshots |
 | `docs/` | KPI definitions and data-model documentation |
 | `powerbi/` | Semantic model, DAX measures and dashboard files |
 
-The original source dataset and processed data are excluded from Git. The small aggregated CSV reports and figures are retained with the analysis code so the findings can be reviewed and reproduced.
+The original source dataset and processed data are excluded from Git. Analytical CSV reports and figures are retained with the analysis code so the findings can be reviewed and reproduced. Stage 10 includes buyer-level reports using only surrogate keys for the fictional sample; no names, contact details or exact birth dates are exported.
 
 ## Maintainer
 
