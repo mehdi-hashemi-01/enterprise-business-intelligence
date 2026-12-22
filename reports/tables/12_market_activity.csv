@@ -1,0 +1,334 @@
+sales_channel,market_level,market_key,market_name,sales_lines,order_count,units_sold,active_buyers,active_products,first_order_date,last_order_date,observed_order_days,observed_months,split_market_orders,unit_share_pct,line_share_pct,scope
+Internet,sales_group,Europe,Europe,18089,7999,18089,5503,158,2010-12-29,2014-01-28,1017,38,0,29.949667,29.949667,all_time
+Internet,sales_group,North America,North America,28964,12942,28964,9390,158,2010-12-29,2014-01-28,1065,38,0,47.955230,47.955230,all_time
+Internet,sales_group,Pacific,Pacific,13345,6718,13345,3591,158,2010-12-29,2014-01-28,1058,38,0,22.095102,22.095102,all_time
+Reseller,sales_group,Europe,Europe,8889,505,34921,104,274,2011-12-29,2013-11-29,28,24,0,16.289451,14.606852,all_time
+Reseller,sales_group,North America,North America,50253,3166,174509,497,333,2010-12-29,2013-11-29,36,33,0,81.402476,82.578260,all_time
+Reseller,sales_group,Pacific,Pacific,1713,125,4948,34,117,2012-12-28,2013-11-29,12,12,0,2.308073,2.814888,all_time
+Internet,sales_country,Australia,Australia,13345,6718,13345,3591,158,2010-12-29,2014-01-28,1058,38,0,22.095102,22.095102,all_time
+Internet,sales_country,Canada,Canada,7620,3375,7620,1571,151,2010-12-29,2014-01-28,623,38,0,12.616312,12.616312,all_time
+Internet,sales_country,France,France,5558,2484,5558,1810,155,2010-12-29,2014-01-26,718,38,0,9.202291,9.202291,all_time
+Internet,sales_country,Germany,Germany,5625,2484,5625,1780,158,2011-01-01,2014-01-28,735,37,0,9.313222,9.313222,all_time
+Internet,sales_country,United Kingdom,United Kingdom,6906,3031,6906,1913,155,2010-12-31,2014-01-28,781,38,0,11.434153,11.434153,all_time
+Internet,sales_country,United States,United States,21344,9567,21344,7819,158,2010-12-29,2014-01-28,1034,38,0,35.338919,35.338919,all_time
+Reseller,sales_country,Australia,Australia,1713,125,4948,34,117,2012-12-28,2013-11-29,12,12,0,2.308073,2.814888,all_time
+Reseller,sales_country,Canada,Canada,11444,692,41761,106,329,2010-12-29,2013-11-29,36,33,0,19.480077,18.805357,all_time
+Reseller,sales_country,France,France,3530,188,14348,34,265,2011-12-29,2013-11-29,24,24,0,6.692851,5.800674,all_time
+Reseller,sales_country,Germany,Germany,1839,129,7380,32,157,2012-12-28,2013-11-29,16,12,0,3.442517,3.021937,all_time
+Reseller,sales_country,United Kingdom,United Kingdom,3520,188,13193,38,273,2011-12-29,2013-11-29,24,24,0,6.154083,5.784241,all_time
+Reseller,sales_country,United States,United States,38809,2474,132748,391,333,2010-12-29,2013-11-29,36,33,0,61.922399,63.772903,all_time
+Internet,sales_territory,1,United States | Northwest,8993,4058,8993,3341,157,2010-12-29,2014-01-28,815,38,0,14.889566,14.889566,all_time
+Internet,sales_territory,10,United Kingdom | United Kingdom,6906,3031,6906,1913,155,2010-12-31,2014-01-28,781,38,0,11.434153,11.434153,all_time
+Internet,sales_territory,2,United States | Northeast,27,10,27,8,17,2012-11-05,2013-12-17,10,8,0,0.044703,0.044703,all_time
+Internet,sales_territory,3,United States | Central,20,9,20,8,15,2012-11-20,2013-12-09,9,7,0,0.033114,0.033114,all_time
+Internet,sales_territory,4,United States | Southwest,12265,5473,12265,4450,158,2010-12-29,2014-01-28,917,38,0,20.306964,20.306964,all_time
+Internet,sales_territory,5,United States | Southeast,39,17,39,12,25,2012-01-30,2014-01-28,17,12,0,0.064572,0.064572,all_time
+Internet,sales_territory,6,Canada | Canada,7620,3375,7620,1571,151,2010-12-29,2014-01-28,623,38,0,12.616312,12.616312,all_time
+Internet,sales_territory,7,France | France,5558,2484,5558,1810,155,2010-12-29,2014-01-26,718,38,0,9.202291,9.202291,all_time
+Internet,sales_territory,8,Germany | Germany,5625,2484,5625,1780,158,2011-01-01,2014-01-28,735,37,0,9.313222,9.313222,all_time
+Internet,sales_territory,9,Australia | Australia,13345,6718,13345,3591,158,2010-12-29,2014-01-28,1058,38,0,22.095102,22.095102,all_time
+Reseller,sales_territory,1,United States | Northwest,7872,536,27783,87,324,2010-12-29,2013-11-29,36,33,0,12.959819,12.935667,all_time
+Reseller,sales_territory,10,United Kingdom | United Kingdom,3520,188,13193,38,273,2011-12-29,2013-11-29,24,24,0,6.154083,5.784241,all_time
+Reseller,sales_territory,2,United States | Northeast,5809,342,19816,49,320,2010-12-29,2013-11-29,36,33,0,9.243486,9.545641,all_time
+Reseller,sales_territory,3,United States | Central,5812,376,19473,61,324,2010-12-29,2013-11-29,36,33,0,9.083488,9.550571,all_time
+Reseller,sales_territory,4,United States | Southwest,13379,751,46840,115,328,2010-12-29,2013-11-29,36,33,0,21.849257,21.985046,all_time
+Reseller,sales_territory,5,United States | Southeast,5937,469,18836,79,329,2010-12-29,2013-11-29,36,33,0,8.786349,9.755977,all_time
+Reseller,sales_territory,6,Canada | Canada,11444,692,41761,106,329,2010-12-29,2013-11-29,36,33,0,19.480077,18.805357,all_time
+Reseller,sales_territory,7,France | France,3530,188,14348,34,265,2011-12-29,2013-11-29,24,24,0,6.692851,5.800674,all_time
+Reseller,sales_territory,8,Germany | Germany,1839,129,7380,32,157,2012-12-28,2013-11-29,16,12,0,3.442517,3.021937,all_time
+Reseller,sales_territory,9,Australia | Australia,1713,125,4948,34,117,2012-12-28,2013-11-29,12,12,0,2.308073,2.814888,all_time
+Internet,buyer_country,AU | Australia,Australia,13345,6718,13345,3591,158,2010-12-29,2014-01-28,1058,38,0,22.095102,22.095102,all_time
+Internet,buyer_country,CA | Canada,Canada,7620,3375,7620,1571,151,2010-12-29,2014-01-28,623,38,0,12.616312,12.616312,all_time
+Internet,buyer_country,DE | Germany,Germany,5625,2484,5625,1780,158,2011-01-01,2014-01-28,735,37,0,9.313222,9.313222,all_time
+Internet,buyer_country,FR | France,France,5558,2484,5558,1810,155,2010-12-29,2014-01-26,718,38,0,9.202291,9.202291,all_time
+Internet,buyer_country,GB | United Kingdom,United Kingdom,6906,3031,6906,1913,155,2010-12-31,2014-01-28,781,38,0,11.434153,11.434153,all_time
+Internet,buyer_country,US | United States,United States,21344,9567,21344,7819,158,2010-12-29,2014-01-28,1034,38,0,35.338919,35.338919,all_time
+Reseller,buyer_country,AU | Australia,Australia,1713,125,4948,34,117,2012-12-28,2013-11-29,12,12,0,2.308073,2.814888,all_time
+Reseller,buyer_country,CA | Canada,Canada,11444,692,41761,106,329,2010-12-29,2013-11-29,36,33,0,19.480077,18.805357,all_time
+Reseller,buyer_country,DE | Germany,Germany,1839,129,7380,32,157,2012-12-28,2013-11-29,16,12,0,3.442517,3.021937,all_time
+Reseller,buyer_country,FR | France,France,3530,188,14348,34,265,2011-12-29,2013-11-29,24,24,0,6.692851,5.800674,all_time
+Reseller,buyer_country,GB | United Kingdom,United Kingdom,3520,188,13193,38,273,2011-12-29,2013-11-29,24,24,0,6.154083,5.784241,all_time
+Reseller,buyer_country,US | United States,United States,38809,2474,132748,391,333,2010-12-29,2013-11-29,36,33,0,61.922399,63.772903,all_time
+Internet,buyer_state,AU | Australia | NSW | New South Wales,Australia | New South Wales,5839,2923,5839,1559,156,2010-12-29,2014-01-28,880,38,0,9.667539,9.667539,all_time
+Internet,buyer_state,AU | Australia | QLD | Queensland,Australia | Queensland,2903,1457,2903,793,149,2010-12-30,2014-01-28,670,38,0,4.806451,4.806451,all_time
+Internet,buyer_state,AU | Australia | SA | South Australia,Australia | South Australia,867,455,867,239,129,2010-12-30,2014-01-20,329,38,0,1.435478,1.435478,all_time
+Internet,buyer_state,AU | Australia | TAS | Tasmania,Australia | Tasmania,393,197,393,106,102,2011-01-07,2014-01-28,178,33,0,0.650684,0.650684,all_time
+Internet,buyer_state,AU | Australia | VIC | Victoria,Australia | Victoria,3343,1686,3343,894,151,2011-01-02,2014-01-28,703,37,0,5.534951,5.534951,all_time
+Internet,buyer_state,CA | Canada | AB | Alberta,Canada | Alberta,33,15,33,11,25,2011-06-18,2013-12-28,15,12,0,0.054638,0.054638,all_time
+Internet,buyer_state,CA | Canada | BC | British Columbia,Canada | British Columbia,7584,3359,7584,1559,150,2010-12-29,2014-01-28,620,38,0,12.556707,12.556707,all_time
+Internet,buyer_state,CA | Canada | ON | Ontario,Canada | Ontario,3,1,3,1,3,2013-02-04,2013-02-04,1,1,0,0.004967,0.004967,all_time
+Internet,buyer_state,DE | Germany | BB | Brandenburg,Germany | Brandenburg,100,45,100,30,53,2011-02-17,2014-01-02,43,20,0,0.165568,0.165568,all_time
+Internet,buyer_state,DE | Germany | BY | Bayern,Germany | Bayern,729,328,729,228,115,2011-01-03,2014-01-28,249,37,0,1.206994,1.206994,all_time
+Internet,buyer_state,DE | Germany | HE | Hessen,Germany | Hessen,1210,538,1210,377,137,2011-01-05,2014-01-26,354,36,0,2.003378,2.003378,all_time
+Internet,buyer_state,DE | Germany | HH | Hamburg,Germany | Hamburg,926,407,926,297,122,2011-04-10,2014-01-23,287,33,0,1.533163,1.533163,all_time
+Internet,buyer_state,DE | Germany | NW | Nordrhein-Westfalen,Germany | Nordrhein-Westfalen,1257,544,1257,406,135,2011-01-01,2014-01-24,356,37,0,2.081195,2.081195,all_time
+Internet,buyer_state,DE | Germany | SL | Saarland,Germany | Saarland,1403,622,1403,442,144,2011-01-17,2014-01-28,385,35,0,2.322925,2.322925,all_time
+Internet,buyer_state,FR | France | 17 | Charente-Maritime,France | Charente-Maritime,75,31,75,21,41,2011-05-13,2014-01-19,29,19,0,0.124176,0.124176,all_time
+Internet,buyer_state,FR | France | 31 | Garonne (Haute),France | Garonne (Haute),106,42,106,30,53,2011-03-21,2014-01-25,41,21,0,0.175503,0.175503,all_time
+Internet,buyer_state,FR | France | 41 | Loir et Cher,France | Loir et Cher,60,23,60,17,33,2011-11-14,2014-01-23,22,12,0,0.099341,0.099341,all_time
+Internet,buyer_state,FR | France | 45 | Loiret,France | Loiret,193,83,193,60,69,2011-01-21,2013-12-27,75,26,0,0.319547,0.319547,all_time
+Internet,buyer_state,FR | France | 57 | Moselle,France | Moselle,196,82,196,56,71,2011-01-20,2014-01-06,74,25,0,0.324514,0.324514,all_time
+Internet,buyer_state,FR | France | 59 | Nord,France | Nord,844,380,844,284,123,2011-02-21,2014-01-25,278,35,0,1.397397,1.397397,all_time
+Internet,buyer_state,FR | France | 62 | Pas de Calais,France | Pas de Calais,45,18,45,16,29,2012-02-25,2013-12-24,17,10,0,0.074506,0.074506,all_time
+Internet,buyer_state,FR | France | 75 | Seine (Paris),France | Seine (Paris),1174,522,1174,386,137,2011-01-11,2014-01-21,347,35,0,1.943773,1.943773,all_time
+Internet,buyer_state,FR | France | 77 | Seine et Marne,France | Seine et Marne,198,90,198,60,78,2011-03-07,2014-01-19,83,27,0,0.327825,0.327825,all_time
+Internet,buyer_state,FR | France | 78 | Yveline,France | Yveline,484,224,484,168,101,2011-01-11,2014-01-25,191,30,0,0.801351,0.801351,all_time
+Internet,buyer_state,FR | France | 80 | Somme,France | Somme,68,30,68,22,41,2011-05-19,2013-12-22,30,18,0,0.112587,0.112587,all_time
+Internet,buyer_state,FR | France | 91 | Essonne,France | Essonne,505,225,505,150,107,2011-01-08,2014-01-24,184,36,0,0.836120,0.836120,all_time
+Internet,buyer_state,FR | France | 92 | Hauts de Seine,France | Hauts de Seine,549,257,549,195,110,2011-01-24,2014-01-26,204,34,0,0.908970,0.908970,all_time
+Internet,buyer_state,FR | France | 93 | Seine Saint Denis,France | Seine Saint Denis,847,379,847,285,121,2010-12-29,2014-01-25,268,35,0,1.402364,1.402364,all_time
+Internet,buyer_state,FR | France | 94 | Val de Marne,France | Val de Marne,80,35,80,30,42,2011-02-28,2014-01-25,34,18,0,0.132455,0.132455,all_time
+Internet,buyer_state,FR | France | 95 | Val d'Oise,France | Val d'Oise,134,63,134,30,46,2011-03-31,2014-01-17,57,18,0,0.221862,0.221862,all_time
+Internet,buyer_state,GB | United Kingdom | ENG | England,United Kingdom | England,6906,3031,6906,1913,155,2010-12-31,2014-01-28,781,38,0,11.434153,11.434153,all_time
+Internet,buyer_state,US | United States | AL | Alabama,United States | Alabama,2,2,2,1,2,2013-05-14,2014-01-10,2,2,0,0.003311,0.003311,all_time
+Internet,buyer_state,US | United States | AZ | Arizona,United States | Arizona,2,2,2,2,2,2012-11-19,2013-04-03,2,2,0,0.003311,0.003311,all_time
+Internet,buyer_state,US | United States | CA | California,United States | California,12248,5466,12248,4444,158,2010-12-29,2014-01-28,917,38,0,20.278817,20.278817,all_time
+Internet,buyer_state,US | United States | FL | Florida,United States | Florida,11,5,11,3,11,2012-06-30,2013-12-30,5,5,0,0.018213,0.018213,all_time
+Internet,buyer_state,US | United States | GA | Georgia,United States | Georgia,7,4,7,3,6,2012-01-30,2013-11-07,4,4,0,0.011590,0.011590,all_time
+Internet,buyer_state,US | United States | IL | Illinois,United States | Illinois,14,6,14,6,12,2012-11-20,2013-11-28,6,5,0,0.023180,0.023180,all_time
+Internet,buyer_state,US | United States | KY | Kentucky,United States | Kentucky,5,2,5,1,5,2013-05-03,2013-10-14,2,2,0,0.008278,0.008278,all_time
+Internet,buyer_state,US | United States | MA | Massachusetts,United States | Massachusetts,1,1,1,1,1,2012-11-05,2012-11-05,1,1,0,0.001656,0.001656,all_time
+Internet,buyer_state,US | United States | MN | Minnesota,United States | Minnesota,3,2,3,1,3,2013-08-20,2013-12-09,2,2,0,0.004967,0.004967,all_time
+Internet,buyer_state,US | United States | MO | Missouri,United States | Missouri,3,1,3,1,3,2013-05-25,2013-05-25,1,1,0,0.004967,0.004967,all_time
+Internet,buyer_state,US | United States | MS | Mississippi,United States | Mississippi,2,1,2,1,2,2013-08-25,2013-08-25,1,1,0,0.003311,0.003311,all_time
+Internet,buyer_state,US | United States | MT | Montana,United States | Montana,3,1,3,1,3,2013-05-24,2013-05-24,1,1,0,0.004967,0.004967,all_time
+Internet,buyer_state,US | United States | NC | North Carolina,United States | North Carolina,2,1,2,1,2,2013-02-11,2013-02-11,1,1,0,0.003311,0.003311,all_time
+Internet,buyer_state,US | United States | NY | New York,United States | New York,11,3,11,3,10,2013-05-22,2013-12-17,3,3,0,0.018213,0.018213,all_time
+Internet,buyer_state,US | United States | OH | Ohio,United States | Ohio,15,6,15,4,12,2013-02-02,2013-11-26,6,5,0,0.024835,0.024835,all_time
+Internet,buyer_state,US | United States | OR | Oregon,United States | Oregon,2876,1297,2876,1073,138,2010-12-29,2014-01-28,537,38,0,4.761747,4.761747,all_time
+Internet,buyer_state,US | United States | SC | South Carolina,United States | South Carolina,8,1,8,1,8,2013-11-13,2013-11-13,1,1,0,0.013245,0.013245,all_time
+Internet,buyer_state,US | United States | TX | Texas,United States | Texas,15,5,15,4,14,2012-04-14,2013-11-09,5,4,0,0.024835,0.024835,all_time
+Internet,buyer_state,US | United States | UT | Utah,United States | Utah,6,3,6,2,6,2011-06-19,2013-05-29,3,3,0,0.009934,0.009934,all_time
+Internet,buyer_state,US | United States | VA | Virginia,United States | Virginia,2,1,2,1,2,2014-01-28,2014-01-28,1,1,0,0.003311,0.003311,all_time
+Internet,buyer_state,US | United States | WA | Washington,United States | Washington,6101,2754,6101,2263,156,2011-01-03,2014-01-28,717,37,0,10.101328,10.101328,all_time
+Internet,buyer_state,US | United States | WY | Wyoming,United States | Wyoming,7,3,7,2,7,2011-10-10,2013-10-16,3,3,0,0.011590,0.011590,all_time
+Reseller,buyer_state,AU | Australia | NSW | New South Wales,Australia | New South Wales,1160,86,3433,24,117,2012-12-28,2013-11-29,12,12,0,1.601377,1.906170,all_time
+Reseller,buyer_state,AU | Australia | QLD | Queensland,Australia | Queensland,35,4,61,1,18,2012-12-28,2013-09-29,4,4,0,0.028454,0.057514,all_time
+Reseller,buyer_state,AU | Australia | SA | South Australia,Australia | South Australia,87,11,198,3,38,2013-01-28,2013-11-29,8,8,0,0.092360,0.142963,all_time
+Reseller,buyer_state,AU | Australia | VIC | Victoria,Australia | Victoria,431,24,1256,6,59,2012-12-28,2013-11-29,12,12,0,0.585881,0.708241,all_time
+Reseller,buyer_state,CA | Canada | AB | Alberta,Canada | Alberta,1086,75,4410,13,212,2011-01-29,2013-11-29,28,28,0,2.057114,1.784570,all_time
+Reseller,buyer_state,CA | Canada | BC | British Columbia,Canada | British Columbia,2365,113,8943,17,298,2010-12-29,2013-11-29,36,33,0,4.171603,3.886287,all_time
+Reseller,buyer_state,CA | Canada | MB | Manitoba,Canada | Manitoba,53,12,114,1,31,2011-01-29,2013-10-29,12,12,0,0.053177,0.087092,all_time
+Reseller,buyer_state,CA | Canada | NB | Brunswick,Canada | Brunswick,356,8,1605,1,115,2011-12-29,2013-09-29,8,8,0,0.748678,0.584997,all_time
+Reseller,buyer_state,CA | Canada | ON | Ontario,Canada | Ontario,5260,338,19099,51,324,2010-12-29,2013-11-29,36,33,0,8.909030,8.643497,all_time
+Reseller,buyer_state,CA | Canada | QC | Quebec,Canada | Quebec,2324,146,7590,23,306,2010-12-29,2013-11-29,36,33,0,3.540475,3.818914,all_time
+Reseller,buyer_state,DE | Germany | BB | Brandenburg,Germany | Brandenburg,89,5,218,2,38,2012-12-28,2013-09-29,4,4,0,0.101690,0.146249,all_time
+Reseller,buyer_state,DE | Germany | BY | Bayern,Germany | Bayern,190,15,893,3,71,2012-12-28,2013-11-29,13,12,0,0.416554,0.312218,all_time
+Reseller,buyer_state,DE | Germany | HE | Hessen,Germany | Hessen,249,22,1135,5,74,2013-01-28,2013-11-29,10,8,0,0.529439,0.409169,all_time
+Reseller,buyer_state,DE | Germany | HH | Hamburg,Germany | Hamburg,287,32,1174,7,83,2012-12-28,2013-10-29,10,8,0,0.547631,0.471613,all_time
+Reseller,buyer_state,DE | Germany | NW | Nordrhein-Westfalen,Germany | Nordrhein-Westfalen,298,23,1174,5,110,2012-12-28,2013-11-29,12,12,0,0.547631,0.489689,all_time
+Reseller,buyer_state,DE | Germany | SL | Saarland,Germany | Saarland,726,32,2786,10,117,2012-12-28,2013-11-29,12,12,0,1.299574,1.193000,all_time
+Reseller,buyer_state,FR | France | 31 | Garonne (Haute),France | Garonne (Haute),123,4,578,1,43,2013-01-28,2013-10-29,4,4,0,0.269617,0.202120,all_time
+Reseller,buyer_state,FR | France | 41 | Loir et Cher,France | Loir et Cher,406,15,1523,2,153,2012-02-29,2013-11-29,8,8,0,0.710427,0.667160,all_time
+Reseller,buyer_state,FR | France | 45 | Loiret,France | Loiret,628,16,3020,2,201,2012-01-29,2013-11-29,16,16,0,1.408727,1.031961,all_time
+Reseller,buyer_state,FR | France | 59 | Nord,France | Nord,67,7,158,2,37,2013-01-28,2013-11-29,7,7,0,0.073702,0.110098,all_time
+Reseller,buyer_state,FR | France | 62 | Pas de Calais,France | Pas de Calais,78,8,304,1,43,2012-02-29,2013-11-29,8,8,0,0.141806,0.128174,all_time
+Reseller,buyer_state,FR | France | 75 | Seine (Paris),France | Seine (Paris),1030,53,4278,11,234,2011-12-29,2013-11-29,19,19,0,1.995541,1.692548,all_time
+Reseller,buyer_state,FR | France | 77 | Seine et Marne,France | Seine et Marne,55,8,79,2,28,2012-04-30,2013-10-29,6,6,0,0.036851,0.090379,all_time
+Reseller,buyer_state,FR | France | 91 | Essonne,France | Essonne,152,11,381,2,60,2012-02-29,2013-11-29,11,11,0,0.177723,0.249774,all_time
+Reseller,buyer_state,FR | France | 92 | Hauts de Seine,France | Hauts de Seine,507,38,2369,6,170,2011-12-29,2013-10-29,16,16,0,1.105057,0.833128,all_time
+Reseller,buyer_state,FR | France | 93 | Seine Saint Denis,France | Seine Saint Denis,150,12,315,3,51,2013-01-28,2013-11-29,8,8,0,0.146937,0.246488,all_time
+Reseller,buyer_state,FR | France | 94 | Val de Marne,France | Val de Marne,70,8,219,1,41,2012-01-29,2013-10-29,8,8,0,0.102156,0.115028,all_time
+Reseller,buyer_state,FR | France | 95 | Val d'Oise,France | Val d'Oise,264,8,1124,1,104,2012-01-29,2013-10-29,8,8,0,0.524308,0.433818,all_time
+Reseller,buyer_state,GB | United Kingdom | ENG | England,United Kingdom | England,3520,188,13193,38,273,2011-12-29,2013-11-29,24,24,0,6.154083,5.784241,all_time
+Reseller,buyer_state,US | United States | AL | Alabama,United States | Alabama,41,20,87,4,33,2011-12-29,2013-11-29,17,17,0,0.040583,0.067373,all_time
+Reseller,buyer_state,US | United States | AZ | Arizona,United States | Arizona,1151,65,4010,12,250,2011-03-01,2013-11-29,28,28,0,1.870528,1.891381,all_time
+Reseller,buyer_state,US | United States | CA | California,United States | California,6920,418,24302,65,323,2010-12-29,2013-11-29,36,33,0,11.336051,11.371292,all_time
+Reseller,buyer_state,US | United States | CO | Colorado,United States | Colorado,1673,64,6703,8,262,2011-01-29,2013-11-29,32,30,0,3.126720,2.749158,all_time
+Reseller,buyer_state,US | United States | CT | Connecticut,United States | Connecticut,913,59,2421,8,254,2011-01-29,2013-11-29,33,30,0,1.129314,1.500288,all_time
+Reseller,buyer_state,US | United States | FL | Florida,United States | Florida,1851,154,6117,25,296,2010-12-29,2013-11-29,36,33,0,2.853371,3.041656,all_time
+Reseller,buyer_state,US | United States | GA | Georgia,United States | Georgia,862,72,2601,13,189,2010-12-29,2013-11-29,36,33,0,1.213277,1.416482,all_time
+Reseller,buyer_state,US | United States | ID | Idaho,United States | Idaho,170,13,465,3,76,2011-12-29,2013-09-29,10,10,0,0.216907,0.279353,all_time
+Reseller,buyer_state,US | United States | IL | Illinois,United States | Illinois,470,67,1511,14,154,2011-01-29,2013-11-29,32,30,0,0.704830,0.772328,all_time
+Reseller,buyer_state,US | United States | IN | Indiana,United States | Indiana,905,65,2886,9,229,2010-12-29,2013-11-29,31,31,0,1.346220,1.487142,all_time
+Reseller,buyer_state,US | United States | KY | Kentucky,United States | Kentucky,211,21,462,5,104,2011-03-01,2013-11-29,20,20,0,0.215507,0.346726,all_time
+Reseller,buyer_state,US | United States | MA | Massachusetts,United States | Massachusetts,134,24,272,4,55,2010-12-29,2013-11-29,20,20,0,0.126879,0.220196,all_time
+Reseller,buyer_state,US | United States | ME | Maine,United States | Maine,385,12,2056,2,115,2012-01-29,2013-10-29,8,8,0,0.959054,0.632651,all_time
+Reseller,buyer_state,US | United States | MI | Michigan,United States | Michigan,1389,104,4462,16,259,2010-12-29,2013-11-29,36,33,0,2.081370,2.282475,all_time
+Reseller,buyer_state,US | United States | MN | Minnesota,United States | Minnesota,505,36,1556,6,168,2011-01-29,2013-11-29,24,22,0,0.725821,0.829841,all_time
+Reseller,buyer_state,US | United States | MO | Missouri,United States | Missouri,1284,67,4006,11,269,2010-12-29,2013-11-29,36,33,0,1.868662,2.109933,all_time
+Reseller,buyer_state,US | United States | MS | Mississippi,United States | Mississippi,344,15,1146,3,105,2010-12-29,2012-10-28,15,15,0,0.534570,0.565278,all_time
+Reseller,buyer_state,US | United States | MT | Montana,United States | Montana,39,15,60,3,31,2011-05-01,2013-11-29,15,15,0,0.027988,0.064087,all_time
+Reseller,buyer_state,US | United States | NC | North Carolina,United States | North Carolina,806,41,2104,7,243,2011-01-29,2013-11-29,16,16,0,0.981444,1.324460,all_time
+Reseller,buyer_state,US | United States | NH | New Hampshire,United States | New Hampshire,1264,48,4550,5,237,2010-12-29,2013-11-29,36,33,0,2.122419,2.077068,all_time
+Reseller,buyer_state,US | United States | NM | New Mexico,United States | New Mexico,523,20,2136,3,171,2010-12-29,2013-11-29,20,19,0,0.996371,0.859420,all_time
+Reseller,buyer_state,US | United States | NV | Nevada,United States | Nevada,656,49,2691,7,172,2011-01-29,2013-11-29,25,23,0,1.255259,1.077972,all_time
+Reseller,buyer_state,US | United States | NY | New York,United States | New York,1370,51,5319,7,285,2011-01-29,2013-11-29,24,22,0,2.481131,2.251253,all_time
+Reseller,buyer_state,US | United States | OH | Ohio,United States | Ohio,820,77,2285,12,241,2010-12-29,2013-11-29,31,28,0,1.065874,1.347465,all_time
+Reseller,buyer_state,US | United States | OR | Oregon,United States | Oregon,1134,83,3181,17,254,2011-01-29,2013-11-29,28,26,0,1.483828,1.863446,all_time
+Reseller,buyer_state,US | United States | RI | Rhode Island,United States | Rhode Island,18,6,27,2,11,2011-05-01,2013-04-30,6,6,0,0.012595,0.029579,all_time
+Reseller,buyer_state,US | United States | SC | South Carolina,United States | South Carolina,150,21,474,3,70,2011-01-29,2013-10-29,17,15,0,0.221105,0.246488,all_time
+Reseller,buyer_state,US | United States | SD | South Dakota,United States | South Dakota,119,14,322,2,64,2011-01-29,2013-11-29,14,14,0,0.150202,0.195547,all_time
+Reseller,buyer_state,US | United States | TN | Tennessee,United States | Tennessee,1212,92,3605,14,224,2010-12-29,2013-11-29,36,33,0,1.681609,1.991619,all_time
+Reseller,buyer_state,US | United States | TX | Texas,United States | Texas,4785,248,16392,35,309,2010-12-29,2013-11-29,36,33,0,7.646307,7.862953,all_time
+Reseller,buyer_state,US | United States | UT | Utah,United States | Utah,914,57,3393,9,182,2011-01-29,2013-11-29,32,30,0,1.582718,1.501931,all_time
+Reseller,buyer_state,US | United States | VA | Virginia,United States | Virginia,460,33,2240,5,147,2010-12-29,2013-11-29,28,28,0,1.044883,0.755895,all_time
+Reseller,buyer_state,US | United States | WA | Washington,United States | Washington,4574,288,16388,44,322,2010-12-29,2013-11-29,36,33,0,7.644441,7.516227,all_time
+Reseller,buyer_state,US | United States | WI | Wisconsin,United States | Wisconsin,372,24,913,4,136,2011-03-01,2013-11-29,15,15,0,0.425883,0.611289,all_time
+Reseller,buyer_state,US | United States | WY | Wyoming,United States | Wyoming,385,31,1605,4,101,2010-12-29,2013-09-29,19,19,0,0.748678,0.632651,all_time
+Internet,sales_group,Europe,Europe,15851,7124,15851,4978,158,2010-12-29,2013-11-29,957,36,0,30.039039,30.039039,common_period
+Internet,sales_group,North America,North America,25100,11347,25100,8397,158,2010-12-29,2013-11-29,1005,36,0,47.566707,47.566707,common_period
+Internet,sales_group,Pacific,Pacific,11817,6065,11817,3427,158,2010-12-29,2013-11-29,998,36,0,22.394254,22.394254,common_period
+Reseller,sales_group,Europe,Europe,8889,505,34921,104,274,2011-12-29,2013-11-29,28,24,0,16.289451,14.606852,common_period
+Reseller,sales_group,North America,North America,50253,3166,174509,497,333,2010-12-29,2013-11-29,36,33,0,81.402476,82.578260,common_period
+Reseller,sales_group,Pacific,Pacific,1713,125,4948,34,117,2012-12-28,2013-11-29,12,12,0,2.308073,2.814888,common_period
+Internet,sales_country,Australia,Australia,11817,6065,11817,3427,158,2010-12-29,2013-11-29,998,36,0,22.394254,22.394254,common_period
+Internet,sales_country,Canada,Canada,6527,2912,6527,1465,149,2010-12-29,2013-11-29,563,36,0,12.369239,12.369239,common_period
+Internet,sales_country,France,France,4879,2216,4879,1615,155,2010-12-29,2013-11-29,660,36,0,9.246134,9.246134,common_period
+Internet,sales_country,Germany,Germany,4934,2216,4934,1592,158,2011-01-01,2013-11-29,680,35,0,9.350364,9.350364,common_period
+Internet,sales_country,United Kingdom,United Kingdom,6038,2692,6038,1771,155,2010-12-31,2013-11-29,722,36,0,11.442541,11.442541,common_period
+Internet,sales_country,United States,United States,18573,8435,18573,6932,158,2010-12-29,2013-11-29,974,36,0,35.197468,35.197468,common_period
+Reseller,sales_country,Australia,Australia,1713,125,4948,34,117,2012-12-28,2013-11-29,12,12,0,2.308073,2.814888,common_period
+Reseller,sales_country,Canada,Canada,11444,692,41761,106,329,2010-12-29,2013-11-29,36,33,0,19.480077,18.805357,common_period
+Reseller,sales_country,France,France,3530,188,14348,34,265,2011-12-29,2013-11-29,24,24,0,6.692851,5.800674,common_period
+Reseller,sales_country,Germany,Germany,1839,129,7380,32,157,2012-12-28,2013-11-29,16,12,0,3.442517,3.021937,common_period
+Reseller,sales_country,United Kingdom,United Kingdom,3520,188,13193,38,273,2011-12-29,2013-11-29,24,24,0,6.154083,5.784241,common_period
+Reseller,sales_country,United States,United States,38809,2474,132748,391,333,2010-12-29,2013-11-29,36,33,0,61.922399,63.772903,common_period
+Internet,sales_territory,1,United States | Northwest,7742,3543,7742,2940,157,2010-12-29,2013-11-29,755,36,0,14.671771,14.671771,common_period
+Internet,sales_territory,10,United Kingdom | United Kingdom,6038,2692,6038,1771,155,2010-12-31,2013-11-29,722,36,0,11.442541,11.442541,common_period
+Internet,sales_territory,2,United States | Northeast,22,9,22,7,16,2012-11-05,2013-11-26,9,7,0,0.041692,0.041692,common_period
+Internet,sales_territory,3,United States | Central,18,8,18,8,14,2012-11-20,2013-11-28,8,6,0,0.034112,0.034112,common_period
+Internet,sales_territory,4,United States | Southwest,10757,4861,10757,3967,158,2010-12-29,2013-11-29,857,36,0,20.385461,20.385461,common_period
+Internet,sales_territory,5,United States | Southeast,34,14,34,10,23,2012-01-30,2013-11-13,14,10,0,0.064433,0.064433,common_period
+Internet,sales_territory,6,Canada | Canada,6527,2912,6527,1465,149,2010-12-29,2013-11-29,563,36,0,12.369239,12.369239,common_period
+Internet,sales_territory,7,France | France,4879,2216,4879,1615,155,2010-12-29,2013-11-29,660,36,0,9.246134,9.246134,common_period
+Internet,sales_territory,8,Germany | Germany,4934,2216,4934,1592,158,2011-01-01,2013-11-29,680,35,0,9.350364,9.350364,common_period
+Internet,sales_territory,9,Australia | Australia,11817,6065,11817,3427,158,2010-12-29,2013-11-29,998,36,0,22.394254,22.394254,common_period
+Reseller,sales_territory,1,United States | Northwest,7872,536,27783,87,324,2010-12-29,2013-11-29,36,33,0,12.959819,12.935667,common_period
+Reseller,sales_territory,10,United Kingdom | United Kingdom,3520,188,13193,38,273,2011-12-29,2013-11-29,24,24,0,6.154083,5.784241,common_period
+Reseller,sales_territory,2,United States | Northeast,5809,342,19816,49,320,2010-12-29,2013-11-29,36,33,0,9.243486,9.545641,common_period
+Reseller,sales_territory,3,United States | Central,5812,376,19473,61,324,2010-12-29,2013-11-29,36,33,0,9.083488,9.550571,common_period
+Reseller,sales_territory,4,United States | Southwest,13379,751,46840,115,328,2010-12-29,2013-11-29,36,33,0,21.849257,21.985046,common_period
+Reseller,sales_territory,5,United States | Southeast,5937,469,18836,79,329,2010-12-29,2013-11-29,36,33,0,8.786349,9.755977,common_period
+Reseller,sales_territory,6,Canada | Canada,11444,692,41761,106,329,2010-12-29,2013-11-29,36,33,0,19.480077,18.805357,common_period
+Reseller,sales_territory,7,France | France,3530,188,14348,34,265,2011-12-29,2013-11-29,24,24,0,6.692851,5.800674,common_period
+Reseller,sales_territory,8,Germany | Germany,1839,129,7380,32,157,2012-12-28,2013-11-29,16,12,0,3.442517,3.021937,common_period
+Reseller,sales_territory,9,Australia | Australia,1713,125,4948,34,117,2012-12-28,2013-11-29,12,12,0,2.308073,2.814888,common_period
+Internet,buyer_country,AU | Australia,Australia,11817,6065,11817,3427,158,2010-12-29,2013-11-29,998,36,0,22.394254,22.394254,common_period
+Internet,buyer_country,CA | Canada,Canada,6527,2912,6527,1465,149,2010-12-29,2013-11-29,563,36,0,12.369239,12.369239,common_period
+Internet,buyer_country,DE | Germany,Germany,4934,2216,4934,1592,158,2011-01-01,2013-11-29,680,35,0,9.350364,9.350364,common_period
+Internet,buyer_country,FR | France,France,4879,2216,4879,1615,155,2010-12-29,2013-11-29,660,36,0,9.246134,9.246134,common_period
+Internet,buyer_country,GB | United Kingdom,United Kingdom,6038,2692,6038,1771,155,2010-12-31,2013-11-29,722,36,0,11.442541,11.442541,common_period
+Internet,buyer_country,US | United States,United States,18573,8435,18573,6932,158,2010-12-29,2013-11-29,974,36,0,35.197468,35.197468,common_period
+Reseller,buyer_country,AU | Australia,Australia,1713,125,4948,34,117,2012-12-28,2013-11-29,12,12,0,2.308073,2.814888,common_period
+Reseller,buyer_country,CA | Canada,Canada,11444,692,41761,106,329,2010-12-29,2013-11-29,36,33,0,19.480077,18.805357,common_period
+Reseller,buyer_country,DE | Germany,Germany,1839,129,7380,32,157,2012-12-28,2013-11-29,16,12,0,3.442517,3.021937,common_period
+Reseller,buyer_country,FR | France,France,3530,188,14348,34,265,2011-12-29,2013-11-29,24,24,0,6.692851,5.800674,common_period
+Reseller,buyer_country,GB | United Kingdom,United Kingdom,3520,188,13193,38,273,2011-12-29,2013-11-29,24,24,0,6.154083,5.784241,common_period
+Reseller,buyer_country,US | United States,United States,38809,2474,132748,391,333,2010-12-29,2013-11-29,36,33,0,61.922399,63.772903,common_period
+Internet,buyer_state,AU | Australia | NSW | New South Wales,Australia | New South Wales,5166,2635,5166,1483,156,2010-12-29,2013-11-29,821,36,0,9.790024,9.790024,common_period
+Internet,buyer_state,AU | Australia | QLD | Queensland,Australia | Queensland,2576,1310,2576,750,146,2010-12-30,2013-11-29,620,36,0,4.881747,4.881747,common_period
+Internet,buyer_state,AU | Australia | SA | South Australia,Australia | South Australia,762,413,762,231,126,2010-12-30,2013-11-28,302,36,0,1.444057,1.444057,common_period
+Internet,buyer_state,AU | Australia | TAS | Tasmania,Australia | Tasmania,362,184,362,104,102,2011-01-07,2013-11-27,166,31,0,0.686022,0.686022,common_period
+Internet,buyer_state,AU | Australia | VIC | Victoria,Australia | Victoria,2951,1523,2951,859,150,2011-01-02,2013-11-29,652,35,0,5.592404,5.592404,common_period
+Internet,buyer_state,CA | Canada | AB | Alberta,Canada | Alberta,27,13,27,10,24,2011-06-18,2013-10-25,13,11,0,0.051167,0.051167,common_period
+Internet,buyer_state,CA | Canada | BC | British Columbia,Canada | British Columbia,6497,2898,6497,1454,149,2010-12-29,2013-11-29,560,36,0,12.312386,12.312386,common_period
+Internet,buyer_state,CA | Canada | ON | Ontario,Canada | Ontario,3,1,3,1,3,2013-02-04,2013-02-04,1,1,0,0.005685,0.005685,common_period
+Internet,buyer_state,DE | Germany | BB | Brandenburg,Germany | Brandenburg,85,39,85,27,49,2011-02-17,2013-11-25,38,18,0,0.161082,0.161082,common_period
+Internet,buyer_state,DE | Germany | BY | Bayern,Germany | Bayern,624,285,624,202,112,2011-01-03,2013-11-29,219,35,0,1.182535,1.182535,common_period
+Internet,buyer_state,DE | Germany | HE | Hessen,Germany | Hessen,1082,489,1082,342,134,2011-01-05,2013-11-29,327,34,0,2.050485,2.050485,common_period
+Internet,buyer_state,DE | Germany | HH | Hamburg,Germany | Hamburg,838,370,838,270,120,2011-04-10,2013-11-27,260,31,0,1.588084,1.588084,common_period
+Internet,buyer_state,DE | Germany | NW | Nordrhein-Westfalen,Germany | Nordrhein-Westfalen,1113,488,1113,364,134,2011-01-01,2013-11-29,324,35,0,2.109233,2.109233,common_period
+Internet,buyer_state,DE | Germany | SL | Saarland,Germany | Saarland,1192,545,1192,387,141,2011-01-17,2013-11-28,340,33,0,2.258945,2.258945,common_period
+Internet,buyer_state,FR | France | 17 | Charente-Maritime,France | Charente-Maritime,67,28,67,20,38,2011-05-13,2013-10-30,26,17,0,0.126971,0.126971,common_period
+Internet,buyer_state,FR | France | 31 | Garonne (Haute),France | Garonne (Haute),96,38,96,27,51,2011-03-21,2013-11-15,37,19,0,0.181928,0.181928,common_period
+Internet,buyer_state,FR | France | 41 | Loir et Cher,France | Loir et Cher,48,19,48,15,31,2011-11-14,2013-10-31,18,10,0,0.090964,0.090964,common_period
+Internet,buyer_state,FR | France | 45 | Loiret,France | Loiret,166,74,166,54,65,2011-01-21,2013-11-26,67,25,0,0.314585,0.314585,common_period
+Internet,buyer_state,FR | France | 57 | Moselle,France | Moselle,171,74,171,52,68,2011-01-20,2013-11-27,67,23,0,0.324060,0.324060,common_period
+Internet,buyer_state,FR | France | 59 | Nord,France | Nord,735,339,735,252,120,2011-02-21,2013-11-29,251,33,0,1.392890,1.392890,common_period
+Internet,buyer_state,FR | France | 62 | Pas de Calais,France | Pas de Calais,44,17,44,15,28,2012-02-25,2013-11-15,16,9,0,0.083384,0.083384,common_period
+Internet,buyer_state,FR | France | 75 | Seine (Paris),France | Seine (Paris),1019,454,1019,331,134,2011-01-11,2013-11-29,313,33,0,1.931095,1.931095,common_period
+Internet,buyer_state,FR | France | 77 | Seine et Marne,France | Seine et Marne,170,81,170,55,76,2011-03-07,2013-11-29,74,25,0,0.322165,0.322165,common_period
+Internet,buyer_state,FR | France | 78 | Yveline,France | Yveline,410,198,410,147,99,2011-01-11,2013-11-25,169,28,0,0.776986,0.776986,common_period
+Internet,buyer_state,FR | France | 80 | Somme,France | Somme,62,28,62,21,39,2011-05-19,2013-11-11,28,17,0,0.117495,0.117495,common_period
+Internet,buyer_state,FR | France | 91 | Essonne,France | Essonne,466,208,466,139,106,2011-01-08,2013-11-27,170,34,0,0.883111,0.883111,common_period
+Internet,buyer_state,FR | France | 92 | Hauts de Seine,France | Hauts de Seine,472,229,472,178,106,2011-01-24,2013-11-27,185,32,0,0.894482,0.894482,common_period
+Internet,buyer_state,FR | France | 93 | Seine Saint Denis,France | Seine Saint Denis,767,345,767,259,119,2010-12-29,2013-11-27,241,33,0,1.453532,1.453532,common_period
+Internet,buyer_state,FR | France | 94 | Val de Marne,France | Val de Marne,75,31,75,26,42,2011-02-28,2013-11-23,30,16,0,0.142132,0.142132,common_period
+Internet,buyer_state,FR | France | 95 | Val d'Oise,France | Val d'Oise,111,53,111,24,40,2011-03-31,2013-11-17,48,16,0,0.210355,0.210355,common_period
+Internet,buyer_state,GB | United Kingdom | ENG | England,United Kingdom | England,6038,2692,6038,1771,155,2010-12-31,2013-11-29,722,36,0,11.442541,11.442541,common_period
+Internet,buyer_state,US | United States | AL | Alabama,United States | Alabama,1,1,1,1,1,2013-05-14,2013-05-14,1,1,0,0.001895,0.001895,common_period
+Internet,buyer_state,US | United States | AZ | Arizona,United States | Arizona,2,2,2,2,2,2012-11-19,2013-04-03,2,2,0,0.003790,0.003790,common_period
+Internet,buyer_state,US | United States | CA | California,United States | California,10740,4854,10740,3961,158,2010-12-29,2013-11-29,857,36,0,20.353244,20.353244,common_period
+Internet,buyer_state,US | United States | FL | Florida,United States | Florida,9,4,9,2,9,2012-06-30,2013-10-16,4,4,0,0.017056,0.017056,common_period
+Internet,buyer_state,US | United States | GA | Georgia,United States | Georgia,7,4,7,3,6,2012-01-30,2013-11-07,4,4,0,0.013266,0.013266,common_period
+Internet,buyer_state,US | United States | IL | Illinois,United States | Illinois,14,6,14,6,12,2012-11-20,2013-11-28,6,5,0,0.026531,0.026531,common_period
+Internet,buyer_state,US | United States | KY | Kentucky,United States | Kentucky,5,2,5,1,5,2013-05-03,2013-10-14,2,2,0,0.009475,0.009475,common_period
+Internet,buyer_state,US | United States | MA | Massachusetts,United States | Massachusetts,1,1,1,1,1,2012-11-05,2012-11-05,1,1,0,0.001895,0.001895,common_period
+Internet,buyer_state,US | United States | MN | Minnesota,United States | Minnesota,1,1,1,1,1,2013-08-20,2013-08-20,1,1,0,0.001895,0.001895,common_period
+Internet,buyer_state,US | United States | MO | Missouri,United States | Missouri,3,1,3,1,3,2013-05-25,2013-05-25,1,1,0,0.005685,0.005685,common_period
+Internet,buyer_state,US | United States | MS | Mississippi,United States | Mississippi,2,1,2,1,2,2013-08-25,2013-08-25,1,1,0,0.003790,0.003790,common_period
+Internet,buyer_state,US | United States | MT | Montana,United States | Montana,3,1,3,1,3,2013-05-24,2013-05-24,1,1,0,0.005685,0.005685,common_period
+Internet,buyer_state,US | United States | NC | North Carolina,United States | North Carolina,2,1,2,1,2,2013-02-11,2013-02-11,1,1,0,0.003790,0.003790,common_period
+Internet,buyer_state,US | United States | NY | New York,United States | New York,6,2,6,2,6,2013-05-22,2013-11-04,2,2,0,0.011371,0.011371,common_period
+Internet,buyer_state,US | United States | OH | Ohio,United States | Ohio,15,6,15,4,12,2013-02-02,2013-11-26,6,5,0,0.028426,0.028426,common_period
+Internet,buyer_state,US | United States | OR | Oregon,United States | Oregon,2425,1109,2425,918,137,2010-12-29,2013-11-29,481,36,0,4.595588,4.595588,common_period
+Internet,buyer_state,US | United States | SC | South Carolina,United States | South Carolina,8,1,8,1,8,2013-11-13,2013-11-13,1,1,0,0.015161,0.015161,common_period
+Internet,buyer_state,US | United States | TX | Texas,United States | Texas,15,5,15,4,14,2012-04-14,2013-11-09,5,4,0,0.028426,0.028426,common_period
+Internet,buyer_state,US | United States | UT | Utah,United States | Utah,6,3,6,2,6,2011-06-19,2013-05-29,3,3,0,0.011371,0.011371,common_period
+Internet,buyer_state,US | United States | WA | Washington,United States | Washington,5301,2427,5301,2017,156,2011-01-03,2013-11-29,657,35,0,10.045861,10.045861,common_period
+Internet,buyer_state,US | United States | WY | Wyoming,United States | Wyoming,7,3,7,2,7,2011-10-10,2013-10-16,3,3,0,0.013266,0.013266,common_period
+Reseller,buyer_state,AU | Australia | NSW | New South Wales,Australia | New South Wales,1160,86,3433,24,117,2012-12-28,2013-11-29,12,12,0,1.601377,1.906170,common_period
+Reseller,buyer_state,AU | Australia | QLD | Queensland,Australia | Queensland,35,4,61,1,18,2012-12-28,2013-09-29,4,4,0,0.028454,0.057514,common_period
+Reseller,buyer_state,AU | Australia | SA | South Australia,Australia | South Australia,87,11,198,3,38,2013-01-28,2013-11-29,8,8,0,0.092360,0.142963,common_period
+Reseller,buyer_state,AU | Australia | VIC | Victoria,Australia | Victoria,431,24,1256,6,59,2012-12-28,2013-11-29,12,12,0,0.585881,0.708241,common_period
+Reseller,buyer_state,CA | Canada | AB | Alberta,Canada | Alberta,1086,75,4410,13,212,2011-01-29,2013-11-29,28,28,0,2.057114,1.784570,common_period
+Reseller,buyer_state,CA | Canada | BC | British Columbia,Canada | British Columbia,2365,113,8943,17,298,2010-12-29,2013-11-29,36,33,0,4.171603,3.886287,common_period
+Reseller,buyer_state,CA | Canada | MB | Manitoba,Canada | Manitoba,53,12,114,1,31,2011-01-29,2013-10-29,12,12,0,0.053177,0.087092,common_period
+Reseller,buyer_state,CA | Canada | NB | Brunswick,Canada | Brunswick,356,8,1605,1,115,2011-12-29,2013-09-29,8,8,0,0.748678,0.584997,common_period
+Reseller,buyer_state,CA | Canada | ON | Ontario,Canada | Ontario,5260,338,19099,51,324,2010-12-29,2013-11-29,36,33,0,8.909030,8.643497,common_period
+Reseller,buyer_state,CA | Canada | QC | Quebec,Canada | Quebec,2324,146,7590,23,306,2010-12-29,2013-11-29,36,33,0,3.540475,3.818914,common_period
+Reseller,buyer_state,DE | Germany | BB | Brandenburg,Germany | Brandenburg,89,5,218,2,38,2012-12-28,2013-09-29,4,4,0,0.101690,0.146249,common_period
+Reseller,buyer_state,DE | Germany | BY | Bayern,Germany | Bayern,190,15,893,3,71,2012-12-28,2013-11-29,13,12,0,0.416554,0.312218,common_period
+Reseller,buyer_state,DE | Germany | HE | Hessen,Germany | Hessen,249,22,1135,5,74,2013-01-28,2013-11-29,10,8,0,0.529439,0.409169,common_period
+Reseller,buyer_state,DE | Germany | HH | Hamburg,Germany | Hamburg,287,32,1174,7,83,2012-12-28,2013-10-29,10,8,0,0.547631,0.471613,common_period
+Reseller,buyer_state,DE | Germany | NW | Nordrhein-Westfalen,Germany | Nordrhein-Westfalen,298,23,1174,5,110,2012-12-28,2013-11-29,12,12,0,0.547631,0.489689,common_period
+Reseller,buyer_state,DE | Germany | SL | Saarland,Germany | Saarland,726,32,2786,10,117,2012-12-28,2013-11-29,12,12,0,1.299574,1.193000,common_period
+Reseller,buyer_state,FR | France | 31 | Garonne (Haute),France | Garonne (Haute),123,4,578,1,43,2013-01-28,2013-10-29,4,4,0,0.269617,0.202120,common_period
+Reseller,buyer_state,FR | France | 41 | Loir et Cher,France | Loir et Cher,406,15,1523,2,153,2012-02-29,2013-11-29,8,8,0,0.710427,0.667160,common_period
+Reseller,buyer_state,FR | France | 45 | Loiret,France | Loiret,628,16,3020,2,201,2012-01-29,2013-11-29,16,16,0,1.408727,1.031961,common_period
+Reseller,buyer_state,FR | France | 59 | Nord,France | Nord,67,7,158,2,37,2013-01-28,2013-11-29,7,7,0,0.073702,0.110098,common_period
+Reseller,buyer_state,FR | France | 62 | Pas de Calais,France | Pas de Calais,78,8,304,1,43,2012-02-29,2013-11-29,8,8,0,0.141806,0.128174,common_period
+Reseller,buyer_state,FR | France | 75 | Seine (Paris),France | Seine (Paris),1030,53,4278,11,234,2011-12-29,2013-11-29,19,19,0,1.995541,1.692548,common_period
+Reseller,buyer_state,FR | France | 77 | Seine et Marne,France | Seine et Marne,55,8,79,2,28,2012-04-30,2013-10-29,6,6,0,0.036851,0.090379,common_period
+Reseller,buyer_state,FR | France | 91 | Essonne,France | Essonne,152,11,381,2,60,2012-02-29,2013-11-29,11,11,0,0.177723,0.249774,common_period
+Reseller,buyer_state,FR | France | 92 | Hauts de Seine,France | Hauts de Seine,507,38,2369,6,170,2011-12-29,2013-10-29,16,16,0,1.105057,0.833128,common_period
+Reseller,buyer_state,FR | France | 93 | Seine Saint Denis,France | Seine Saint Denis,150,12,315,3,51,2013-01-28,2013-11-29,8,8,0,0.146937,0.246488,common_period
+Reseller,buyer_state,FR | France | 94 | Val de Marne,France | Val de Marne,70,8,219,1,41,2012-01-29,2013-10-29,8,8,0,0.102156,0.115028,common_period
+Reseller,buyer_state,FR | France | 95 | Val d'Oise,France | Val d'Oise,264,8,1124,1,104,2012-01-29,2013-10-29,8,8,0,0.524308,0.433818,common_period
+Reseller,buyer_state,GB | United Kingdom | ENG | England,United Kingdom | England,3520,188,13193,38,273,2011-12-29,2013-11-29,24,24,0,6.154083,5.784241,common_period
+Reseller,buyer_state,US | United States | AL | Alabama,United States | Alabama,41,20,87,4,33,2011-12-29,2013-11-29,17,17,0,0.040583,0.067373,common_period
+Reseller,buyer_state,US | United States | AZ | Arizona,United States | Arizona,1151,65,4010,12,250,2011-03-01,2013-11-29,28,28,0,1.870528,1.891381,common_period
+Reseller,buyer_state,US | United States | CA | California,United States | California,6920,418,24302,65,323,2010-12-29,2013-11-29,36,33,0,11.336051,11.371292,common_period
+Reseller,buyer_state,US | United States | CO | Colorado,United States | Colorado,1673,64,6703,8,262,2011-01-29,2013-11-29,32,30,0,3.126720,2.749158,common_period
+Reseller,buyer_state,US | United States | CT | Connecticut,United States | Connecticut,913,59,2421,8,254,2011-01-29,2013-11-29,33,30,0,1.129314,1.500288,common_period
+Reseller,buyer_state,US | United States | FL | Florida,United States | Florida,1851,154,6117,25,296,2010-12-29,2013-11-29,36,33,0,2.853371,3.041656,common_period
+Reseller,buyer_state,US | United States | GA | Georgia,United States | Georgia,862,72,2601,13,189,2010-12-29,2013-11-29,36,33,0,1.213277,1.416482,common_period
+Reseller,buyer_state,US | United States | ID | Idaho,United States | Idaho,170,13,465,3,76,2011-12-29,2013-09-29,10,10,0,0.216907,0.279353,common_period
+Reseller,buyer_state,US | United States | IL | Illinois,United States | Illinois,470,67,1511,14,154,2011-01-29,2013-11-29,32,30,0,0.704830,0.772328,common_period
+Reseller,buyer_state,US | United States | IN | Indiana,United States | Indiana,905,65,2886,9,229,2010-12-29,2013-11-29,31,31,0,1.346220,1.487142,common_period
+Reseller,buyer_state,US | United States | KY | Kentucky,United States | Kentucky,211,21,462,5,104,2011-03-01,2013-11-29,20,20,0,0.215507,0.346726,common_period
+Reseller,buyer_state,US | United States | MA | Massachusetts,United States | Massachusetts,134,24,272,4,55,2010-12-29,2013-11-29,20,20,0,0.126879,0.220196,common_period
+Reseller,buyer_state,US | United States | ME | Maine,United States | Maine,385,12,2056,2,115,2012-01-29,2013-10-29,8,8,0,0.959054,0.632651,common_period
+Reseller,buyer_state,US | United States | MI | Michigan,United States | Michigan,1389,104,4462,16,259,2010-12-29,2013-11-29,36,33,0,2.081370,2.282475,common_period
+Reseller,buyer_state,US | United States | MN | Minnesota,United States | Minnesota,505,36,1556,6,168,2011-01-29,2013-11-29,24,22,0,0.725821,0.829841,common_period
+Reseller,buyer_state,US | United States | MO | Missouri,United States | Missouri,1284,67,4006,11,269,2010-12-29,2013-11-29,36,33,0,1.868662,2.109933,common_period
+Reseller,buyer_state,US | United States | MS | Mississippi,United States | Mississippi,344,15,1146,3,105,2010-12-29,2012-10-28,15,15,0,0.534570,0.565278,common_period
+Reseller,buyer_state,US | United States | MT | Montana,United States | Montana,39,15,60,3,31,2011-05-01,2013-11-29,15,15,0,0.027988,0.064087,common_period
+Reseller,buyer_state,US | United States | NC | North Carolina,United States | North Carolina,806,41,2104,7,243,2011-01-29,2013-11-29,16,16,0,0.981444,1.324460,common_period
+Reseller,buyer_state,US | United States | NH | New Hampshire,United States | New Hampshire,1264,48,4550,5,237,2010-12-29,2013-11-29,36,33,0,2.122419,2.077068,common_period
+Reseller,buyer_state,US | United States | NM | New Mexico,United States | New Mexico,523,20,2136,3,171,2010-12-29,2013-11-29,20,19,0,0.996371,0.859420,common_period
+Reseller,buyer_state,US | United States | NV | Nevada,United States | Nevada,656,49,2691,7,172,2011-01-29,2013-11-29,25,23,0,1.255259,1.077972,common_period
+Reseller,buyer_state,US | United States | NY | New York,United States | New York,1370,51,5319,7,285,2011-01-29,2013-11-29,24,22,0,2.481131,2.251253,common_period
+Reseller,buyer_state,US | United States | OH | Ohio,United States | Ohio,820,77,2285,12,241,2010-12-29,2013-11-29,31,28,0,1.065874,1.347465,common_period
+Reseller,buyer_state,US | United States | OR | Oregon,United States | Oregon,1134,83,3181,17,254,2011-01-29,2013-11-29,28,26,0,1.483828,1.863446,common_period
+Reseller,buyer_state,US | United States | RI | Rhode Island,United States | Rhode Island,18,6,27,2,11,2011-05-01,2013-04-30,6,6,0,0.012595,0.029579,common_period
+Reseller,buyer_state,US | United States | SC | South Carolina,United States | South Carolina,150,21,474,3,70,2011-01-29,2013-10-29,17,15,0,0.221105,0.246488,common_period
+Reseller,buyer_state,US | United States | SD | South Dakota,United States | South Dakota,119,14,322,2,64,2011-01-29,2013-11-29,14,14,0,0.150202,0.195547,common_period
+Reseller,buyer_state,US | United States | TN | Tennessee,United States | Tennessee,1212,92,3605,14,224,2010-12-29,2013-11-29,36,33,0,1.681609,1.991619,common_period
+Reseller,buyer_state,US | United States | TX | Texas,United States | Texas,4785,248,16392,35,309,2010-12-29,2013-11-29,36,33,0,7.646307,7.862953,common_period
+Reseller,buyer_state,US | United States | UT | Utah,United States | Utah,914,57,3393,9,182,2011-01-29,2013-11-29,32,30,0,1.582718,1.501931,common_period
+Reseller,buyer_state,US | United States | VA | Virginia,United States | Virginia,460,33,2240,5,147,2010-12-29,2013-11-29,28,28,0,1.044883,0.755895,common_period
+Reseller,buyer_state,US | United States | WA | Washington,United States | Washington,4574,288,16388,44,322,2010-12-29,2013-11-29,36,33,0,7.644441,7.516227,common_period
+Reseller,buyer_state,US | United States | WI | Wisconsin,United States | Wisconsin,372,24,913,4,136,2011-03-01,2013-11-29,15,15,0,0.425883,0.611289,common_period
+Reseller,buyer_state,US | United States | WY | Wyoming,United States | Wyoming,385,31,1605,4,101,2010-12-29,2013-09-29,19,19,0,0.748678,0.632651,common_period

@@ -1,0 +1,2 @@
+database,reference_date,sales_lines,channel_orders,units_sold,observed_buyers,buyer_currency_groups,observed_sales_territories,observed_sales_country_groups,observed_known_sales_countries,observed_buyer_country_groups,common_period_start,common_period_end,common_period_sales_lines,multi_territory_orders,multi_territory_buyers,territory_mismatch_lines,validation_checks,failed_checks,validation_status,currency_conversion
+EnterpriseBI_Portfolio,2014-01-29,121253,31455,274776,19119,19521,10,6,6,6,2010-12-29,2013-11-29,113623,0,0,0,2648,0,PASS,NOT_APPLIED

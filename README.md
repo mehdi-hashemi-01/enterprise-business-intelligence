@@ -9,9 +9,9 @@
 ![SQL Server](https://img.shields.io/badge/SQL_Server-Reporting_Model-CC2927?logo=microsoftsqlserver&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power_BI-Planned-F2C811?logo=powerbi&logoColor=black)
 [![Dataset](https://img.shields.io/badge/Dataset-AdventureWorksDW-087E8B)](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure)
-![Status](https://img.shields.io/badge/Analysis-Stage_11_Validated-158A87)
+![Status](https://img.shields.io/badge/Analysis-Stage_12_Geographic_Analysis-158A87)
 
-[Overview](#overview) · [Results](#results) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
+[Overview](#overview) · [Results](#results) · [Geographic analysis](#stage-12--sales-territory-and-geographic-performance-analysis) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
 </div>
 
@@ -43,6 +43,8 @@ Stage 10 passed **383 of 383 validation checks**, covering 18,484 internet custo
 
 Stage 11 passed **130 of 130 configured checks**, reconciling 19,119 observed channel-buyers and 31,455 orders to Stage 10. The 65 first-observed acquisition cohorts contain 632 eligible monthly retention cells. Reseller repeat purchasing is strongly concentrated around a 91–92-day interval: 88.06% of buyers with an eligible 180-day window placed a second order, compared with 10.75% of internet buyers. Internet first-observed acquisition increased from 3,225 in 2012 to 12,523 in 2013. Different purchase cadences and observation windows make a common churn threshold inappropriate.
 
+Stage 12 shows where the channels diverged. Between January–October 2012 and the same months in 2013, the U.S. Southwest gained about **8,300 internet units** and lost about **1,000 reseller units**. France added about 5,400 reseller units. Over the shared reporting period, its five largest USD-key resellers accounted for roughly 60% of sales in that group, while the group's product gross margin was about −0.46%.
+
 ## Results
 
 | Business question | Result | Detail |
@@ -72,11 +74,9 @@ Stage 11 passed **130 of 130 configured checks**, reconciling 19,119 observed ch
 | Are exchange-rate keys complete? | All **121,253** sales lines matched a positive rate pair; no conversion applied. | [Rate coverage](reports/tables/05_currency_rate_coverage.csv) |
 | Are targets ready for attainment reporting? | 149 of 153 employee-quarter groups match reseller activity; 10 repeated groups remain under review. | [Quota readiness](reports/tables/05_quota_readiness.csv) |
 | Is the latest inventory snapshot complete? | 606 of 606 observed product dimension members have positive recorded balances on 2014-06-30; 3,319 historical negative balances remain. | [Inventory KPIs](reports/tables/05_inventory_kpis.csv) |
-
 | Did the monthly and annual trend queries reconcile? | **2,853 of 2,853** checks passed; all Stage 05 sales activity totals retained. | [Trend summary](reports/tables/06_trend_summary.csv) |
 | What changed in the internet channel during 2013? | In matched January–October periods, units rose **1,523.82%** and orders rose 556.76%. | [Matched-year activity](reports/tables/06_comparable_channel_years.csv) |
 | Did higher reseller sales improve profitability? | In the matched USD-key comparison, recorded sales rose 12.42% while gross margin fell from 4.12% to -1.04%. | [Matched currency comparisons](reports/tables/06_comparable_currency_years.csv) |
-
 | Can the drivers of internet unit growth be separated? | The 2012–2013 matched increase of 39,467 units comprises an estimated accounting contribution of 25,037 units from order count and 14,430 from units per order. | [Growth drivers](reports/tables/07_growth_drivers.csv) |
 | Can recurring seasonality be established? | Only three of 15 series meet the exploratory three-year coverage threshold; structural trend and sparse dates limit interpretation. | [Seasonality readiness](reports/tables/07_seasonality_readiness.csv) |
 | Are reseller losses attributable only to discounts? | No; 40 of 46 negative recorded currency-month margins are already negative before discounts. | [Margin alerts](reports/tables/07_margin_alerts.csv) |
@@ -91,6 +91,9 @@ Stage 11 passed **130 of 130 configured checks**, reconciling 19,119 observed ch
 | How quickly do buyers make a second purchase? | Among observed repeaters, median elapsed time is **369 days** for internet buyers and **92 days** for resellers. | [Lifecycle summary](reports/tables/11_lifecycle_summary.csv) |
 | How different are eligible 180-day repeat rates? | **10.75%** Internet versus **88.06%** Reseller; different purchase cadences and eligible populations. | [Repeat windows](reports/tables/11_repeat_windows.csv) |
 | Can absence of purchase be treated as churn? | No; 1,955 of the 2,216 internet buyers first observed in 2011 eventually repeat despite no recorded activity during M1–M12. | [Cohort retention](reports/tables/11_cohort_retention.csv) · [Buyer lifecycle](reports/tables/11_buyer_lifecycle.csv) |
+| Where did channel volumes move in opposite directions? | The U.S. Southwest recorded the largest internet increase and the largest reseller decline in matched January–October periods. | [Territory changes](assets/figures/12_territory_unit_growth.png) |
+| Where do reseller losses coincide with high concentration? | In France the five largest buyers accounted for about 60% of USD-key sales, and the territory margin was approximately −0.46%. | [Margin](assets/figures/12_territory_gross_margin.png) · [Concentration](assets/figures/12_territory_concentration.png) |
+| Which internet buyers returned most often? | Australia led over all observed history (about 72%). Canada led within eligible 180-day windows (about 36%). | [Repeat by country](assets/figures/12_buyer_country_repeat.png) |
 
 ### Source warehouse coverage
 
@@ -1214,6 +1217,114 @@ No predictive churn model, survival estimate, consolidated currency amount or cu
 
 [Cohort retention](reports/tables/11_cohort_retention.csv) · [Pooled retention](reports/tables/11_cohort_age_summary.csv) · [Repeat windows](reports/tables/11_repeat_windows.csv) · [Lifecycle summary](reports/tables/11_lifecycle_summary.csv) · [Validation](reports/tables/11_validation.csv) · [Methodology](docs/11_customer_retention.md)
 
+### Stage 12 — Sales territory and geographic performance analysis
+
+**The U.S. Southwest led internet unit growth and had the largest reseller decline.** France and the U.S. Northwest each added about 5,000 reseller units in the matched months. Their margins tell different stories. Over the full shared period, the Northwest earned about 1.77% on USD-key reseller sales, while France lost about 0.46% of sales at the product level.
+
+The territory figures cover the shared period from **December 29, 2010 through November 29, 2013**. The growth comparison covers January–October 2012 and January–October 2013. Unit counts include all currency keys. Sales, margins, concentration and the RFM chart use only records labeled **USD [100]**, without currency conversion. Values estimated from bar lengths are rounded.
+
+#### Where did unit growth come from?
+
+Australia led internet unit volume over the shared period with about 11,800 units, ahead of the U.S. Southwest at 10,800. Resellers sold the most units in the Southwest (about 46,900), followed by Canada (41,800). Together, these two territories accounted for roughly 41% of the 214,378 reseller units recorded in Stage 05.
+
+![Units sold by transaction territory in the shared period](assets/figures/12_territory_unit_activity.png)
+
+The ranking changes when we compare the same ten months of 2012 and 2013. Stage 06 recorded an increase of **39,467 internet units** and **28,060 reseller units**. The table highlights seven territories that help explain those changes.
+
+| Territory | Internet unit change | Reseller unit change |
+|:--|--:|--:|
+| U.S. Southwest | +8,300 | −1,000 |
+| Australia | +7,900 | +3,900† |
+| U.S. Northwest | +6,000 | +5,000 |
+| Canada | +5,400 | +2,400 |
+| United Kingdom | +4,600 | +3,700 |
+| France | +3,700 | +5,400 |
+| Germany | +3,600 | +6,200† |
+
+*Selected territories, rounded to hundreds of units. † marks incomplete market or parent coverage.*
+
+![Territory contributions to January–October unit changes from 2012 to 2013](assets/figures/12_territory_unit_growth.png)
+
+The Southwest and Australia accounted for about **41% of the internet increase**. In the Southwest, the opposing channel trends raise a question about product mix. Stage 08 attributed 87.57% of internet unit growth across all territories to accessories and clothing. Comparing the same products in both channels would help establish whether the Southwest gains and losses involved overlapping products. The totals alone cannot establish that customers switched channels.
+
+Germany had the largest recorded reseller increase, but its coverage was incomplete, as was Australia's. France and the U.S. Northwest had the largest increases among territories without that warning. Missing observations can affect the size of the change, so the chart retains observed unit differences and flags gaps before any growth-rate comparison.
+
+#### Which markets generated sales and gross profit?
+
+Within the USD group, the United States accounted for about **8.7 million** in recorded internet net sales and **53.6 million** in reseller net sales. Stage 05 reported channel totals of 13.60 million and 57.72 million respectively for the same currency key and dates. That puts the U.S. share near **64% for internet sales and 93% for resellers**. Germany and France contributed about 2.4 million and 2.3 million respectively to internet sales. Australia led internet unit volume across currencies, so its absence from this sales chart illustrates how much the currency filter matters.
+
+![Recorded net sales by sales country for USD key 100](assets/figures/12_country_recorded_sales.png)
+
+Internet margins clustered near 41–42% in the U.S. Northwest, Southwest, France and Germany. The United Kingdom's roughly 53% margin came from just **three** internet buyers in this currency group. It provides little basis for setting a margin target for larger markets.
+
+![Weighted product gross margin by territory for USD key 100](assets/figures/12_territory_gross_margin.png)
+
+The reseller channel earned a **0.91%** product gross margin in the USD group overall. U.S. Central and Northwest each earned about 1.8%, while the Southwest and France recorded losses. Comparing margin with the share of sales from the five largest buyers helps narrow the investigation.
+
+| Reseller territory | Buyers | Top five share of net sales | Product gross margin |
+|:--|--:|--:|--:|
+| France | 30 | ≈60% | ≈−0.46% |
+| U.S. Central | 61 | ≈36% | ≈1.77% |
+| U.S. Northeast | 49 | ≈35% | ≈1.11% |
+| U.S. Southeast | 79 | ≈33% | ≈1.52% |
+| U.S. Northwest | 87 | ≈29% | ≈1.77% |
+| U.S. Southwest | 115 | ≈19% | ≈−0.08% |
+
+![Share of recorded net sales from each territory's five largest buyers](assets/figures/12_territory_concentration.png)
+
+**France.** Five of 30 accounts generated roughly 60% of sales. That works out to about 12% of sales per account in the top five, versus 1.6% for each of the other 25 on average. Average sales per account were therefore about **7.5 times as high** in the top five as in the remaining group. Compare gross profit, unit prices, discounts and product costs across these two groups before attributing the loss to either one.
+
+**U.S. Southwest.** The five largest accounts represented only 19% of sales, the lowest share among the six reseller territories shown. Start with a broader review of margins by product and order size, then check whether losses cluster in particular accounts. On the internet side, the five largest buyers accounted for less than 1% in both the Southwest and Northwest. Gray bars mark groups below the minimum buyer count. With just three internet buyers in the U.K. group, the top five cover 100% of sales by definition.
+
+#### How does repeat purchasing vary by buyer country?
+
+Australia led internet repeat purchasing over the full observed history. **Canada led within 180 days** among buyers with sufficient follow-up. The U.S. had the largest internet buyer population, yet only about 5% of eligible buyers placed a second order within that window.
+
+| Internet buyer country | Observed buyers | Historical repeat | Repeat within 180 days, eligible buyers |
+|:--|--:|--:|--:|
+| United States | 7,819 | ≈22% | ≈5% |
+| Australia | 3,591 | ≈72% | ≈14% |
+| United Kingdom | 1,913 | ≈45% | ≈13% |
+| France | 1,810 | ≈25% | ≈7% |
+| Germany | 1,780 | ≈28% | ≈3% |
+| Canada | 1,571 | ≈46% | ≈36% |
+
+![Historical and eligible 180-day repeat purchasing by buyer country and channel](assets/figures/12_buyer_country_repeat.png)
+
+The historical rate includes all observed buyers in each country. The 180-day rate includes only those meeting the Stage 11 follow-up rules. Subtracting these rates would give a misleading estimate of late repeat purchases. Canada’s 180-day rate was about **22 percentage points** above Australia’s. To see whether that gap persists across cohorts, compare buyers first observed in the same months and report the eligible buyer counts alongside each rate.
+
+Reseller 180-day rates were much closer together, at roughly 86–91%. All 34 observed French resellers placed another order at some point. That history can coexist with a negative margin in the French USD group, which covers 30 accounts. Account reviews should consider both ordering frequency and gross profit.
+
+#### Why do the RFM and repeat charts look different?
+
+Nearly 98% of Australian internet profiles and about 93% of U.K. internet profiles in the USD group were **Recent One-time Buyers**. The repeat chart counts orders across all currency keys for each buyer. Stage 10 scores each buyer separately within a channel and currency group, then Stage 12 groups the existing labels by country. An Australian buyer can therefore have several orders overall and just one recorded under USD.
+
+![Country mix of Stage 10 RFM segments within the USD group](assets/figures/12_buyer_country_segments.png)
+
+The U.S. and French internet profiles had a broader mix of segments, with roughly a quarter classified as Inactive in each country. Among resellers, Regular Customers represented about 43% of French profiles and 18% of U.S. profiles. These percentages describe the mix of profiles. Sales shares and gross profit require separate measures.
+
+#### Priorities for the channel analysis in Stage 13
+
+| Question | Comparison | Decision it supports |
+|:--|:--|:--|
+| Did the same products gain online and decline through resellers in the Southwest? | Compare matched SKUs by channel, separating order counts from units per order. | Decide whether to investigate individual products or a broader change in the assortment. |
+| Where did French reseller losses arise? | Calculate gross profit for the largest five accounts and the remaining 25 by SKU, keeping the USD filter fixed. | Decide whether to review account terms or product pricing first. |
+| Does Canada retain its lead in early repeat purchasing? | Compare eligible 180-day rates within common acquisition months and report sample sizes. | Decide whether to test an earlier follow-up campaign in another market. |
+
+#### Geographic definitions and checks
+
+Both channels show **100.0% agreement** at the displayed precision for territory keys and country labels across recorded order lines. Transaction territory identifies the sales assignment. Buyer geography comes from the customer or reseller record. Neither field establishes the shipping destination.
+
+![Agreement between transaction and buyer geography by order line](assets/figures/12_geography_alignment.png)
+
+The six country counts in the repeat chart sum to **18,484 internet buyers** and **635 resellers**, matching Stage 11. The analysis supports sales territory group, sales country, territory, buyer country and state/province. Orders and buyers can appear in more than one market, so distinct counts generally need to be recalculated at each reporting level.
+
+The scripts check monetary totals against Stage 05, matched months against Stage 06, buyer profiles against Stage 10 and order histories against Stage 11. The concentration report also includes the largest buyer’s share, the top 20% share and the Herfindahl–Hirschman Index (HHI).
+
+All **1,183 development checks** passed on a synthetic dataset of 38 lines and 34 channel-orders. The warehouse run requires a separate check of `12_summary.csv` and `12_validation.csv` before reporting a pass count.
+
+[Stage 12 methodology](docs/12_geographic_performance.md) · [Shared-period KPIs](reports/tables/05_sales_kpis_common_period.csv) · [Matched years](reports/tables/06_comparable_channel_years.csv) · [Repeat windows](reports/tables/11_repeat_windows.csv)
+
 ## Business questions
 
 | Reporting area | Question |
@@ -1249,7 +1360,7 @@ No predictive churn model, survival estimate, consolidated currency amount or cu
 | Repeated employee-quarter quota grains affect 20 records. | Clarify retained quota versions or additive targets before reporting attainment. |
 | Negative units balance affects 0.43% of inventory records. | Flag and interpret the records instead of discarding them or assigning a zero balance. |
 
-The first eleven stages establish validated sales activity, gross profitability, buyer-level segmentation and observed customer lifecycle measures. They do not yet establish a consolidated currency total, budget variance, target attainment or stockout events.
+Stages 01–11 establish the baseline for sales, profitability, segmentation and repeat purchasing. Stage 12 compares these measures across sales territories and buyer locations. Consolidated currency totals, budget variance, target attainment and stockout events remain outside these results.
 
 ## Definitions and limitations
 
@@ -1268,6 +1379,7 @@ The first eleven stages establish validated sales activity, gross profitability,
 - **Audit scope:** all 39 configured relationships passed, but they are reporting-model assumptions rather than a complete inventory of source SQL constraints. The product profile discrepancy is resolved. The reversed source date intervals remain a configured FAIL and the quota and inventory findings remain REVIEW. The technical load and KPI pass do not change the business-quality status. A pass rate counts configured checks, not clean records.
 - **Buyer segmentation:** RFM is relative to each channel/currency population. Repeat purchase rates describe observed history, not cohort retention; relative At Risk and Inactive labels are not verified churn. Buyer-level monetary value is not customer lifetime value. Buyers with multiple recorded keys are counted once per channel for non-monetary behavior, and scored separately by key.
 - **Retention:** cohort acquisition means the first observed purchase, not necessarily a customer’s first lifetime purchase. Monthly and fixed-day rates are restricted to eligible observation windows, and denominators may change with follow-up age. Missing months and censored windows are not zero activity. Historical inactivity and reactivation indicators do not establish churn.
+- **Geography** — Use transaction territory for sales performance and buyer geography for customer profiles. Match dates and currency filters before comparing markets. A country missing from a currency group may have sales under other keys.
 - **Sample data:** AdventureWorks is a fictional business. This project demonstrates a reporting and analysis workflow rather than making claims about a real company's performance.
 
 ## Dataset
@@ -1340,6 +1452,9 @@ The fact tables keep their own grain and share compatible dimensions. Relationsh
 | `sql/11_customer_orders.sql` | Read-only sales-line extraction for activity analysis | Deployed SQL warehouse | Order lines and buyer keys |
 | `scripts/11_analyze_customer_retention.py` | Cohorts, fixed-day repeat purchase, lifecycle and reconciliation | SQL query and validated Stage 10 reports | Nine CSV reports |
 | `scripts/11_plot_customer_retention.py` | Retention heatmaps, repeat rates and lifecycle figures | Validated Stage 11 reports | Seven PNG figures |
+| `sql/12_geographic_sales.sql` | Read-only geographic dimension joins retaining the sales fact grain | Deployed SQL warehouse | Geographic sales lines |
+| `scripts/12_analyze_geographic_performance.py` | Regional KPIs, coverage-aware growth, geographic alignment, concentration and buyer profiles | SQL query and validated Stage 05, 06, 10 and 11 reports | Eleven CSV reports |
+| `scripts/12_plot_geographic_performance.py` | Geographic activity, profitability, growth, alignment and customer visualizations | Validated Stage 12 reports | Eight PNG figures |
 
 ### Stage 01 — Data understanding output files
 
@@ -1589,6 +1704,35 @@ The nine exported CSV reports are from the actual local run. The seven PNG figur
 | [11_time_to_second_order.png](assets/figures/11_time_to_second_order.png) | Conditional second-order time distribution |
 | [11_reactivation_inactivity.png](assets/figures/11_reactivation_inactivity.png) | Observed reactivation and historical inactivity |
 
+### Stage 12 — Analytical output files
+
+| Output | Contents |
+|:--|:--|
+| `12_market_activity.csv` | Observed market activity and unit/line shares |
+| `12_market_profitability.csv` | Recorded currency-grouped sales, costs, profit and margin |
+| `12_geography_alignment.csv` | Territory-key and country-label alignment |
+| `12_market_growth.csv` | Matched-year regional unit and order changes |
+| `12_market_currency_growth.csv` | Matched-year regional monetary changes by currency key |
+| `12_territory_concentration.csv` | Top-buyer sales shares and HHI |
+| `12_buyer_country_profile.csv` | Historical repeat, eligible follow-up and lifecycle indicators |
+| `12_buyer_country_segments.csv` | RFM segment and profitability profile by recorded buyer geography |
+| `12_market_review.csv` | Configured margin, loss and concentration screening |
+| `12_summary.csv` | Analysis scope, coverage and validation status |
+| `12_validation.csv` | Configured reconciliation and analytical checks |
+
+### Stage 12 — Figures
+
+| Figure | Purpose |
+|:--|:--|
+| [12_territory_unit_activity.png](assets/figures/12_territory_unit_activity.png) | Units sold by transaction territory in the shared period |
+| [12_territory_unit_growth.png](assets/figures/12_territory_unit_growth.png) | Territory contributions to January–October unit changes from 2012 to 2013 |
+| [12_country_recorded_sales.png](assets/figures/12_country_recorded_sales.png) | Recorded net sales by sales country for USD key 100 |
+| [12_territory_gross_margin.png](assets/figures/12_territory_gross_margin.png) | Weighted product gross margin by territory for USD key 100 |
+| [12_territory_concentration.png](assets/figures/12_territory_concentration.png) | Share of recorded net sales from each territory's five largest buyers |
+| [12_buyer_country_repeat.png](assets/figures/12_buyer_country_repeat.png) | Historical and eligible 180-day repeat purchasing by buyer country and channel |
+| [12_buyer_country_segments.png](assets/figures/12_buyer_country_segments.png) | Country mix of Stage 10 RFM segments within the USD group |
+| [12_geography_alignment.png](assets/figures/12_geography_alignment.png) | Agreement between transaction and buyer geography by order line |
+
 ### Implementation status
 
 | Stage | Activity | Status |
@@ -1604,7 +1748,8 @@ The nine exported CSV reports are from the actual local run. The seven PNG figur
 | 09 | Product profitability analysis | Complete; 180 / 180 validations passed on exported reports |
 | 10 | Customer segmentation and RFM | Complete; 383 / 383 validations passed |
 | 11 | Customer retention and cohort analysis | Complete; 130 / 130 validations passed |
-| 12–13 | Territory and channel analysis | Planned |
+| 12 | Sales territory and geographic performance | Eight figures analyzed. Warehouse validation count unconfirmed. |
+| 13 | Sales channel performance analysis | Planned |
 | 14–17 | Sales targets, financial performance, inventory and KPI validation | Planned |
 | 18–20 | Power BI semantic model, management dashboards and business report | Planned |
 
@@ -1664,9 +1809,13 @@ Run `scripts/10_analyze_customer_segmentation.py` using the working Stage 05 SQL
 
 Run `scripts/11_analyze_customer_retention.py` with the working Stage 10 SQL settings. Keep the Stage 10 summary, validation, buyer behavior and customer RFM reports in `reports/tables/`. After Stage 11 passes, run `scripts/11_plot_customer_retention.py`. See [Stage 11 methodology](docs/11_customer_retention.md).
 
-### 14. Generate the figures
+### 14. Analyze sales territory and geographic performance
 
-Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.py` and `scripts/03_plot_quality_results.py` in PyCharm after their respective CSV reports are available. Each exports three PNG figures to `assets/figures/`; `scripts/04_plot_dimensional_model.py` exports the design matrix and does not require the original data or a SQL Server connection. Run `scripts/05_plot_kpi_results.py` after the successful KPI execution to generate four additional result figures. After Stage 06 passes, run `scripts/06_plot_sales_trends.py` to generate five additional trend figures. Run `scripts/07_plot_growth_seasonality.py` after Stage 07 passes to generate six more growth and seasonality figures. After Stage 08 passes, run `scripts/08_plot_product_performance.py` to generate five additional product figures. After Stage 09 and Stage 10 pass, run their corresponding plot scripts to generate five profitability figures and six buyer-analysis figures. After Stage 11 passes, run its plot script to generate seven retention and lifecycle figures.
+Keep the validated Stage 05, 06, 10 and 11 reports listed in the [Stage 12 execution guide](docs/12_geographic_performance.md). Run `scripts/12_analyze_geographic_performance.py` using the working Stage 11 SQL Server settings. Confirm PASS in the summary and validation files, then run `scripts/12_plot_geographic_performance.py`. The latter uses recorded USD key [100] by default for financial figures; the setting can be changed without rerunning SQL.
+
+### 15. Generate the figures
+
+Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.py` and `scripts/03_plot_quality_results.py` in PyCharm after their respective CSV reports are available. Each exports three PNG figures to `assets/figures/`; `scripts/04_plot_dimensional_model.py` exports the design matrix and does not require the original data or a SQL Server connection. Run `scripts/05_plot_kpi_results.py` after the successful KPI execution to generate four additional result figures. After Stage 06 passes, run `scripts/06_plot_sales_trends.py` to generate five additional trend figures. Run `scripts/07_plot_growth_seasonality.py` after Stage 07 passes to generate six more growth and seasonality figures. After Stage 08 passes, run `scripts/08_plot_product_performance.py` to generate five additional product figures. After Stage 09 and Stage 10 pass, run their corresponding plot scripts to generate five profitability figures and six buyer-analysis figures. After Stage 11 passes, run its plot script to generate seven retention and lifecycle figures. After Stage 12 passes, run its plot script to generate eight geographic performance figures.
 
 ## Repository structure
 
@@ -1677,7 +1826,7 @@ Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.p
 | `scripts/` | Numbered Python inspection, preparation and plotting scripts |
 | `sql/` | SQL Server warehouse DDL, relationships, indexes, reporting views, KPI queries and reconciliation |
 | `reports/tables/` | Exported CSV summaries and analysis reports |
-| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures, five Stage 08 result figures, five Stage 09 result figures, six Stage 10 result figures, seven Stage 11 result figures and future dashboard screenshots |
+| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures, five Stage 08 result figures, five Stage 09 result figures, six Stage 10 result figures, seven Stage 11 result figures, eight Stage 12 figures and future dashboard screenshots |
 | `docs/` | KPI definitions and data-model documentation |
 | `powerbi/` | Semantic model, DAX measures and dashboard files |
 

@@ -1,0 +1,5 @@
+sales_channel,territory_alignment,country_alignment,sales_lines,order_count,units_sold,active_buyers,active_products,first_order_date,last_order_date,observed_order_days,observed_months,scope
+Internet,SAME_KEY,SAME_NAME,60398,27659,60398,18484,158,2010-12-29,2014-01-28,1124,38,all_time
+Reseller,SAME_KEY,SAME_NAME,60855,3796,214378,635,334,2010-12-29,2013-11-29,40,33,all_time
+Internet,SAME_KEY,SAME_NAME,52768,24536,52768,16802,158,2010-12-29,2013-11-29,1064,36,common_period
+Reseller,SAME_KEY,SAME_NAME,60855,3796,214378,635,334,2010-12-29,2013-11-29,40,33,common_period

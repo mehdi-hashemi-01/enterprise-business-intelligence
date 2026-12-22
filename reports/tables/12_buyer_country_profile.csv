@@ -1,0 +1,13 @@
+sales_channel,market_level,market_key,market_name,observed_buyers,sales_lines,order_count,units_sold,repeat_buyers,repeat_rate_pct,median_days_to_second_observed,eligible_180d_buyers,repeat_180d_buyers,repeat_180d_rate_pct,eligible_365d_buyers,repeat_365d_buyers,repeat_365d_rate_pct,buyers_inactive_90d,inactivity_90d_pct,buyers_with_reactivation
+Internet,buyer_country,AU | Australia,Australia,3591,13345,6718,13345,2581,71.874130,378.000000,2939,399,13.576046,1910,544,28.481675,2561,71.317182,2297
+Internet,buyer_country,CA | Canada,Canada,1571,7620,3375,7620,725,46.148950,117.000000,1155,417,36.103896,359,41,11.420613,1047,66.645449,540
+Internet,buyer_country,DE | Germany,Germany,1780,5625,2484,5625,501,28.146067,425.000000,1152,31,2.690972,535,174,32.523364,1315,73.876404,497
+Internet,buyer_country,FR | France,France,1810,5558,2484,5558,458,25.303867,421.500000,1141,80,7.011394,511,187,36.594912,1376,76.022099,442
+Internet,buyer_country,GB | United Kingdom,United Kingdom,1913,6906,3031,6906,862,45.060115,302.000000,1335,174,13.033708,598,242,40.468227,1372,71.719812,744
+Internet,buyer_country,US | United States,United States,7819,21344,9567,21344,1738,22.227906,450.000000,4767,241,5.055591,1744,292,16.743119,5933,75.879268,1552
+Reseller,buyer_country,AU | Australia,Australia,34,1713,125,4948,32,94.117647,92.000000,33,29,87.878788,0,0,,2,5.882353,32
+Reseller,buyer_country,CA | Canada,Canada,106,11444,692,41761,102,96.226415,92.000000,60,53,88.333333,39,36,92.307692,32,30.188679,95
+Reseller,buyer_country,DE | Germany,Germany,32,1839,129,7380,29,90.625000,92.000000,32,28,87.500000,0,0,,6,18.750000,29
+Reseller,buyer_country,FR | France,France,34,3530,188,14348,34,100.000000,92.000000,34,31,91.176471,18,18,100.000000,2,5.882353,34
+Reseller,buyer_country,GB | United Kingdom,United Kingdom,38,3520,188,13193,37,97.368421,92.000000,37,32,86.486486,19,19,100.000000,5,13.157895,37
+Reseller,buyer_country,US | United States,United States,391,38809,2474,132748,371,94.884910,92.000000,231,203,87.878788,149,138,92.617450,140,35.805627,350
