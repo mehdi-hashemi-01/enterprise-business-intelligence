@@ -1,0 +1,27 @@
+﻿test,status
+common window,PASS
+complete rows,PASS
+unique versions,PASS
+positive amounts,PASS
+sales rounding,PASS
+profit identity,PASS
+scope keys,PASS
+sales_lines,PASS
+units_sold,PASS
+extended_amount,PASS
+discount_amount,PASS
+net_sales,PASS
+product_cost,PASS
+gross_profit,PASS
+loss split,PASS
+version offsets,PASS
+floor 0,PASS
+cap 0,PASS
+floor 5,PASS
+cap 5,PASS
+floor 10,PASS
+cap 10,PASS
+pilot limit,PASS
+pilot prices,PASS
+all uncapped targets achieved,PASS
+baseline,PASS

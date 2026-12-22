@@ -9,7 +9,7 @@
 ![SQL Server](https://img.shields.io/badge/SQL_Server-Reporting_Model-CC2927?logo=microsoftsqlserver&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power_BI-Planned-F2C811?logo=powerbi&logoColor=black)
 [![Dataset](https://img.shields.io/badge/Dataset-AdventureWorksDW-087E8B)](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure)
-![Status](https://img.shields.io/badge/Analysis-Stage_13_Channel_Analysis-158A87)
+![Status](https://img.shields.io/badge/Analysis-Stage_14_Pricing-158A87)
 
 [Overview](#overview) · [Results](#results) · [Channel analysis](#stage-13--sales-channel-performance-analysis) · [Geographic analysis](#stage-12--sales-territory-and-geographic-performance-analysis) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
@@ -46,6 +46,8 @@ Stage 11 passed **130 of 130 configured checks**, reconciling 19,119 observed ch
 Stage 12 shows where the channels diverged. Between January–October 2012 and the same months in 2013, the U.S. Southwest gained about **8,300 internet units** and lost about **1,000 reseller units**. France added about 5,400 reseller units. Over the shared reporting period, its five largest USD-key resellers accounted for roughly 60% of sales in that group, while the group's product gross margin was about −0.46%.
 
 Stage 13 compared order economics and product margins across both sales channels. In the common USD group, internet sales accounted for **19.06% of net sales and 91.46% of product gross profit**. The analysis identified 77 loss-making shared SKUs in the reseller channel and traced the largest equal-volume profit difference to bikes.
+
+Stage 14 found that 84 of 86 loss-making USD reseller SKUs would remain below cost without discounts. The [pricing review](docs/14_pricing.md) ranks ten candidates for a controlled test.
 
 ## Results
 
@@ -1446,6 +1448,60 @@ Stage 12 identified two regional questions that require order lines. The optiona
 
 [Method and scope](docs/13_channel_performance.md) · [Order economics](reports/tables/13_order_economics.csv) · [Shared products](reports/tables/13_shared_products.csv) · [Run summary](reports/tables/13_summary.csv)
 
+### Stage 14 — Pricing & Discount Optimization Analysis
+
+**Eliminating every recorded discount would leave 84 of 86 loss-making reseller SKUs below cost.** Stage 13 identified 77 losses among products sold in both channels. Including reseller-only items adds nine. The analysis below uses recorded USD [100] amounts from December 29, 2010 through November 29, 2013. Each currency stays separate.
+
+#### How much could a discount review recover?
+
+Across 249 reseller SKUs, the 86 negative results totaled **1,719,965.82** before gains on profitable items. Adding back discounts on those items closes at most **258,772.07** of their deficits at fixed volume and cost. The remaining **1,461,193.75** requires a review of base prices, costs or contract terms. This calculation caps recovery at each SKU’s loss. Stage 13’s channel-wide discount add-back also includes profitable items and gains above break-even.
+
+![Negative reseller SKUs that remain below cost without discounts](assets/figures/14_discount_impact.png)
+
+Bikes accounted for 75 loss-making SKUs and 95.2% of gross losses. The first 37 SKUs across categories account for **80.05%** of losses. Reviewing only business SKU totals also hides 35,500.10 of losses on individual product versions because profitable versions offset them.
+
+![Cumulative share of USD reseller losses](assets/figures/14_loss_pareto.png)
+
+#### What price covers product costs?
+
+For BK-T79Y-46, the weighted net price was 1,194.85 and unit cost was 1,481.94. Reaching break-even would require a **24.03%** net price increase at the same unit cost. The SKU incurred the largest loss, yet a small price adjustment would still leave it well below cost.
+
+![Weighted unit prices, costs and target prices](assets/figures/14_price_floors.png)
+
+For each channel, currency and SKU, divide product cost by units to obtain break-even price. Divide that price by one minus the target gross margin to obtain the minimum net price. The maximum discount rate equals one minus the minimum price divided by the recorded pre-discount unit amount. We reconstruct this amount from net sales plus discounts to preserve rounding. A blank cap means the target is infeasible even at zero discount. Use unrounded values and round price floors upward to the applicable currency increment before testing.
+
+#### What changes under a targeted pricing policy?
+
+Only items below the illustrative 5% margin target receive an increase, limited to the amount needed. Unlike the uniform increase in Stage 13, this rule leaves 133 SKUs unchanged. The table holds quantities and unit costs fixed.
+
+| Maximum net price increase | Gross profit | Channel margin | SKUs below 5% |
+|:--|--:|--:|--:|
+| Current terms | 524,151 | 0.91% | 116 |
+| 2% | 1,297,345 | 2.22% | 106 |
+| 5% | 2,399,462 | 4.03% | 100 |
+| 10% | 3,605,488 | 5.93% | 38 |
+| No limit | 4,302,129 | 7.00% | 0 |
+
+Under the 5% price limit, a 20% volume decline on changed items reduces modeled profit from 2.40 million to 2.35 million while raising the channel margin to 4.57%. Those items represent a smaller share of sales. Track profit and volume alongside the margin.
+
+![Channel margin under price limits and volume shocks](assets/figures/14_scenarios.png)
+
+#### Which ten products should enter a pilot?
+
+Assume ten equal-effort test slots, no substitution and independent SKU volume declines of 0%, 5%, 10% or 20%. For each loss-making SKU, rank the smallest gross profit improvement across those cases under the 5% target and 5% increase limit. Selecting the ten largest positive minimum gains maximizes their sum under these assumptions.
+
+![Minimum modeled improvement by candidate](assets/figures/14_pilot.png)
+
+The ten selections improve combined gross profit by **503,775** at unchanged volume. Summing their individual worst cases yields **466,219** within this grid. Eight cover cost after repricing. BK-R79Y-48 and BK-R79Y-40 remain below cost and need a contract review. For these two, lower volume reduces losses, so the worst case can occur at unchanged volume.
+
+Before testing, verify [invoice lines](sql/14_pricing_review.sql), compare similar accounts and retain a control group. Monitor realized price, units, gross profit and repeat orders through a full reorder cycle. The exports do not measure demand elasticity, substitution or operating expenses. The scenarios cannot establish an optimal market price.
+
+#### Data and validation
+
+The CSV run reconciled 1,586 channel–currency–SKU groups against Stage 13 with [26 checks](reports/tables/14_validation.csv). The optional SQL Server query is separate from the CSV run.
+
+[SKU prices](reports/tables/14_sku_pricing.csv) · [Product versions](reports/tables/14_version_pricing.csv) · [Channels](reports/tables/14_channel_summary.csv) · [Categories](reports/tables/14_category_summary.csv) · [Loss ranking](reports/tables/14_loss_priority.csv) · [Scenario grid](reports/tables/14_scenarios.csv) · [Pilot ranking](reports/tables/14_pilot.csv)
+
 ## Business questions
 
 | Reporting area | Question |
@@ -1962,7 +2018,11 @@ Keep the validated Stage 05, 06, 10 and 11 reports listed in the [Stage 12 execu
 
 Run `scripts/13_analyze_channel_performance.py` and then `scripts/13_plot_channel_performance.py`. CSV mode uses the project exports or the standalone input snapshot. For the territory extension set `USE_SQL_SERVER = True` and check the Stage 12 connection settings. See the [execution guide](docs/13_channel_performance.md).
 
-### 16. Generate the figures
+### 16. Review pricing and discounts
+
+Run `scripts/14_analyze_pricing.py` followed by `scripts/14_plot_pricing.py` in PyCharm. The scripts use Stage 08 product versions and Stage 13 channel KPIs or the bundled snapshot. See the [pricing guide](docs/14_pricing.md) for eight reports and five figures.
+
+### 17. Generate the figures
 
 Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.py` and `scripts/03_plot_quality_results.py` in PyCharm after their respective CSV reports are available. Each exports three PNG figures to `assets/figures/`; `scripts/04_plot_dimensional_model.py` exports the design matrix and does not require the original data or a SQL Server connection. Run `scripts/05_plot_kpi_results.py` after the successful KPI execution to generate four additional result figures. After Stage 06 passes, run `scripts/06_plot_sales_trends.py` to generate five additional trend figures. Run `scripts/07_plot_growth_seasonality.py` after Stage 07 passes to generate six more growth and seasonality figures. After Stage 08 passes, run `scripts/08_plot_product_performance.py` to generate five additional product figures. After Stage 09 and Stage 10 pass, run their corresponding plot scripts to generate five profitability figures and six buyer-analysis figures. After Stage 11 passes, run its plot script to generate seven retention and lifecycle figures. After Stage 12 passes, run its plot script to generate eight geographic performance figures. The Stage 13 plot script checks the current report set before drawing the channel comparisons.
 
@@ -1975,7 +2035,7 @@ Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.p
 | `scripts/` | Numbered Python inspection, preparation and plotting scripts |
 | `sql/` | SQL Server warehouse DDL, relationships, indexes, reporting views, KPI queries and reconciliation |
 | `reports/tables/` | Exported CSV summaries and analysis reports |
-| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures, five Stage 08 result figures, five Stage 09 result figures, six Stage 10 result figures, seven Stage 11 result figures, eight Stage 12 figures, twelve Stage 13 figures, an optional territory heatmap and future dashboard screenshots |
+| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures, five Stage 08 result figures, five Stage 09 result figures, six Stage 10 result figures, seven Stage 11 result figures, eight Stage 12 figures, twelve Stage 13 figures, five Stage 14 figures, an optional territory heatmap and future dashboard screenshots |
 | `docs/` | KPI definitions and data-model documentation |
 | `powerbi/` | Semantic model, DAX measures and dashboard files |
 
