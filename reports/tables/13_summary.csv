@@ -1,0 +1,2 @@
+validation_status,validation_checks,failed_checks,input_folder,sql_geography,sales_lines,units_sold,order_count,report_count,reports_sha256
+PASS,129,0,reports/tables,False,113623,267146,28332,14,f8bac64f5af8cbe6c94a11d0dafa72f39df8747cad6e51cb0653470d374f577f

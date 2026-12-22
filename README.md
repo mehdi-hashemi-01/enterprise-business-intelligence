@@ -9,9 +9,9 @@
 ![SQL Server](https://img.shields.io/badge/SQL_Server-Reporting_Model-CC2927?logo=microsoftsqlserver&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power_BI-Planned-F2C811?logo=powerbi&logoColor=black)
 [![Dataset](https://img.shields.io/badge/Dataset-AdventureWorksDW-087E8B)](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure)
-![Status](https://img.shields.io/badge/Analysis-Stage_12_Geographic_Analysis-158A87)
+![Status](https://img.shields.io/badge/Analysis-Stage_13_Channel_Analysis-158A87)
 
-[Overview](#overview) · [Results](#results) · [Geographic analysis](#stage-12--sales-territory-and-geographic-performance-analysis) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
+[Overview](#overview) · [Results](#results) · [Channel analysis](#stage-13--sales-channel-performance-analysis) · [Geographic analysis](#stage-12--sales-territory-and-geographic-performance-analysis) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
 </div>
 
@@ -44,6 +44,8 @@ Stage 10 passed **383 of 383 validation checks**, covering 18,484 internet custo
 Stage 11 passed **130 of 130 configured checks**, reconciling 19,119 observed channel-buyers and 31,455 orders to Stage 10. The 65 first-observed acquisition cohorts contain 632 eligible monthly retention cells. Reseller repeat purchasing is strongly concentrated around a 91–92-day interval: 88.06% of buyers with an eligible 180-day window placed a second order, compared with 10.75% of internet buyers. Internet first-observed acquisition increased from 3,225 in 2012 to 12,523 in 2013. Different purchase cadences and observation windows make a common churn threshold inappropriate.
 
 Stage 12 shows where the channels diverged. Between January–October 2012 and the same months in 2013, the U.S. Southwest gained about **8,300 internet units** and lost about **1,000 reseller units**. France added about 5,400 reseller units. Over the shared reporting period, its five largest USD-key resellers accounted for roughly 60% of sales in that group, while the group's product gross margin was about −0.46%.
+
+Stage 13 compared order economics and product margins across both sales channels. In the common USD group, internet sales accounted for **19.06% of net sales and 91.46% of product gross profit**. The analysis identified 77 loss-making shared SKUs in the reseller channel and traced the largest equal-volume profit difference to bikes.
 
 ## Results
 
@@ -94,6 +96,8 @@ Stage 12 shows where the channels diverged. Between January–October 2012 and t
 | Where did channel volumes move in opposite directions? | The U.S. Southwest recorded the largest internet increase and the largest reseller decline in matched January–October periods. | [Territory changes](assets/figures/12_territory_unit_growth.png) |
 | Where do reseller losses coincide with high concentration? | In France the five largest buyers accounted for about 60% of USD-key sales, and the territory margin was approximately −0.46%. | [Margin](assets/figures/12_territory_gross_margin.png) · [Concentration](assets/figures/12_territory_concentration.png) |
 | Which internet buyers returned most often? | Australia led over all observed history (about 72%). Canada led within eligible 180-day windows (about 36%). | [Repeat by country](assets/figures/12_buyer_country_repeat.png) |
+| How much gross profit did each order earn? | In the shared USD group, internet orders earned 440.36 each and reseller orders earned 199.45. | [Order economics](reports/tables/13_order_economics.csv) |
+| Where should the margin review start? | Reseller bikes generated 83.21% of USD net sales and lost 505,848.19. | [Category mix](reports/tables/13_product_mix.csv) |
 
 ### Source warehouse coverage
 
@@ -1325,6 +1329,123 @@ All **1,183 development checks** passed on a synthetic dataset of 38 lines and 3
 
 [Stage 12 methodology](docs/12_geographic_performance.md) · [Shared-period KPIs](reports/tables/05_sales_kpis_common_period.csv) · [Matched years](reports/tables/06_comparable_channel_years.csv) · [Repeat windows](reports/tables/11_repeat_windows.csv)
 
+### Stage 13 — Sales Channel Performance Analysis
+
+**Internet sales generated 91.46% of product gross profit on 19.06% of net sales in the USD group.** The difference comes into focus at the order level. A reseller order was worth about 20.6 internet orders in sales, yet it earned less than half as much gross profit.
+
+The comparison covers December 29, 2010 through November 29, 2013. Across all keys, this window contains 113,623 lines, 28,332 orders and 267,146 units. The figures below use recorded currency key 100 (USD) unless otherwise stated. The CSV run passed [129 checks](reports/tables/13_validation.csv) against exports from Stages 05, 06, 08, 10 and 11.
+
+![Channel share of orders, units, net sales and product gross profit](assets/figures/13_channel_contribution.png)
+
+| Shared-period measure, USD [100] | Internet | Reseller |
+|:--|--:|--:|
+| Net sales | 13,596,561.01 | 57,724,791.47 |
+| Product gross profit | 5,616,389.78 | 524,151.48 |
+| Gross margin | 41.31% | 0.91% |
+| Orders | 12,754 | 2,628 |
+| Units per order | 2.22 | 55.18 |
+| Net sales per order | 1,066.06 | 21,965.29 |
+| Gross profit per order | 440.36 | 199.45 |
+| Gross profit per unit | 198.71 | 3.61 |
+| Gross profit per active buyer | 554.43 | 1,245.02 |
+
+The **40.40 percentage point** margin gap explains why the sales and profit rankings reverse. For every 100 USD in net sales, Internet retained 41.31 after product costs and Reseller retained 0.91. Operating expenses such as marketing and account support would be needed to compare operating profit.
+
+![Net sales, gross profit and margin for the two channels](assets/figures/13_channel_kpis.png)
+
+#### What changes when we compare orders and buyers?
+
+Resellers ordered more frequently, averaging 6.24 orders per account against 1.26 online. That reverses the ranking when the denominator changes from orders to buyers. The channel decision depends on which resource is scarce. A team constrained by order processing should examine profit per order. An account manager also needs profit per buyer and the cost of serving each account.
+
+![Average order size, sales and profit](assets/figures/13_order_economics.png)
+
+#### Which channel added more units?
+
+Across **all currency keys**, Internet accounted for **58.4% of the combined unit increase** in the matched January–October periods. Its smaller starting volume makes the absolute change especially useful.
+
+| Channel | Jan–Oct 2012 units | Jan–Oct 2013 units | Change |
+|:--|--:|--:|--:|
+| Internet | 2,590 | 42,057 | +39,467 |
+| Reseller | 65,334 | 93,394 | +28,060 |
+
+Reseller still sold more than twice as many units in the 2013 comparison. June 2013 was the only complete month with observations for both channels in which Internet led (5,025 against 4,637 units). Reseller regained the lead in July. Gaps in the [monthly series](reports/tables/13_channel_growth.csv) indicate missing sales observations. The series alone cannot establish whether buyers switched channels.
+
+![Monthly units across currencies from January 2011 through October 2013](assets/figures/13_monthly_growth.png)
+
+#### Which products explain the gap?
+
+Bikes accounted for **83.21% of reseller net sales** but lost **505,848.19** in gross profit. Components contributed 750,406.96 and kept the channel profitable alongside clothing and accessories. Online, accessories made up 59.65% of units and just 2.42% of recorded sales. Bikes produced 96.43% of online sales. A unit target alone gives little indication of profitability.
+
+![Product categories by unit and sales share](assets/figures/13_product_mix.png)
+
+The two channels shared **114 business SKUs** in the USD group. Internet net price per unit was higher for all 114. Resellers recorded a negative product margin on 77. Together the shared SKUs lost 444,895.67 through resellers, while reseller-only products earned 969,047.15.
+
+Matching each shared SKU to the smaller of its two sales quantities leaves 16,697 comparable units per channel. The internet profit advantage at those quantities was **5.42 million**, of which bikes contributed **5.31 million**. This comparison controls for SKU quantities. Differences in product versions, customer terms, territories and dates can still affect realized prices.
+
+![Comparison of shared SKU margins](assets/figures/13_shared_products.png)
+
+**Where to start the pricing review.** Of the 88 shared bike SKUs, 70 recorded reseller losses. Five bikes accounted for **515,845.60**, or **30.3%** of the 1,700,814.72 in losses across all 77 loss-making shared SKUs before gains on other products.
+
+| Shared bike SKU | Reseller gross profit (USD) |
+|:--|--:|
+| BK-T79Y-46 | −129,476.93 |
+| BK-T79Y-60 | −127,095.48 |
+| BK-R79Y-48 | −97,977.33 |
+| BK-R50R-44 | −87,412.58 |
+| BK-T79Y-50 | −73,883.28 |
+
+For these five SKUs, compare invoice prices, discounts and unit costs by account and month. Check whether losses persist across accounts or cluster around individual contracts before changing terms.
+
+#### How does the profit difference reconcile?
+
+The actual gap was **5,092,238.30**. At midpoint quantities, the difference in pre-discount prices contributed +19.44 million. Lower internet volume offset 12.13 million, and the change in product mix offset another 1.29 million. Discounts added 0.19 million to the gap, while unit costs reduced it by 0.26 million. Removing reseller-only profit and adding internet-only profit together reduced the gap by a further 0.86 million. The [full calculation](reports/tables/13_profit_decomposition.csv) retains the small rounding differences.
+
+![Gross profit bridge from reseller to internet sales](assets/figures/13_profit_bridge.png)
+
+This calculation explains the recorded difference under a specific allocation rule. Selling the same quantities at another channel’s prices would require assumptions about demand and contract terms.
+
+#### What would a change in reseller terms achieve?
+
+Internet gross margins ranged from 40.1% to 42.2% across observed currency groups. Reseller margins ranged from −6.82% in AUD to 1.24% in CAD. Each margin divides total gross profit by total net sales within its own currency key. Missing bars indicate an unobserved group. No exchange rates were applied.
+
+![Weighted product gross margins by channel and recorded currency](assets/figures/13_gross_margin.png)
+
+**Removing discounts alone leaves losses.** Adding back all 324,484.37 of recorded USD reseller bike discounts at unchanged costs and quantities still leaves a gross loss of **181,363.82** on bikes. Across all reseller categories, the AUD and EUR groups would also remain negative at −4.94% and −3.70%, respectively.
+
+![Recorded reseller gross profit compared with a zero-discount scenario by currency](assets/figures/13_discount_impact.png)
+
+| USD reseller scenario | Gross profit | Gross margin |
+|:--|--:|--:|
+| Recorded | 524,151 | 0.91% |
+| Reduce the discount amount by 25% | 610,367 | 1.06% |
+| Raise realized net price by 5% | 3,410,391 | 5.63% |
+| Reduce product costs by 5% | 3,384,183 | 5.86% |
+| Combine the price and cost changes | 6,270,423 | 10.35% |
+
+Even removing all recorded USD reseller discounts raises margin to only **1.50%**. A 5% cost reduction alone brings EUR just above break-even (0.03%) but leaves AUD at −1.48%. Only the combined price and cost scenario brings all five observed reseller groups above zero. These scenarios hold volume fixed. In the separate internet scenario, 10% more units at unchanged mix would add 561,639 in gross profit without changing margin.
+
+![Reseller margin sensitivity by recorded currency key](assets/figures/13_sensitivity.png)
+
+#### Buyer behavior and concentration
+
+Full-history repeat buyers had average USD gross profit of 1,331.93 online and 1,304.18 through resellers. Only 20 USD reseller accounts fell in the one-order group, so its average is sensitive to a few accounts. Buyer type uses each channel’s entire order history across keys. The eligible 180-day second-order rate was 10.75% online and 88.06% for resellers.
+
+The ranking changes with the observation window. Among eligible buyers, Internet led at 90 days (5.69% versus 3.26%), while Reseller led at 365 days (93.78% versus 26.16%). A 90-day review would miss much of the observed reseller repeat activity. Each window has its own eligible population, so subtracting these rates cannot identify the share returning between two dates.
+
+![Eligible second orders and gross profit by buyer history](assets/figures/13_customer_behavior.png)
+
+The five largest USD buyers generated 0.40% of online sales and 6.99% of reseller sales over full history. Product concentration was similar across channels in the common window. The top fifth of SKUs accounted for 71.12% of internet and 71.20% of reseller sales.
+
+The fixed-count comparison tells a different story. The top five SKUs generated **24.83%** of online sales and **15.27%** of reseller sales. Internet had 130 SKUs and Reseller had 249, so the top fifth covers 26 and 50 products respectively. Track the five leading online products for availability risk and the five largest reseller accounts for revenue exposure.
+
+![Net sales shares of leading buyers and SKUs within each channel](assets/figures/13_concentration.png)
+
+#### Regional follow-up
+
+Stage 12 identified two regional questions that require order lines. The optional SQL extension compares the five largest French accounts with the remaining accounts and flags Southwest SKUs with opposing unit changes. It also matches products within the same territory, month and currency and reports eligible repeat purchases by country and cohort. These regional outputs await a local SQL Server run. The channel results alone cannot establish switching or the net return on a channel investment.
+
+[Method and scope](docs/13_channel_performance.md) · [Order economics](reports/tables/13_order_economics.csv) · [Shared products](reports/tables/13_shared_products.csv) · [Run summary](reports/tables/13_summary.csv)
+
 ## Business questions
 
 | Reporting area | Question |
@@ -1360,7 +1481,7 @@ All **1,183 development checks** passed on a synthetic dataset of 38 lines and 3
 | Repeated employee-quarter quota grains affect 20 records. | Clarify retained quota versions or additive targets before reporting attainment. |
 | Negative units balance affects 0.43% of inventory records. | Flag and interpret the records instead of discarding them or assigning a zero balance. |
 
-Stages 01–11 establish the baseline for sales, profitability, segmentation and repeat purchasing. Stage 12 compares these measures across sales territories and buyer locations. Consolidated currency totals, budget variance, target attainment and stockout events remain outside these results.
+Stages 01–11 establish the baseline for sales, profitability, segmentation and repeat purchasing. Stage 12 compares these measures across sales territories and buyer locations. Stage 13 separates the effects of volume, mix, price, discounts and product cost across channels. Consolidated currency totals, budget variance, target attainment and stockout events remain outside these results.
 
 ## Definitions and limitations
 
@@ -1455,6 +1576,9 @@ The fact tables keep their own grain and share compatible dimensions. Relationsh
 | `sql/12_geographic_sales.sql` | Read-only geographic dimension joins retaining the sales fact grain | Deployed SQL warehouse | Geographic sales lines |
 | `scripts/12_analyze_geographic_performance.py` | Regional KPIs, coverage-aware growth, geographic alignment, concentration and buyer profiles | SQL query and validated Stage 05, 06, 10 and 11 reports | Eleven CSV reports |
 | `scripts/12_plot_geographic_performance.py` | Geographic activity, profitability, growth, alignment and customer visualizations | Validated Stage 12 reports | Eight PNG figures |
+| `scripts/13_analyze_channel_performance.py` | Channel profitability, matched products and scenarios | Eight prior exports and optional warehouse query | 14 CSV files plus one with SQL |
+| `scripts/13_plot_channel_performance.py` | Channel comparisons and sensitivity | Validated Stage 13 reports | 12 PNGs plus one with SQL |
+| `sql/13_channel_performance.sql` | Read-only transaction and buyer geography query | Stage 04 model | Order lines for geographic analysis |
 
 ### Stage 01 — Data understanding output files
 
@@ -1733,6 +1857,27 @@ The nine exported CSV reports are from the actual local run. The seven PNG figur
 | [12_buyer_country_segments.png](assets/figures/12_buyer_country_segments.png) | Country mix of Stage 10 RFM segments within the USD group |
 | [12_geography_alignment.png](assets/figures/12_geography_alignment.png) | Agreement between transaction and buyer geography by order line |
 
+### Stage 13 — Reports and figures
+
+| Report | Related figure |
+|:--|:--|
+| [13_channel_kpis.csv](reports/tables/13_channel_kpis.csv) | [13_channel_kpis.png](assets/figures/13_channel_kpis.png) |
+| [13_channel_contribution.csv](reports/tables/13_channel_contribution.csv) | [13_channel_contribution.png](assets/figures/13_channel_contribution.png) |
+| [13_channel_profitability.csv](reports/tables/13_channel_profitability.csv) | [13_gross_margin.png](assets/figures/13_gross_margin.png) |
+| [13_order_economics.csv](reports/tables/13_order_economics.csv) | [13_order_economics.png](assets/figures/13_order_economics.png) |
+| [13_channel_growth.csv](reports/tables/13_channel_growth.csv) | [13_monthly_growth.png](assets/figures/13_monthly_growth.png) |
+| [13_product_mix.csv](reports/tables/13_product_mix.csv) | [13_product_mix.png](assets/figures/13_product_mix.png) |
+| [13_shared_products.csv](reports/tables/13_shared_products.csv) | [13_shared_products.png](assets/figures/13_shared_products.png) |
+| [13_profit_decomposition.csv](reports/tables/13_profit_decomposition.csv) | [13_profit_bridge.png](assets/figures/13_profit_bridge.png) |
+| [13_discount_impact.csv](reports/tables/13_discount_impact.csv) | [13_discount_impact.png](assets/figures/13_discount_impact.png) |
+| [13_customer_behavior.csv](reports/tables/13_customer_behavior.csv) | [13_customer_behavior.png](assets/figures/13_customer_behavior.png) |
+| [13_channel_concentration.csv](reports/tables/13_channel_concentration.csv) | [13_concentration.png](assets/figures/13_concentration.png) |
+| [13_sensitivity_analysis.csv](reports/tables/13_sensitivity_analysis.csv) | [13_sensitivity.png](assets/figures/13_sensitivity.png) |
+| [13_summary.csv](reports/tables/13_summary.csv) | — |
+| [13_validation.csv](reports/tables/13_validation.csv) | — |
+
+The optional warehouse run adds `13_geographic_comparison.csv` and `13_geographic_comparison.png`.
+
 ### Implementation status
 
 | Stage | Activity | Status |
@@ -1749,7 +1894,7 @@ The nine exported CSV reports are from the actual local run. The seven PNG figur
 | 10 | Customer segmentation and RFM | Complete; 383 / 383 validations passed |
 | 11 | Customer retention and cohort analysis | Complete; 130 / 130 validations passed |
 | 12 | Sales territory and geographic performance | Eight figures analyzed. Warehouse validation count unconfirmed. |
-| 13 | Sales channel performance analysis | Planned |
+| 13 | Sales channel performance analysis | CSV analysis complete, 129 checks passed. Live territory query outstanding. |
 | 14–17 | Sales targets, financial performance, inventory and KPI validation | Planned |
 | 18–20 | Power BI semantic model, management dashboards and business report | Planned |
 
@@ -1813,9 +1958,13 @@ Run `scripts/11_analyze_customer_retention.py` with the working Stage 10 SQL set
 
 Keep the validated Stage 05, 06, 10 and 11 reports listed in the [Stage 12 execution guide](docs/12_geographic_performance.md). Run `scripts/12_analyze_geographic_performance.py` using the working Stage 11 SQL Server settings. Confirm PASS in the summary and validation files, then run `scripts/12_plot_geographic_performance.py`. The latter uses recorded USD key [100] by default for financial figures; the setting can be changed without rerunning SQL.
 
-### 15. Generate the figures
+### 15. Compare sales channels
 
-Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.py` and `scripts/03_plot_quality_results.py` in PyCharm after their respective CSV reports are available. Each exports three PNG figures to `assets/figures/`; `scripts/04_plot_dimensional_model.py` exports the design matrix and does not require the original data or a SQL Server connection. Run `scripts/05_plot_kpi_results.py` after the successful KPI execution to generate four additional result figures. After Stage 06 passes, run `scripts/06_plot_sales_trends.py` to generate five additional trend figures. Run `scripts/07_plot_growth_seasonality.py` after Stage 07 passes to generate six more growth and seasonality figures. After Stage 08 passes, run `scripts/08_plot_product_performance.py` to generate five additional product figures. After Stage 09 and Stage 10 pass, run their corresponding plot scripts to generate five profitability figures and six buyer-analysis figures. After Stage 11 passes, run its plot script to generate seven retention and lifecycle figures. After Stage 12 passes, run its plot script to generate eight geographic performance figures.
+Run `scripts/13_analyze_channel_performance.py` and then `scripts/13_plot_channel_performance.py`. CSV mode uses the project exports or the standalone input snapshot. For the territory extension set `USE_SQL_SERVER = True` and check the Stage 12 connection settings. See the [execution guide](docs/13_channel_performance.md).
+
+### 16. Generate the figures
+
+Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.py` and `scripts/03_plot_quality_results.py` in PyCharm after their respective CSV reports are available. Each exports three PNG figures to `assets/figures/`; `scripts/04_plot_dimensional_model.py` exports the design matrix and does not require the original data or a SQL Server connection. Run `scripts/05_plot_kpi_results.py` after the successful KPI execution to generate four additional result figures. After Stage 06 passes, run `scripts/06_plot_sales_trends.py` to generate five additional trend figures. Run `scripts/07_plot_growth_seasonality.py` after Stage 07 passes to generate six more growth and seasonality figures. After Stage 08 passes, run `scripts/08_plot_product_performance.py` to generate five additional product figures. After Stage 09 and Stage 10 pass, run their corresponding plot scripts to generate five profitability figures and six buyer-analysis figures. After Stage 11 passes, run its plot script to generate seven retention and lifecycle figures. After Stage 12 passes, run its plot script to generate eight geographic performance figures. The Stage 13 plot script checks the current report set before drawing the channel comparisons.
 
 ## Repository structure
 
@@ -1826,7 +1975,7 @@ Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.p
 | `scripts/` | Numbered Python inspection, preparation and plotting scripts |
 | `sql/` | SQL Server warehouse DDL, relationships, indexes, reporting views, KPI queries and reconciliation |
 | `reports/tables/` | Exported CSV summaries and analysis reports |
-| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures, five Stage 08 result figures, five Stage 09 result figures, six Stage 10 result figures, seven Stage 11 result figures, eight Stage 12 figures and future dashboard screenshots |
+| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures, five Stage 08 result figures, five Stage 09 result figures, six Stage 10 result figures, seven Stage 11 result figures, eight Stage 12 figures, twelve Stage 13 figures, an optional territory heatmap and future dashboard screenshots |
 | `docs/` | KPI definitions and data-model documentation |
 | `powerbi/` | Semantic model, DAX measures and dashboard files |
 

@@ -1,0 +1,12 @@
+﻿sales_channel,currency_key,currency_code,scope,channels_observed,net_sales_share_pct,gross_profit_share_pct,units_sold_share_pct,order_count_share_pct
+Internet,6,AUD,common_period,2,84.32984631,103.21314387,70.48613182,97.98061389
+Internet,19,CAD,common_period,2,10.44583473,79.87623247,13.46125951,80.61081535
+Internet,29,DEM,common_period,1,100.0,100.0,100.0,100.0
+Internet,39,FRF,common_period,1,100.0,100.0,100.0,100.0
+Internet,98,GBP,common_period,2,42.25459891,99.50400884,31.46137462,93.50155548
+Internet,100,USD,common_period,2,19.06380142,91.46408334,16.31041965,82.91509557
+Reseller,6,AUD,common_period,2,15.67015369,-3.21314387,29.51386818,2.01938611
+Reseller,19,CAD,common_period,2,89.55416527,20.12376753,86.53874049,19.38918465
+Reseller,36,EUR,common_period,1,100.0,,100.0,100.0
+Reseller,98,GBP,common_period,2,57.74540109,0.49599116,68.53862538,6.49844452
+Reseller,100,USD,common_period,2,80.93619858,8.53591666,83.68958035,17.08490443

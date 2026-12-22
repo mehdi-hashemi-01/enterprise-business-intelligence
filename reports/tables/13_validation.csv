@@ -1,0 +1,130 @@
+﻿check,status
+channels,PASS
+common period,PASS
+single currency per order,PASS
+order and unit totals,PASS
+common totals,PASS
+product grain,PASS
+business SKU category,PASS
+product metadata,PASS
+buyer grain,PASS
+buyer history grain,PASS
+buyer denominators,PASS
+180 day eligibility,PASS
+180 day values,PASS
+common gross profit,PASS
+common volumes,PASS
+common keys,PASS
+all gross profit,PASS
+all volumes,PASS
+all keys,PASS
+products gross profit,PASS
+products volumes,PASS
+products keys,PASS
+buyers gross profit,PASS
+buyers volumes,PASS
+buyers keys,PASS
+08 vs 05 common_period keys,PASS
+08 vs 05 common_period sales_lines,PASS
+08 vs 05 common_period units_sold,PASS
+08 vs 05 common_period extended_amount,PASS
+08 vs 05 common_period discount_amount,PASS
+08 vs 05 common_period net_sales,PASS
+08 vs 05 common_period product_cost,PASS
+08 vs 05 common_period gross_profit,PASS
+08 vs 05 all_time keys,PASS
+08 vs 05 all_time sales_lines,PASS
+08 vs 05 all_time units_sold,PASS
+08 vs 05 all_time extended_amount,PASS
+08 vs 05 all_time discount_amount,PASS
+08 vs 05 all_time net_sales,PASS
+08 vs 05 all_time product_cost,PASS
+08 vs 05 all_time gross_profit,PASS
+10 vs 05 keys,PASS
+10 vs 05 sales_lines,PASS
+10 vs 05 order_count,PASS
+10 vs 05 units_sold,PASS
+10 vs 05 net_sales,PASS
+10 vs 05 product_cost,PASS
+10 vs 05 gross_profit,PASS
+10 vs 11 keys,PASS
+10 vs 11 sales_lines,PASS
+10 vs 11 order_count,PASS
+10 vs 11 units_sold,PASS
+repeat flags,PASS
+currency codes,PASS
+monthly grain,PASS
+06 vs 05 keys,PASS
+06 vs 05 sales_lines,PASS
+06 vs 05 units_sold,PASS
+06 vs 05 extended_amount,PASS
+06 vs 05 discount_amount,PASS
+06 vs 05 net_sales,PASS
+06 vs 05 product_cost,PASS
+06 vs 05 gross_profit,PASS
+06 vs 05 order_count,PASS
+06 monthly keys,PASS
+06 monthly sales_lines,PASS
+06 monthly order_count,PASS
+06 monthly units_sold,PASS
+year grain,PASS
+year comparisons,PASS
+Internet 2011 matched set,PASS
+Internet 2011 base totals,PASS
+Internet 2011 comparison totals,PASS
+Reseller 2011 matched set,PASS
+Reseller 2011 base totals,PASS
+Reseller 2011 comparison totals,PASS
+Internet 2012 matched set,PASS
+Internet 2012 base totals,PASS
+Internet 2012 comparison totals,PASS
+Reseller 2012 matched set,PASS
+Reseller 2012 base totals,PASS
+Reseller 2012 comparison totals,PASS
+net_sales contribution,PASS
+gross_profit contribution,PASS
+units_sold contribution,PASS
+order_count contribution,PASS
+order identity,PASS
+sales rounding within line tolerance,PASS
+channel_month no rates outside coverage,PASS
+currency_month no rates outside coverage,PASS
+AUD bridge closes,PASS
+CAD bridge closes,PASS
+GBP bridge closes,PASS
+USD bridge closes,PASS
+category rollup keys,PASS
+category rollup sales_lines,PASS
+category rollup units_sold,PASS
+category rollup extended_amount,PASS
+category rollup discount_amount,PASS
+category rollup net_sales,PASS
+category rollup product_cost,PASS
+category rollup gross_profit,PASS
+shared SKU bridge available,PASS
+matched volume check,PASS
+Internet 30d flags,PASS
+Internet 60d flags,PASS
+Internet 90d flags,PASS
+Internet 180d flags,PASS
+Internet 365d flags,PASS
+Reseller 30d flags,PASS
+Reseller 60d flags,PASS
+Reseller 90d flags,PASS
+Reseller 180d flags,PASS
+Reseller 365d flags,PASS
+concentration bounds,PASS
+baseline unchanged,PASS
+scenario identity,PASS
+channel_kpis finite,PASS
+channel_contribution finite,PASS
+channel_profitability finite,PASS
+order_economics finite,PASS
+discount_impact finite,PASS
+channel_growth finite,PASS
+product_mix finite,PASS
+shared_products finite,PASS
+profit_decomposition finite,PASS
+customer_behavior finite,PASS
+channel_concentration finite,PASS
+sensitivity_analysis finite,PASS
