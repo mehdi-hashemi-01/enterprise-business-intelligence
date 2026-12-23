@@ -9,7 +9,7 @@
 ![SQL Server](https://img.shields.io/badge/SQL_Server-Reporting_Model-CC2927?logo=microsoftsqlserver&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power_BI-Planned-F2C811?logo=powerbi&logoColor=black)
 [![Dataset](https://img.shields.io/badge/Dataset-AdventureWorksDW-087E8B)](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure)
-![Status](https://img.shields.io/badge/Analysis-Stage_14_Pricing-158A87)
+![Status](https://img.shields.io/badge/Analysis-Stage_15_Forecasting-158A87)
 
 [Overview](#overview) · [Results](#results) · [Channel analysis](#stage-13--sales-channel-performance-analysis) · [Geographic analysis](#stage-12--sales-territory-and-geographic-performance-analysis) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
@@ -48,6 +48,8 @@ Stage 12 shows where the channels diverged. Between January–October 2012 and t
 Stage 13 compared order economics and product margins across both sales channels. In the common USD group, internet sales accounted for **19.06% of net sales and 91.46% of product gross profit**. The analysis identified 77 loss-making shared SKUs in the reseller channel and traced the largest equal-volume profit difference to bikes.
 
 Stage 14 found that 84 of 86 loss-making USD reseller SKUs would remain below cost without discounts. The [pricing review](docs/14_pricing.md) ranks ten candidates for a controlled test.
+
+Stage 15 tested six forecasting methods. The selected models recorded one-month unit WAPE of 6.32% online and 15.81% through resellers over four test months each. See the [forecast review](docs/15_forecasting.md).
 
 ## Results
 
@@ -1454,17 +1456,31 @@ Stage 12 identified two regional questions that require order lines. The optiona
 
 #### How much could a discount review recover?
 
+Only **BK-M82S-38** and **BK-M82S-42** would cover product costs by removing recorded discounts alone in USD. In CAD, three of 85 loss-making SKUs would reach break-even. In GBP, EUR and AUD, all 71, 67 and 34 respectively would still lose money. These counts refer to SKU and currency combinations. The same product can appear in several groups.
+
 Across 249 reseller SKUs, the 86 negative results totaled **1,719,965.82** before gains on profitable items. Adding back discounts on those items closes at most **258,772.07** of their deficits at fixed volume and cost. The remaining **1,461,193.75** requires a review of base prices, costs or contract terms. This calculation caps recovery at each SKU’s loss. Stage 13’s channel-wide discount add-back also includes profitable items and gains above break-even.
 
 ![Negative reseller SKUs that remain below cost without discounts](assets/figures/14_discount_impact.png)
 
-Bikes accounted for 75 loss-making SKUs and 95.2% of gross losses. The first 37 SKUs across categories account for **80.05%** of losses. Reviewing only business SKU totals also hides 35,500.10 of losses on individual product versions because profitable versions offset them.
+#### Where should the review start?
+
+The USD reseller channel earned **524,151.48** in product gross profit overall. Profitable SKUs contributed 2,244,117.31, offsetting the losses on the other 86. Removing discounts would close **15.05%** of the combined deficit on the loss-making items.
+
+Bikes accounted for 75 loss-making SKUs and 95.2% of gross losses. The 37 largest losses totaled **1,376,790.90**. That puts 80.05% of losses in 14.86% of the 249-SKU assortment. Reviewing only business SKU totals also hides 35,500.10 of losses on individual product versions because profitable versions offset them.
 
 ![Cumulative share of USD reseller losses](assets/figures/14_loss_pareto.png)
 
 #### What price covers product costs?
 
 For BK-T79Y-46, the weighted net price was 1,194.85 and unit cost was 1,481.94. Reaching break-even would require a **24.03%** net price increase at the same unit cost. The SKU incurred the largest loss, yet a small price adjustment would still leave it well below cost.
+
+A 5% price increase would cover costs on **50 of the 86** loss-making SKUs. The remaining 36 accounted for **61.65%** of the original deficit. Those products deserve a separate review of purchasing costs and reseller terms.
+
+| SKU | Net price per unit | Break-even price | Increase to break even | Price after a 5% increase |
+|:--|--:|--:|--:|--:|
+| BK-T79Y-46 | 1,194.85 | 1,481.94 | 24.03% | 1,254.59 |
+| BK-R79Y-48 | 987.48 | 1,082.51 | 9.62% | 1,036.85 |
+| BK-R89B-44 | 1,378.73 | 1,429.28 | 3.67% | 1,447.67 |
 
 ![Weighted unit prices, costs and target prices](assets/figures/14_price_floors.png)
 
@@ -1482,25 +1498,137 @@ Only items below the illustrative 5% margin target receive an increase, limited 
 | 10% | 3,605,488 | 5.93% | 38 |
 | No limit | 4,302,129 | 7.00% | 0 |
 
+A channel average can conceal individual shortfalls. With a 10% cap, the channel clears the 5% margin target while 38 SKUs still miss it.
+
 Under the 5% price limit, a 20% volume decline on changed items reduces modeled profit from 2.40 million to 2.35 million while raising the channel margin to 4.57%. Those items represent a smaller share of sales. Track profit and volume alongside the margin.
 
 ![Channel margin under price limits and volume shocks](assets/figures/14_scenarios.png)
 
 #### Which ten products should enter a pilot?
 
+Only five of the ten largest losses also appear in the pilot. **BK-R89B-44** ranked seventh by loss and first by minimum modeled gain (67,151). A 5% price increase would leave about 18.39 per unit after product costs. **BK-T79Y-46** ranked first by loss and 27th by minimum gain. It would still lose about 227.35 per unit. Start a price test with the former and review contract terms for the latter.
+
 Assume ten equal-effort test slots, no substitution and independent SKU volume declines of 0%, 5%, 10% or 20%. For each loss-making SKU, rank the smallest gross profit improvement across those cases under the 5% target and 5% increase limit. Selecting the ten largest positive minimum gains maximizes their sum under these assumptions.
 
 ![Minimum modeled improvement by candidate](assets/figures/14_pilot.png)
 
-The ten selections improve combined gross profit by **503,775** at unchanged volume. Summing their individual worst cases yields **466,219** within this grid. Eight cover cost after repricing. BK-R79Y-48 and BK-R79Y-40 remain below cost and need a contract review. For these two, lower volume reduces losses, so the worst case can occur at unchanged volume.
+The ten selected bikes recorded a combined gross loss of **381,098**. At unchanged volume, the modeled increase of **503,775** turns that loss into **122,677** of gross profit.
+
+| Volume change on selected products | Modeled gain vs. recorded | Resulting gross profit on ten products |
+|:--|--:|--:|
+| No change | 503,775 | 122,677 |
+| All ten down 20% | 479,240 | 98,142 |
+| Least favorable tested outcome for each SKU | 466,219 | 85,121 |
+
+The last row allows different volume changes by SKU. Eight cover cost after repricing. BK-R79Y-48 and BK-R79Y-40 remain below cost and need a contract review. For these two, lower volume reduces losses, so the worst case can occur at unchanged volume.
 
 Before testing, verify [invoice lines](sql/14_pricing_review.sql), compare similar accounts and retain a control group. Monitor realized price, units, gross profit and repeat orders through a full reorder cycle. The exports do not measure demand elasticity, substitution or operating expenses. The scenarios cannot establish an optimal market price.
 
 #### Data and validation
 
-The CSV run reconciled 1,586 channel–currency–SKU groups against Stage 13 with [26 checks](reports/tables/14_validation.csv). The optional SQL Server query is separate from the CSV run.
+The CSV run reconciled 1,586 channel–currency–SKU groups against Stage 13 with [26 checks](reports/tables/14_validation.csv). The optional SQL Server invoice query has not been run against a live database.
 
 [SKU prices](reports/tables/14_sku_pricing.csv) · [Product versions](reports/tables/14_version_pricing.csv) · [Channels](reports/tables/14_channel_summary.csv) · [Categories](reports/tables/14_category_summary.csv) · [Loss ranking](reports/tables/14_loss_priority.csv) · [Scenario grid](reports/tables/14_scenarios.csv) · [Pilot ranking](reports/tables/14_pilot.csv)
+
+### Stage 15 — Sales Forecasting & Demand Analysis
+
+**The previous month was a useful benchmark for online sales. Reseller orders required more caution.** On four held-out months, the selected reseller unit model improved mean absolute error by 13% over the previous month, yet overestimated volume in all four months. Across the four monthly forecasts, that added up to 4,778 units above recorded sales. For replenishment, review open reseller orders before committing stock.
+
+#### What can be forecast?
+
+Units include all recorded currencies. Net sales use USD key 100 only, without conversion. The two series cover different baskets, so dividing the sales forecast by the unit forecast would give a misleading price. Sales reflect orders recorded in the warehouse. Inventory constraints, lost sales and underlying demand are unobserved.
+
+| Channel | Consecutive whole months | Model selection | Final evaluation |
+|:--|:--|:--|:--|
+| Internet | Jan 2011–Dec 2013 (36) | Mar–Aug 2013 | Sep–Dec 2013 |
+| Reseller | Jul 2011–Oct 2013 (28) | Jan–Jun 2013 | Jul–Oct 2013 |
+
+February, April and June 2011 have no reseller observations. The model starts after the final gap and leaves those months unfilled. Each channel uses its own historical cutoff. Differences in test periods limit comparisons between channels.
+
+![Observed monthly sales and trailing averages](assets/figures/15_history.png)
+
+Internet volume rose from 483 units in December 2012 to 4,087 in March 2013. Repeating the prior year's month missed that change and produced 93.28% WAPE in the final four months. Reseller orders occurred on just one or two dates in each test month. Check batch timing before interpreting a monthly swing as a shift in demand.
+
+The estimated January effect for resellers was about 6,160 units above trend. Online, December shows a negative effect of about 648 units even though December 2013 recorded 5,520 units, the highest complete month in the series. The centered trend ends before that final December, so its sales cannot contribute to the December seasonal estimate. An automatic year-end stock reduction would be hard to justify from this chart.
+
+![Exploratory monthly seasonal effects](assets/figures/15_seasonality.png)
+
+The additive decomposition uses a centered 12-month moving average, then averages deviations by calendar month and centers the twelve effects. Endpoints lack a full window. Only one or two observations support each monthly effect. This retrospective chart is excluded from model training.
+
+#### How reliable were the forecasts?
+
+At each origin, the training window expands by one month. Six one-step selection errors determine the lowest-MAE method for each series. Its identity stays fixed during evaluation, while estimates update after each new observation. The alternatives are the previous month, trailing three- and six-month means, the same month last year, simple exponential smoothing and seasonal autoregression. Smoothing selects alpha from 0.05 to 0.95 in steps of 0.05 by training squared error. Seasonal AR uses a restricted SARIMA(0,0,0)(1,0,0)₁₂ with intercept, conditional least squares, slope bounded at ±0.98 and nonnegative forecasts.
+
+| Target | Selected method | MAE | RMSE | WAPE | Previous month WAPE |
+|:--|:--|--:|--:|--:|--:|
+| Internet units | Previous month | 326 | 395 | 6.32% | 6.32% |
+| Internet USD sales | Three-month mean | 120,945 | 134,840 | 12.83% | 6.89% |
+| Reseller units | Seasonal AR | 1,195 | 1,351 | 15.81% | 18.17% |
+| Reseller USD sales | Same month last year | 196,609 | 293,719 | 10.63% | 29.38% |
+
+MAE averages absolute errors. RMSE puts more weight on large errors. WAPE divides total absolute error by total actual sales for the same series. Positive bias means overprediction.
+
+![Held-out WAPE for all six methods](assets/figures/15_comparison.png)
+
+#### Did the selected methods keep their lead?
+
+Each teal bar identifies the method chosen before the final four months. A different method achieved the lowest one-month WAPE on each series during those months. The size of the difference matters more than the rank.
+
+| Series | Selected WAPE | Lowest holdout WAPE | Method with lowest holdout WAPE |
+|:--|--:|--:|:--|
+| Internet units | 6.32% | 6.04% | Exponential smoothing |
+| Internet USD sales | 12.83% | 6.89% | Previous month |
+| Reseller units | 15.81% | 13.30% | Exponential smoothing |
+| Reseller USD sales | 10.63% | 7.75% | Seasonal AR |
+
+**Online sales.** Smoothing cut the average unit error by only 14 units relative to carrying the previous month forward. The larger issue was the revenue forecast. The three-month average lagged rising sales from October through December and missed November by 194,520. Carrying the previous month forward reduced monthly MAE from 120,945 to 64,943. Use that benchmark alongside the budget forecast at the next close.
+
+**Reseller sales.** Smoothing delivered the lowest unit MAE, but it missed October by 3,175 units on the low side. Seasonal AR overshot October by 801 units. Its lower RMSE (1,351 versus 1,620) reflects the smaller extreme error. The choice depends on the cost of a large shortfall relative to holding extra stock. Track both error direction and size before changing the replenishment rule.
+
+These alternatives merit a new evaluation window. The projections below retain the original selections so the same four months do not determine both model choice and reported accuracy.
+
+![Rolling one-step forecasts and actuals](assets/figures/15_holdout.png)
+
+#### How far ahead should the team plan?
+
+| Selected method by series | One month (4 forecasts) | Two months (3) | Three months (2) |
+|:--|--:|--:|--:|
+| Internet units | 6.32% | 7.87% | 11.76% |
+| Internet USD sales | 12.83% | 18.32% | 22.90% |
+| Reseller units | 15.81% | 12.35% | 14.59% |
+| Reseller USD sales | 10.63% | 13.39% | 4.06% |
+
+Online sales WAPE rose by about ten percentage points between one and three months. Refresh the budget monthly and treat months two and three as provisional.
+
+For reseller USD sales, the same-month-last-year rule produces the same prediction for a given target month at every horizon. The three-month result covers only September and October. August alone contributed 573,439 of the four-month absolute error of 786,437. Excluding that miss helps explain the apparent improvement to 4.06%. Restricting the one-month score to September and October also gives 4.06%.
+
+![Errors by forecast horizon](assets/figures/15_horizons.png)
+
+#### Three-month projections at the historical cutoffs
+
+The selected methods were refitted on all eligible observations. Flat projections reflect the level-only methods. Months below are historical projections from the sample, with units rounded to the nearest unit.
+
+| Month | Internet units | Internet USD sales | Reseller units | Reseller USD sales |
+|:--|--:|--:|--:|--:|
+| Nov 2013 | — | — | 9,097 | 1,413,849 |
+| Dec 2013 | — | — | 12,770 | 1,758,688 |
+| Jan 2014 | 5,520 | 992,382 | 17,932 | 2,953,114 |
+| Feb 2014 | 5,520 | 992,382 | — | — |
+| Mar 2014 | 5,520 | 992,382 | — | — |
+
+![Historical projections with descriptive error ranges](assets/figures/15_forecast.png)
+
+The Internet projection repeats December’s 5,520 units and the October–December average of 992,382 in net sales. Flat lines reflect the forecast rules. The reseller January projection of 17,932 units exceeds the observed monthly peak of 15,139 by about 18%. Confirm scheduled orders before allocating that volume.
+
+**A boundary check matters.** November 2013 was incomplete for Reseller, but the available records already show 10,264 units and 2,037,059 in USD sales. Both exceed the October-origin point forecasts. Recorded revenue even exceeds the plotted upper range. Keep the partial month outside scoring and reconcile the available invoices before using the projections.
+
+Bands use the upper empirical 80th percentile of absolute rolling errors at each horizon, clipped at zero on the lower side. They pool selection and evaluation windows (10, 8 and 6 errors). Model selection and overlapping targets limit their interpretation. They provide a historical stress range without a calibrated probability of coverage.
+
+#### Reproduction and checks
+
+Run the analysis, plots and optional leakage test in PyCharm. The scripts read both Stage 06 monthly files from the reports folder or the supplied snapshot. All 35 checks passed. Tripling holdout observations in a temporary copy left model selection and forecasts made before the holdout unchanged. The [optional SQL query](sql/15_monthly_sales.sql) is available for a separate source check and has not been run on a live server.
+
+[Month eligibility](reports/tables/15_coverage.csv) · [Decomposition](reports/tables/15_decomposition.csv) · [Rolling forecasts](reports/tables/15_backtest.csv) · [Metrics](reports/tables/15_metrics.csv) · [Selection](reports/tables/15_selection.csv) · [Projections](reports/tables/15_forecast.csv) · [Validation](reports/tables/15_validation.csv)
 
 ## Business questions
 
@@ -1634,6 +1762,13 @@ The fact tables keep their own grain and share compatible dimensions. Relationsh
 | `scripts/12_plot_geographic_performance.py` | Geographic activity, profitability, growth, alignment and customer visualizations | Validated Stage 12 reports | Eight PNG figures |
 | `scripts/13_analyze_channel_performance.py` | Channel profitability, matched products and scenarios | Eight prior exports and optional warehouse query | 14 CSV files plus one with SQL |
 | `scripts/13_plot_channel_performance.py` | Channel comparisons and sensitivity | Validated Stage 13 reports | 12 PNGs plus one with SQL |
+| `scripts/14_analyze_pricing.py` | Pricing, discount limits and pilot ranking | Stage 08 and 13 exports | 8 CSV reports |
+| `scripts/14_plot_pricing.py` | Price floors and scenario comparisons | Stage 14 reports | 5 PNG figures |
+| `scripts/15_sales_forecasting.py` | Expanding-window forecasts | Stage 06 monthly exports | Seven reports |
+| `scripts/15_plot_forecasting.py` | Model evaluation and projections | Stage 15 tables | Six PNG figures |
+| `scripts/15_test_forecasting.py` | Holdout isolation | Temporary input copies | PASS or assertion |
+| `sql/15_monthly_sales.sql` | Optional source check | Stage 04 sales view | Monthly observations |
+| `sql/14_pricing_review.sql` | Optional invoice review | Stage 04 reporting views | Reseller order lines |
 | `sql/13_channel_performance.sql` | Read-only transaction and buyer geography query | Stage 04 model | Order lines for geographic analysis |
 
 ### Stage 01 — Data understanding output files
@@ -1934,6 +2069,32 @@ The nine exported CSV reports are from the actual local run. The seven PNG figur
 
 The optional warehouse run adds `13_geographic_comparison.csv` and `13_geographic_comparison.png`.
 
+### Stage 14 — Reports and figures
+
+| Report | Figure |
+|:--|:--|
+| [14_category_summary.csv](reports/tables/14_category_summary.csv) | — |
+| [14_channel_summary.csv](reports/tables/14_channel_summary.csv) | [14_discount_impact.png](assets/figures/14_discount_impact.png) |
+| [14_loss_priority.csv](reports/tables/14_loss_priority.csv) | [14_loss_pareto.png](assets/figures/14_loss_pareto.png) |
+| [14_pilot.csv](reports/tables/14_pilot.csv) | [14_pilot.png](assets/figures/14_pilot.png) |
+| [14_scenarios.csv](reports/tables/14_scenarios.csv) | [14_scenarios.png](assets/figures/14_scenarios.png) |
+| [14_sku_pricing.csv](reports/tables/14_sku_pricing.csv) | [14_price_floors.png](assets/figures/14_price_floors.png) |
+| [14_validation.csv](reports/tables/14_validation.csv) | — |
+| [14_version_pricing.csv](reports/tables/14_version_pricing.csv) | — |
+
+### Stage 15 — Forecast reports and figures
+
+| Report | Figure |
+|:--|:--|
+| [15_coverage.csv](reports/tables/15_coverage.csv) | [15_history.png](assets/figures/15_history.png) |
+| [15_decomposition.csv](reports/tables/15_decomposition.csv) | [15_seasonality.png](assets/figures/15_seasonality.png) |
+| [15_metrics.csv](reports/tables/15_metrics.csv) | [15_comparison.png](assets/figures/15_comparison.png) |
+| [15_backtest.csv](reports/tables/15_backtest.csv) | [15_holdout.png](assets/figures/15_holdout.png) |
+| [15_metrics.csv](reports/tables/15_metrics.csv) | [15_horizons.png](assets/figures/15_horizons.png) |
+| [15_selection.csv](reports/tables/15_selection.csv) | — |
+| [15_forecast.csv](reports/tables/15_forecast.csv) | [15_forecast.png](assets/figures/15_forecast.png) |
+| [15_validation.csv](reports/tables/15_validation.csv) | — |
+
 ### Implementation status
 
 | Stage | Activity | Status |
@@ -1951,7 +2112,9 @@ The optional warehouse run adds `13_geographic_comparison.csv` and `13_geographi
 | 11 | Customer retention and cohort analysis | Complete; 130 / 130 validations passed |
 | 12 | Sales territory and geographic performance | Eight figures analyzed. Warehouse validation count unconfirmed. |
 | 13 | Sales channel performance analysis | CSV analysis complete, 129 checks passed. Live territory query outstanding. |
-| 14–17 | Sales targets, financial performance, inventory and KPI validation | Planned |
+| 14 | Pricing and discount optimization | CSV analysis complete, 26 checks passed. Invoice review pending. |
+| 15 | Sales forecasting and demand analysis | 35 checks and holdout isolation test passed. Live SQL check pending. |
+| Future work | Sales targets, financial performance, inventory and KPI validation | Planned |
 | 18–20 | Power BI semantic model, management dashboards and business report | Planned |
 
 ## Run locally
@@ -2022,7 +2185,11 @@ Run `scripts/13_analyze_channel_performance.py` and then `scripts/13_plot_channe
 
 Run `scripts/14_analyze_pricing.py` followed by `scripts/14_plot_pricing.py` in PyCharm. The scripts use Stage 08 product versions and Stage 13 channel KPIs or the bundled snapshot. See the [pricing guide](docs/14_pricing.md) for eight reports and five figures.
 
-### 17. Generate the figures
+### 17. Backtest and forecast sales
+
+Run `scripts/15_sales_forecasting.py`, then `scripts/15_plot_forecasting.py`. Run `scripts/15_test_forecasting.py` to verify holdout isolation. See the [method and reports](docs/15_forecasting.md).
+
+### 18. Generate the figures
 
 Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.py` and `scripts/03_plot_quality_results.py` in PyCharm after their respective CSV reports are available. Each exports three PNG figures to `assets/figures/`; `scripts/04_plot_dimensional_model.py` exports the design matrix and does not require the original data or a SQL Server connection. Run `scripts/05_plot_kpi_results.py` after the successful KPI execution to generate four additional result figures. After Stage 06 passes, run `scripts/06_plot_sales_trends.py` to generate five additional trend figures. Run `scripts/07_plot_growth_seasonality.py` after Stage 07 passes to generate six more growth and seasonality figures. After Stage 08 passes, run `scripts/08_plot_product_performance.py` to generate five additional product figures. After Stage 09 and Stage 10 pass, run their corresponding plot scripts to generate five profitability figures and six buyer-analysis figures. After Stage 11 passes, run its plot script to generate seven retention and lifecycle figures. After Stage 12 passes, run its plot script to generate eight geographic performance figures. The Stage 13 plot script checks the current report set before drawing the channel comparisons.
 
@@ -2035,7 +2202,7 @@ Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.p
 | `scripts/` | Numbered Python inspection, preparation and plotting scripts |
 | `sql/` | SQL Server warehouse DDL, relationships, indexes, reporting views, KPI queries and reconciliation |
 | `reports/tables/` | Exported CSV summaries and analysis reports |
-| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures, five Stage 08 result figures, five Stage 09 result figures, six Stage 10 result figures, seven Stage 11 result figures, eight Stage 12 figures, twelve Stage 13 figures, five Stage 14 figures, an optional territory heatmap and future dashboard screenshots |
+| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures, five Stage 08 result figures, five Stage 09 result figures, six Stage 10 result figures, seven Stage 11 result figures, eight Stage 12 figures, twelve Stage 13 figures, five Stage 14 figures, six Stage 15 figures, an optional territory heatmap and future dashboard screenshots |
 | `docs/` | KPI definitions and data-model documentation |
 | `powerbi/` | Semantic model, DAX measures and dashboard files |
 

@@ -1,0 +1,36 @@
+﻿check,status
+unique activity months,PASS
+unique currency groups,PASS
+both channels,PASS
+monthly unit reconciliation,PASS
+USD key,PASS
+Internet Units continuous months,PASS
+Internet Units training length,PASS
+Internet Units positive observations,PASS
+Internet Units no overlap,PASS
+Internet Units strict chronology,PASS
+Internet Units same origins,PASS
+Internet Units finite predictions,PASS
+Internet USD sales continuous months,PASS
+Internet USD sales training length,PASS
+Internet USD sales positive observations,PASS
+Internet USD sales no overlap,PASS
+Internet USD sales strict chronology,PASS
+Internet USD sales same origins,PASS
+Internet USD sales finite predictions,PASS
+Reseller Units continuous months,PASS
+Reseller Units training length,PASS
+Reseller Units positive observations,PASS
+Reseller Units no overlap,PASS
+Reseller Units strict chronology,PASS
+Reseller Units same origins,PASS
+Reseller Units finite predictions,PASS
+Reseller USD sales continuous months,PASS
+Reseller USD sales training length,PASS
+Reseller USD sales positive observations,PASS
+Reseller USD sales no overlap,PASS
+Reseller USD sales strict chronology,PASS
+Reseller USD sales same origins,PASS
+Reseller USD sales finite predictions,PASS
+forecast rows,PASS
+range order,PASS
