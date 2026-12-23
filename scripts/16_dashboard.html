@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reseller performance | Stage 16</title>
+<style>
+*{box-sizing:border-box}body{margin:3% auto;padding:0 4%;max-width:1180px;font:16px/1.5 system-ui;color:#17354c;background:#f5f8fa}h1,h2{line-height:1.2;margin-bottom:8px}p{color:#516876}section{background:white;border:1px solid #dfe7ed;border-radius:12px;padding:18px;margin:20px 0;overflow:auto}select{font:inherit;border:1px solid #98acba;border-radius:6px;padding:6px;color:inherit;margin:5px 18px 5px 4px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;white-space:nowrap;padding:9px;border-bottom:1px solid #e1eaef}th:first-child,td:first-child{text-align:left}th{font-size:.85em;color:#567}strong{font-size:1.45em;display:block}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0}article{padding:12px;background:#edf5f5;border-radius:8px}small{color:#087f79;font-weight:700;letter-spacing:2px}.neg{color:#a03943}.pos{color:#08756e}
+</style>
+<small>STAGE 16 / RESELLER</small><h1>Sales targets and finance budgets</h1>
+<p>Scenario using each seller’s latest quota in their sole recorded sales currency. Quota currency is unconfirmed. Excludes incomplete currency periods and unmatched records.</p>
+<section><label>Currency <select id="currency"></select></label><label>Quarter <select id="period"></select></label>
+<div id="cards"></div><div id="ranking"></div><p>Rank compares attainment within this selection. A single seller has no peer rank.</p></section>
+<section><h2>Trade Sales by organization</h2><p>Separate finance window · 29 Dec 2010 – 29 Nov 2011 · Account 101 · Department 6 · All available budget currencies. Filters above only affect quota results.</p>
+<div id="budget"></div><h2>All matched finance records</h2><div id="counts"></div><p>Variance equals actual minus budget. A positive expense variance can indicate overspending.</p></section>
+<script>
+const data=__DATA__, el=id=>document.getElementById(id), money=x=>x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}), pct=x=>x.toFixed(2)+'%', color=x=>'<b class="'+(x<0?'neg':'pos')+'">'+money(x)+'</b>';
+function table(id,headers,rows){el(id).innerHTML='<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function fill(id,items){el(id).replaceChildren(...Array.from(new Set(items)).sort().map(v=>new Option(v,v)))}
+const filtered=()=>data.performance.filter(d=>d.code===el('currency').value)
+function periods(){fill('period',filtered().map(d=>d.quarter));el('period').selectedIndex=el('period').options.length-1;draw()}
+function draw(){
+ const rows=filtered().filter(d=>d.quarter===el('period').value),sum=k=>rows.reduce((s,d)=>s+d[k],0),a=sum('actual'),t=sum('target');
+ el('cards').innerHTML=[['Sales',money(a)],['Quota',money(t)],['Gap',color(a-t)],['Attainment',pct(100*a/t)],['Met quota',rows.filter(d=>d.met).length+' / '+rows.length]].map(([k,v])=>'<article>'+k+'<strong>'+v+'</strong></article>').join('');
+ table('ranking',['Rank','Employee','Sales','Quota','Gap','Attainment','Versions'],rows.map(d=>[d.rank??'—',d.employee,money(d.actual),money(d.target),color(d.variance),pct(d.attainment_pct),d.version_count]))
+}
+fill('currency',data.performance.map(d=>d.code));el('currency').value='USD';el('currency').onchange=periods;el('period').onchange=draw;periods();
+table('budget',['Currency','Org','Actual','Budget','Gap','Gap %'],data.trade_sales.map(d=>[d.code,d.org,money(d.actual),money(d.budget),color(d.variance),pct(d.variance_pct)]))
+table('counts',['Currency','Matched','Above','Below','Equal','Zero budget'],data.budget_summary.map(d=>[d.code,d.matched,d.Above,d.Below,d.Equal,d.zero_budget]))
+</script></html>

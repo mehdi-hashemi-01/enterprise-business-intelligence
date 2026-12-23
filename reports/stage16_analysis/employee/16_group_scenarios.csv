@@ -1,0 +1,7 @@
+quarter,currency,members,eligible,target,actual,code,attainment_pct,variance,basis
+2012Q3,19.0000,2,2,1697000.0000,1186951.2026,CAD,69.9441,-510048.7974,"Assumed same currency, active sellers only"
+2012Q4,19.0000,2,2,2013000.0000,1412222.6616,CAD,70.1551,-600777.3384,"Assumed same currency, active sellers only"
+2013Q1,6.0000,2,2,429000.0000,456401.1532,AUD,106.3872,27401.1532,"Assumed same currency, active sellers only"
+2013Q2,6.0000,2,2,406000.0000,404584.7226,AUD,99.6514,-1415.2774,"Assumed same currency, active sellers only"
+2013Q2,19.0000,2,2,1163000.0000,1382250.6333,CAD,118.8522,219250.6333,"Assumed same currency, active sellers only"
+2013Q3,6.0000,2,2,447000.0000,335914.3170,AUD,75.1486,-111085.6830,"Assumed same currency, active sellers only"

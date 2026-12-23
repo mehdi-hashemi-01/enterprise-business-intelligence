@@ -9,9 +9,9 @@
 ![SQL Server](https://img.shields.io/badge/SQL_Server-Reporting_Model-CC2927?logo=microsoftsqlserver&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power_BI-Planned-F2C811?logo=powerbi&logoColor=black)
 [![Dataset](https://img.shields.io/badge/Dataset-AdventureWorksDW-087E8B)](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure)
-![Status](https://img.shields.io/badge/Analysis-Stage_15_Forecasting-158A87)
+![Status](https://img.shields.io/badge/Analysis-Stage_16_Targets_and_Budgets-158A87)
 
-[Overview](#overview) · [Results](#results) · [Channel analysis](#stage-13--sales-channel-performance-analysis) · [Geographic analysis](#stage-12--sales-territory-and-geographic-performance-analysis) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
+[Overview](#overview) · [Targets and budget](docs/16_targets.md) · [Results](#results) · [Channel analysis](#stage-13--sales-channel-performance-analysis) · [Geographic analysis](#stage-12--sales-territory-and-geographic-performance-analysis) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
 </div>
 
@@ -48,6 +48,8 @@ Stage 12 shows where the channels diverged. Between January–October 2012 and t
 Stage 13 compared order economics and product margins across both sales channels. In the common USD group, internet sales accounted for **19.06% of net sales and 91.46% of product gross profit**. The analysis identified 77 loss-making shared SKUs in the reseller channel and traced the largest equal-volume profit difference to bikes.
 
 Stage 14 found that 84 of 86 loss-making USD reseller SKUs would remain below cost without discounts. The [pricing review](docs/14_pricing.md) ranks ten candidates for a controlled test.
+
+Stage 16 found that reseller USD sales rose 13.90% year over year across Q1–Q3 2013, even as units fell 45.38% from Q1 to Q3. The [dashboard](reports/stage16_analysis/employee/16_dashboard.html) covers 106 conditional quota comparisons and 4,846 matched finance records.
 
 Stage 15 tested six forecasting methods. The selected models recorded one-month unit WAPE of 6.32% online and 15.81% through resellers over four test months each. See the [forecast review](docs/15_forecasting.md).
 
@@ -1630,6 +1632,75 @@ Run the analysis, plots and optional leakage test in PyCharm. The scripts read b
 
 [Month eligibility](reports/tables/15_coverage.csv) · [Decomposition](reports/tables/15_decomposition.csv) · [Rolling forecasts](reports/tables/15_backtest.csv) · [Metrics](reports/tables/15_metrics.csv) · [Selection](reports/tables/15_selection.csv) · [Projections](reports/tables/15_forecast.csv) · [Validation](reports/tables/15_validation.csv)
 
+### Stage 16 — Sales Target & Budget Variance Analysis
+
+**The USD team fell short by $1.16 million in Q3 2013.** Across eight eligible sellers, sales reached 79.42% of assumed quotas. Of the same eight sellers, only employee 289 exceeded their combined Q1–Q3 quota (113.82%). The strongest Q3 result came from employee 281 (87.84%).
+
+**Interpretation.** Sales amounts reconcile to recorded transactions. The quota table lacks a confirmed currency. Each comparison assumes the latest quota uses the seller’s sole observed sales currency that quarter and applies to reseller net sales by order date. Verify both assumptions before using these figures for compensation.
+
+[Interactive dashboard](reports/stage16_analysis/employee/16_dashboard.html) · [Employee comparisons](reports/stage16_analysis/employee/16_performance.csv) · [Quarterly results](reports/stage16_analysis/employee/16_quarters.csv) · [Budget detail](reports/stage16_analysis/employee/16_budget.csv)
+
+![Quarterly sales, quota, eligibility and finance coverage](reports/stage16_analysis/employee/16_dashboard.png)
+
+#### Actual versus target
+
+| USD period | Eligible sellers | Actual | Assumed quota | Gap | Attainment | Met |
+|---|---:|---:|---:|---:|---:|---:|
+| 2013 Q1 | 8 | 5,967,194 | 6,026,000 | −58,806 | 99.02% | 4 |
+| 2013 Q2 | 9 | 4,880,626 | 4,724,000 | +156,626 | 103.32% | 6 |
+| 2013 Q3 | 8 | 4,479,133 | 5,640,000 | −1,160,867 | 79.42% | 0 |
+
+Holding the team constant at eight sellers, Q2 attainment was 101.70%. Sales fell by $239,871 in Q3 while quota rose by $1 million. The larger target accounts for about 81% of the deterioration in the gap. Review how quotas were allocated alongside the sales decline. Employee 272 qualified only in Q2 during these three quarters.
+
+![Q3 and year-to-date USD ranking](reports/stage16_analysis/employee/16_ranking.png)
+
+#### Coverage and sensitivity
+
+Aggregating 60,855 lines produced 204 employee-quarter-currency records. Line counts and sales reconcile to the channel by quarter and currency. Across 180 employee-quarters, 27 lacked a quota and four lacked observed sales. Of 149 matches, 23 had multiple currencies and 20 more lacked three months of recorded activity in the currency-quarter. This activity test applies to the currency group. It cannot establish continuous activity for individual sellers.
+
+| Currency | Eligible employee-quarters | Met quota | Quarterly groups | Groups at or above quota |
+|---|---:|---:|---:|---:|
+| AUD | 6 | 2 | 3 | 1 |
+| CAD | 18 | 7 | 9 | 4 |
+| EUR | 3 | 1 | 3 | 1 |
+| GBP | 7 | 3 | 7 | 3 |
+| USD | 72 | 22 | 9 | 2 |
+
+**35 of 106 comparisons (33.02%)** reached quota across 15 employee keys. This counts outcomes without summing monetary amounts across currencies. Quarter attainment divides total eligible sales by total eligible quota. Gap equals sales less quota. Dense ranks compare attainment within currency and quarter. Ten single-seller groups have no peer rank, leaving 96 ranked observations.
+
+Of 163 quota rows, 153 employee-quarters remain after choosing the latest date and then highest quota ID. Ten have multiple versions. Nine enter the scenario. Selecting the first version changes one outcome, employee 287 in 2011 Q3, from 99.00% to 103.19%. Excluding revised targets leaves 31 successes in 97 comparisons. The [audit](reports/stage16_analysis/employee/16_currency_audit.csv) retains exclusions. No quotas were recorded for 2011 Q2 or 2013 Q4.
+
+![Attainment by employee and currency with unavailable cells in gray](reports/stage16_analysis/employee/16_heatmap.png)
+
+#### Finance budget variance
+
+The finance window spans 29 December 2010 through 29 November 2011. It cannot explain the 2013 quota gap. Matching date, organization, department, account and currency yielded 4,846 comparisons across 28 accounts. The other 29,717 actual rows have no matching budget. AUD and EUR lack budget rows.
+
+| Currency | Matched | Above | Below | Equal | Zero budget |
+|---|---:|---:|---:|---:|---:|
+| USD | 4,034 | 2,120 | 1,850 | 64 | 14 |
+| CAD | 812 | 735 | 77 | 0 | 4 |
+
+Signed variance equals actual less budget. Percentage variance uses absolute budget as denominator and stays blank for the 18 zero budgets. Above-budget expenses may indicate overspending. Account descriptions and types come from DimAccount. No automatic favorable classification is applied.
+
+**Trade Sales (account 101, department 6)** fell short across all six organizations over twelve periods each. Organization 7 had the largest USD gap at $639,488 below budget (11.47%). Organization 3 had the largest relative USD shortfall (16.24%). Organization 8 missed its CAD budget by 651,466.32 (10.18%). Review the largest monthly gaps first, USD 205,742 for organization 7 in May 2011 and CAD 183,104.21 for organization 8 in August 2011. [Organization detail](reports/stage16_analysis/employee/16_trade_sales.csv)
+
+#### Sales volume and revenue per unit
+
+| Quarter | 2012 net sales | 2013 net sales | Year-over-year change | 2013 units | 2013 sales per unit |
+|:--|--:|--:|--:|--:|--:|
+| Q1 | $6,186,244 | $6,939,730 | +12.18% | 23,235 | $298.68 |
+| Q2 | $4,939,582 | $5,602,160 | +13.41% | 16,051 | $349.02 |
+| Q3 | $4,319,448 | $5,049,661 | +16.91% | 12,692 | $397.86 |
+
+From Q1 to Q3 2013, sellers recorded **10,543 fewer units** (−45.38%) and **$1.89 million less revenue** (−27.24%). Average net sales per unit rose 33.21%, partly offsetting the volume decline. A shift toward more expensive products could raise this average even if individual prices stayed flat. Compare quantities and net prices for the same SKUs before changing prices or assigning responsibility to sellers.
+
+Both years show a decline from Q1 to Q3. Two years provide limited evidence for a recurring seasonal pattern. The table covers all reseller lines recorded under USD key 100 without currency conversion. The partial fourth quarter of 2013 contains only two months of activity and has no recorded quota.
+
+#### Reproduction
+
+Run `scripts/16_complete.py` from PyCharm, then `scripts/16_check_complete.py`. Open the generated HTML locally. The script prefers Stage 02 FactResellerSales.csv.gz and DimAccount.csv.gz, with a detailed sales CSV as the second sales option. The bundled snapshot supports an offline run. Quotas, audit keys, budget and reconciliation totals are tied to this dataset. Refresh all inputs together for a different period and update the snapshot checks.
+
 ## Business questions
 
 | Reporting area | Question |
@@ -1665,7 +1736,7 @@ Run the analysis, plots and optional leakage test in PyCharm. The scripts read b
 | Repeated employee-quarter quota grains affect 20 records. | Clarify retained quota versions or additive targets before reporting attainment. |
 | Negative units balance affects 0.43% of inventory records. | Flag and interpret the records instead of discarding them or assigning a zero balance. |
 
-Stages 01–11 establish the baseline for sales, profitability, segmentation and repeat purchasing. Stage 12 compares these measures across sales territories and buyer locations. Stage 13 separates the effects of volume, mix, price, discounts and product cost across channels. Consolidated currency totals, budget variance, target attainment and stockout events remain outside these results.
+Stages 01–11 establish the baseline for sales, profitability, segmentation and repeat purchasing. Stage 12 compares these measures across sales territories and buyer locations. Stage 13 separates the effects of volume, mix, price, discounts and product cost across channels. Stage 16 adds conditional quota comparisons and signed budget gaps. Consolidated currency totals and stockout events remain outside these results.
 
 ## Definitions and limitations
 
@@ -1767,6 +1838,11 @@ The fact tables keep their own grain and share compatible dimensions. Relationsh
 | `scripts/15_sales_forecasting.py` | Expanding-window forecasts | Stage 06 monthly exports | Seven reports |
 | `scripts/15_plot_forecasting.py` | Model evaluation and projections | Stage 15 tables | Six PNG figures |
 | `scripts/15_test_forecasting.py` | Holdout isolation | Temporary input copies | PASS or assertion |
+| `scripts/16_analyze_targets.py` | Reseller activity and budget coverage | Stage 05 and 06 exports | Three CSVs and a dashboard |
+| `scripts/16_detail.py` | Employee and finance comparisons | Stage 02, detailed CSVs or SQL Server and policy files | Audit, eligible results and matrix |
+| `scripts/16_complete.py` | Sales and budget analysis | Snapshot or matched extracts | CSVs, PNGs and offline dashboard |
+| `scripts/16_check_complete.py` | Regression tests | Generated reports | PASS or assertion |
+| `scripts/16_test.py` | Eligibility and variance tests | Temporary synthetic data | PASS or assertion |
 | `sql/15_monthly_sales.sql` | Optional source check | Stage 04 sales view | Monthly observations |
 | `sql/14_pricing_review.sql` | Optional invoice review | Stage 04 reporting views | Reseller order lines |
 | `sql/13_channel_performance.sql` | Read-only transaction and buyer geography query | Stage 04 model | Order lines for geographic analysis |
@@ -2095,6 +2171,12 @@ The optional warehouse run adds `13_geographic_comparison.csv` and `13_geographi
 | [15_forecast.csv](reports/tables/15_forecast.csv) | [15_forecast.png](assets/figures/15_forecast.png) |
 | [15_validation.csv](reports/tables/15_validation.csv) | — |
 
+### Stage 16 — Coverage and performance reports
+
+[Rankings](reports/stage16_analysis/employee/16_ranking.csv) · [Matrix](reports/stage16_analysis/employee/16_matrix.csv) · [Account review](reports/stage16_analysis/employee/16_account_review.csv)
+
+[Employee-quarter matches](reports/tables/16_quota_coverage.csv) · [Quarterly sales by currency](reports/tables/16_reseller_quarters.csv) · [Finance coverage](reports/tables/16_budget_coverage.csv) · [Dashboard](assets/figures/16_coverage.png)
+
 ### Implementation status
 
 | Stage | Activity | Status |
@@ -2114,7 +2196,8 @@ The optional warehouse run adds `13_geographic_comparison.csv` and `13_geographi
 | 13 | Sales channel performance analysis | CSV analysis complete, 129 checks passed. Live territory query outstanding. |
 | 14 | Pricing and discount optimization | CSV analysis complete, 26 checks passed. Invoice review pending. |
 | 15 | Sales forecasting and demand analysis | 35 checks and holdout isolation test passed. Live SQL check pending. |
-| Future work | Sales targets, financial performance, inventory and KPI validation | Planned |
+| 16 | Sales target and budget variance analysis | Scenario rankings, quarterly attainment and signed budget variances complete. Quota currency unconfirmed. |
+| Future work | Inventory and KPI validation | Planned |
 | 18–20 | Power BI semantic model, management dashboards and business report | Planned |
 
 ## Run locally
@@ -2189,7 +2272,11 @@ Run `scripts/14_analyze_pricing.py` followed by `scripts/14_plot_pricing.py` in 
 
 Run `scripts/15_sales_forecasting.py`, then `scripts/15_plot_forecasting.py`. Run `scripts/15_test_forecasting.py` to verify holdout isolation. See the [method and reports](docs/15_forecasting.md).
 
-### 18. Generate the figures
+### 18. Review sales targets and finance budgets
+
+Run `scripts/16_complete.py` then `scripts/16_check_complete.py`. The optional [detail workflow](docs/16_targets.md) uses the warehouse or equivalent extracts.
+
+### 19. Generate the figures
 
 Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.py` and `scripts/03_plot_quality_results.py` in PyCharm after their respective CSV reports are available. Each exports three PNG figures to `assets/figures/`; `scripts/04_plot_dimensional_model.py` exports the design matrix and does not require the original data or a SQL Server connection. Run `scripts/05_plot_kpi_results.py` after the successful KPI execution to generate four additional result figures. After Stage 06 passes, run `scripts/06_plot_sales_trends.py` to generate five additional trend figures. Run `scripts/07_plot_growth_seasonality.py` after Stage 07 passes to generate six more growth and seasonality figures. After Stage 08 passes, run `scripts/08_plot_product_performance.py` to generate five additional product figures. After Stage 09 and Stage 10 pass, run their corresponding plot scripts to generate five profitability figures and six buyer-analysis figures. After Stage 11 passes, run its plot script to generate seven retention and lifecycle figures. After Stage 12 passes, run its plot script to generate eight geographic performance figures. The Stage 13 plot script checks the current report set before drawing the channel comparisons.
 

@@ -1,0 +1,14 @@
+quarter,calendar_year,calendar_quarter,employee_quarter_groups,quota_records,repeated_groups,repeated_quota_records,unique_quota_groups,groups_with_sales,unique_groups_with_sales,groups_without_observed_sales,attainment_status,observed_months,currency_groups,activity_match_pct,review
+2010Q4,2010.0,4.0,10.0,10.0,0.0,0.0,10.0,9.0,9.0,1.0,DEFERRED_CURRENCY_AND_QUOTA_POLICY,1,2,90.0,Sparse activity
+2011Q1,2011.0,1.0,10.0,10.0,0.0,0.0,10.0,10.0,10.0,0.0,DEFERRED_CURRENCY_AND_QUOTA_POLICY,2,2,100.0,Sparse activity
+2011Q2,,,,,,,,,,,,1,2,,No target
+2011Q3,2011.0,3.0,10.0,20.0,10.0,20.0,0.0,10.0,0.0,0.0,DEFERRED_CURRENCY_AND_QUOTA_POLICY,3,2,100.0,Multiple targets
+2011Q4,2011.0,4.0,13.0,13.0,0.0,0.0,13.0,12.0,12.0,1.0,DEFERRED_CURRENCY_AND_QUOTA_POLICY,3,4,92.31,Confirm basis
+2012Q1,2012.0,1.0,14.0,14.0,0.0,0.0,14.0,13.0,13.0,1.0,DEFERRED_CURRENCY_AND_QUOTA_POLICY,3,4,92.86,Confirm basis
+2012Q2,2012.0,2.0,14.0,14.0,0.0,0.0,14.0,14.0,14.0,0.0,DEFERRED_CURRENCY_AND_QUOTA_POLICY,3,4,100.0,Confirm basis
+2012Q3,2012.0,3.0,14.0,14.0,0.0,0.0,14.0,14.0,14.0,0.0,DEFERRED_CURRENCY_AND_QUOTA_POLICY,3,4,100.0,Confirm basis
+2012Q4,2012.0,4.0,17.0,17.0,0.0,0.0,17.0,16.0,16.0,1.0,DEFERRED_CURRENCY_AND_QUOTA_POLICY,3,5,94.12,Confirm basis
+2013Q1,2013.0,1.0,17.0,17.0,0.0,0.0,17.0,17.0,17.0,0.0,DEFERRED_CURRENCY_AND_QUOTA_POLICY,3,5,100.0,Confirm basis
+2013Q2,2013.0,2.0,17.0,17.0,0.0,0.0,17.0,17.0,17.0,0.0,DEFERRED_CURRENCY_AND_QUOTA_POLICY,3,5,100.0,Confirm basis
+2013Q3,2013.0,3.0,17.0,17.0,0.0,0.0,17.0,17.0,17.0,0.0,DEFERRED_CURRENCY_AND_QUOTA_POLICY,3,5,100.0,Confirm basis
+2013Q4,,,,,,,,,,,,2,5,,No target

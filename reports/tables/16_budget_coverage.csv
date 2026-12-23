@@ -1,0 +1,5 @@
+organization_currency_key,organization_currency_code,Actual_finance_records,Actual_first_date,Actual_last_date,Budget_finance_records,Budget_first_date,Budget_last_date,start,end,overlap
+6,AUD,1402,2012-12-28,2013-12-28,,,,,,False
+19,CAD,4325,2010-12-29,2013-12-28,812.0,2010-12-29,2011-11-29,2010-12-29,2011-11-29,True
+36,EUR,7310,2011-12-29,2013-12-28,,,,,,False
+100,USD,21526,2010-12-29,2013-12-28,4034.0,2010-12-29,2011-11-29,2010-12-29,2011-11-29,True

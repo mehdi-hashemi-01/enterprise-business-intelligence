@@ -1,0 +1,57 @@
+code,account,AccountDescription,AccountType,Operator,rows,median_gap,largest_absolute_gap
+CAD,52,Intercompany Sales,Revenue,+,12,-1644.9150,19531.3400
+CAD,53,Returns and Adjustments,Expenditures,-,11,-563.8600,2836.3000
+CAD,54,Discounts,Expenditures,-,10,0.3250,50196.5800
+CAD,56,Standard Cost of Sales,Expenditures,+,12,-3846.6350,154294.1300
+CAD,57,Variances,Expenditures,+,11,33.1900,2033.7000
+CAD,60,Salaries,Expenditures,+,36,10624.3050,29100.6800
+CAD,61,Payroll Taxes,Expenditures,+,36,1010.2300,4278.5000
+CAD,62,Employee Benefits,Expenditures,+,36,820.8250,2852.6900
+CAD,63,Commissions,Expenditures,+,12,7619.6100,12568.2200
+CAD,65,Travel Transportation,Expenditures,+,36,135.1800,548.3700
+CAD,66,Travel Lodging,Expenditures,+,36,127.0000,487.7700
+CAD,67,Meals,Expenditures,+,36,75.3300,278.3600
+CAD,68,Entertainment,Expenditures,+,36,37.4450,169.2700
+CAD,71,Conferences,Expenditures,+,36,-1.4950,51.9900
+CAD,72,Marketing Collateral,Expenditures,+,12,473.8300,1263.2400
+CAD,73,Office Supplies,Expenditures,+,36,76.5400,285.9400
+CAD,74,Professional Services,Expenditures,+,36,91.2400,184.4200
+CAD,76,Telephone,Expenditures,+,36,215.0300,3017.8400
+CAD,77,Utilities,Expenditures,+,36,237.0000,538.9800
+CAD,78,Other Expenses,Expenditures,+,36,87.4450,187.4500
+CAD,80,Building Leasehold,Expenditures,+,36,272.6100,825.3500
+CAD,81,Vehicles,Expenditures,+,36,177.1550,495.3400
+CAD,82,Equipment,Expenditures,+,36,15.6250,54.1100
+CAD,83,Furniture and Fixtures,Expenditures,+,36,58.6600,161.6900
+CAD,84,Other Assets,Expenditures,+,36,44.8700,211.6900
+CAD,85,Amortization of Goodwill,Expenditures,+,36,55.3250,188.9700
+CAD,87,Rent,Expenditures,+,36,266.5500,578.3800
+CAD,101,Trade Sales,Revenue,+,12,-63327.4150,183104.2100
+USD,52,Intercompany Sales,Revenue,+,60,-467.0000,8281.0000
+USD,53,Returns and Adjustments,Expenditures,-,55,-318.0000,10066.0000
+USD,54,Discounts,Expenditures,-,26,1.0000,19141.0000
+USD,56,Standard Cost of Sales,Expenditures,+,60,-6294.5000,79635.0000
+USD,57,Variances,Expenditures,+,53,-328.0000,5607.0000
+USD,60,Salaries,Expenditures,+,180,-61.0000,10000.0000
+USD,61,Payroll Taxes,Expenditures,+,180,94.5000,1651.0000
+USD,62,Employee Benefits,Expenditures,+,180,60.5000,1566.0000
+USD,63,Commissions,Expenditures,+,60,-109.5000,16783.0000
+USD,65,Travel Transportation,Expenditures,+,180,11.5000,238.0000
+USD,66,Travel Lodging,Expenditures,+,180,14.0000,250.0000
+USD,67,Meals,Expenditures,+,180,4.0000,128.0000
+USD,68,Entertainment,Expenditures,+,180,-1.5000,112.0000
+USD,71,Conferences,Expenditures,+,180,-21.0000,55.0000
+USD,72,Marketing Collateral,Expenditures,+,60,-35.5000,1500.0000
+USD,73,Office Supplies,Expenditures,+,180,-15.5000,166.0000
+USD,74,Professional Services,Expenditures,+,180,13.0000,82.0000
+USD,76,Telephone,Expenditures,+,180,16.5000,2743.0000
+USD,77,Utilities,Expenditures,+,180,32.5000,213.0000
+USD,78,Other Expenses,Expenditures,+,180,2.0000,80.0000
+USD,80,Building Leasehold,Expenditures,+,180,31.0000,305.0000
+USD,81,Vehicles,Expenditures,+,180,7.5000,165.0000
+USD,82,Equipment,Expenditures,+,180,0.0000,17.0000
+USD,83,Furniture and Fixtures,Expenditures,+,180,3.0000,89.0000
+USD,84,Other Assets,Expenditures,+,180,5.5000,79.0000
+USD,85,Amortization of Goodwill,Expenditures,+,180,4.5000,74.0000
+USD,87,Rent,Expenditures,+,180,34.0000,170.0000
+USD,101,Trade Sales,Revenue,+,60,-20660.5000,205742.0000
