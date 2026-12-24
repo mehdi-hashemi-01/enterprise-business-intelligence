@@ -1,0 +1,70 @@
+period,org,department,account,currency,block,description,income_impact
+2011-12-28,3,7,85,USD,1,Amortization of Goodwill,-1687.500000
+2011-12-28,3,7,92,USD,1,Other Income,-15187.500000
+2011-12-28,3,7,93,USD,1,Curr Xchg Gain/(Loss),16875.000000
+2011-12-28,4,7,85,USD,1,Amortization of Goodwill,537.000000
+2011-12-28,4,7,92,USD,1,Other Income,4833.000000
+2011-12-28,4,7,93,USD,1,Curr Xchg Gain/(Loss),-5370.000000
+2011-12-28,5,7,85,USD,1,Amortization of Goodwill,-1562.200000
+2011-12-28,5,7,92,USD,1,Other Income,-14059.800000
+2011-12-28,5,7,93,USD,1,Curr Xchg Gain/(Loss),15622.000000
+2011-12-28,6,7,85,USD,1,Amortization of Goodwill,-3310.500000
+2011-12-28,6,7,92,USD,1,Other Income,-29794.500000
+2011-12-28,6,7,93,USD,1,Curr Xchg Gain/(Loss),33105.000000
+2011-12-28,7,7,85,USD,1,Amortization of Goodwill,-2463.300000
+2011-12-28,7,7,92,USD,1,Other Income,-22169.700000
+2011-12-28,7,7,93,USD,1,Curr Xchg Gain/(Loss),24633.000000
+2011-12-28,8,7,85,CAD,1,Amortization of Goodwill,-1248.800000
+2011-12-28,8,7,92,CAD,1,Other Income,-11239.200000
+2011-12-28,8,7,93,CAD,1,Curr Xchg Gain/(Loss),12488.000000
+2012-12-27,3,7,85,USD,2,Amortization of Goodwill,-1012.200000
+2012-12-27,3,7,92,USD,2,Other Income,-9109.800000
+2012-12-27,3,7,93,USD,2,Curr Xchg Gain/(Loss),10122.000000
+2012-12-27,4,7,85,USD,2,Amortization of Goodwill,-1311.100000
+2012-12-27,4,7,92,USD,2,Other Income,-11799.900000
+2012-12-27,4,7,93,USD,2,Curr Xchg Gain/(Loss),13111.000000
+2012-12-27,5,7,85,USD,2,Amortization of Goodwill,-1861.700000
+2012-12-27,5,7,92,USD,2,Other Income,-16755.300000
+2012-12-27,5,7,93,USD,2,Curr Xchg Gain/(Loss),18617.000000
+2012-12-27,6,7,85,USD,2,Amortization of Goodwill,-2133.300000
+2012-12-27,6,7,92,USD,2,Other Income,-19199.700000
+2012-12-27,6,7,93,USD,2,Curr Xchg Gain/(Loss),21333.000000
+2012-12-27,7,7,85,USD,2,Amortization of Goodwill,-956.600000
+2012-12-27,7,7,92,USD,2,Other Income,-8609.400000
+2012-12-27,7,7,93,USD,2,Curr Xchg Gain/(Loss),9566.000000
+2012-12-27,8,7,85,CAD,2,Amortization of Goodwill,-1156.000000
+2012-12-27,8,7,92,CAD,2,Other Income,-10404.000000
+2012-12-27,8,7,93,CAD,2,Curr Xchg Gain/(Loss),11560.000000
+2012-12-27,11,7,85,EUR,2,Amortization of Goodwill,4182.200000
+2012-12-27,11,7,92,EUR,2,Other Income,37639.800000
+2012-12-27,11,7,93,EUR,2,Curr Xchg Gain/(Loss),-41822.000000
+2012-12-27,12,7,85,EUR,2,Amortization of Goodwill,3784.400000
+2012-12-27,12,7,92,EUR,2,Other Income,34059.600000
+2012-12-27,12,7,93,EUR,2,Curr Xchg Gain/(Loss),-37844.000000
+2013-12-28,3,7,85,USD,3,Amortization of Goodwill,-1255.500000
+2013-12-28,3,7,92,USD,3,Other Income,-11299.500000
+2013-12-28,3,7,93,USD,3,Curr Xchg Gain/(Loss),12555.000000
+2013-12-28,4,7,85,USD,3,Amortization of Goodwill,-1457.800000
+2013-12-28,4,7,92,USD,3,Other Income,-13120.200000
+2013-12-28,4,7,93,USD,3,Curr Xchg Gain/(Loss),14578.000000
+2013-12-28,5,7,85,USD,3,Amortization of Goodwill,-1522.900000
+2013-12-28,5,7,92,USD,3,Other Income,-13706.100000
+2013-12-28,5,7,93,USD,3,Curr Xchg Gain/(Loss),15229.000000
+2013-12-28,6,7,85,USD,3,Amortization of Goodwill,105.000000
+2013-12-28,6,7,92,USD,3,Other Income,945.000000
+2013-12-28,6,7,93,USD,3,Curr Xchg Gain/(Loss),-1050.000000
+2013-12-28,7,7,85,USD,3,Amortization of Goodwill,-1569.900000
+2013-12-28,7,7,92,USD,3,Other Income,-14129.100000
+2013-12-28,7,7,93,USD,3,Curr Xchg Gain/(Loss),15699.000000
+2013-12-28,8,7,85,CAD,3,Amortization of Goodwill,-690.100000
+2013-12-28,8,7,92,CAD,3,Other Income,-6210.900000
+2013-12-28,8,7,93,CAD,3,Curr Xchg Gain/(Loss),6901.000000
+2013-12-28,11,7,85,EUR,3,Amortization of Goodwill,3569.900000
+2013-12-28,11,7,92,EUR,3,Other Income,32129.100000
+2013-12-28,11,7,93,EUR,3,Curr Xchg Gain/(Loss),-35699.000000
+2013-12-28,12,7,85,EUR,3,Amortization of Goodwill,2414.800000
+2013-12-28,12,7,92,EUR,3,Other Income,21733.200000
+2013-12-28,12,7,93,EUR,3,Curr Xchg Gain/(Loss),-24148.000000
+2013-12-28,13,7,85,AUD,3,Amortization of Goodwill,1957.700000
+2013-12-28,13,7,92,AUD,3,Other Income,17619.300000
+2013-12-28,13,7,93,AUD,3,Curr Xchg Gain/(Loss),-19577.000000

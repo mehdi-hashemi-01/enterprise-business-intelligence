@@ -1,0 +1,36 @@
+account,description,line,income_sign
+52,Intercompany Sales,intercompany,1
+53,Returns and Adjustments,returns,-1
+54,Discounts,discounts,-1
+56,Standard Cost of Sales,standard_cost,-1
+57,Variances,cost_variance,-1
+60,Salaries,opex,-1
+61,Payroll Taxes,opex,-1
+62,Employee Benefits,opex,-1
+63,Commissions,opex,-1
+65,Travel Transportation,opex,-1
+66,Travel Lodging,opex,-1
+67,Meals,opex,-1
+68,Entertainment,opex,-1
+69,Other Travel Related,opex,-1
+71,Conferences,opex,-1
+72,Marketing Collateral,opex,-1
+73,Office Supplies,opex,-1
+74,Professional Services,opex,-1
+76,Telephone,opex,-1
+77,Utilities,opex,-1
+78,Other Expenses,opex,-1
+80,Building Leasehold,opex,-1
+81,Vehicles,opex,-1
+82,Equipment,opex,-1
+83,Furniture and Fixtures,opex,-1
+84,Other Assets,opex,-1
+85,Amortization of Goodwill,opex,-1
+87,Rent,opex,-1
+89,Interest Income,other,1
+90,Interest Expense,other,-1
+91,Gain/Loss on Sales of Asset,other,1
+92,Other Income,other,1
+93,Curr Xchg Gain/(Loss),other,1
+94,Taxes,tax,-1
+101,Trade Sales,trade,1
