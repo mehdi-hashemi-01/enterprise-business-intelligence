@@ -9,9 +9,9 @@
 ![SQL Server](https://img.shields.io/badge/SQL_Server-Reporting_Model-CC2927?logo=microsoftsqlserver&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power_BI-Planned-F2C811?logo=powerbi&logoColor=black)
 [![Dataset](https://img.shields.io/badge/Dataset-AdventureWorksDW-087E8B)](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure)
-![Status](https://img.shields.io/badge/Analysis-Stage_16_Targets_and_Budgets-158A87)
+![Status](https://img.shields.io/badge/Analysis-Stage_17_Completed-158A87)
 
-[Overview](#overview) · [Targets and budget](docs/16_targets.md) · [Results](#results) · [Channel analysis](#stage-13--sales-channel-performance-analysis) · [Geographic analysis](#stage-12--sales-territory-and-geographic-performance-analysis) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
+[Overview](#overview) · [Inventory](#stage-17--inventory--supply-chain-performance-analysis) · [Targets and budget](docs/16_targets.md) · [Results](#results) · [Channel analysis](#stage-13--sales-channel-performance-analysis) · [Geographic analysis](#stage-12--sales-territory-and-geographic-performance-analysis) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
 </div>
 
@@ -48,6 +48,8 @@ Stage 12 shows where the channels diverged. Between January–October 2012 and t
 Stage 13 compared order economics and product margins across both sales channels. In the common USD group, internet sales accounted for **19.06% of net sales and 91.46% of product gross profit**. The analysis identified 77 loss-making shared SKUs in the reseller channel and traced the largest equal-volume profit difference to bikes.
 
 Stage 14 found that 84 of 86 loss-making USD reseller SKUs would remain below cost without discounts. The [pricing review](docs/14_pricing.md) ranks ten candidates for a controlled test.
+
+Stage 17 found no recorded outbound units across 606 product keys in the final 90 days. Median unit turns were zero and days of cover could not be calculated. [Inventory findings](docs/17_inventory.md)
 
 Stage 16 found that reseller USD sales rose 13.90% year over year across Q1–Q3 2013, even as units fell 45.38% from Q1 to Q3. The [dashboard](reports/stage16_analysis/employee/16_dashboard.html) covers 106 conditional quota comparisons and 4,846 matched finance records.
 
@@ -1701,6 +1703,53 @@ Both years show a decline from Q1 to Q3. Two years provide limited evidence for 
 
 Run `scripts/16_complete.py` from PyCharm, then `scripts/16_check_complete.py`. Open the generated HTML locally. The script prefers Stage 02 FactResellerSales.csv.gz and DimAccount.csv.gz, with a detailed sales CSV as the second sales option. The bundled snapshot supports an offline run. Quotas, audit keys, budget and reconciliation totals are tied to this dataset. Refresh all inputs together for a different period and update the snapshot checks.
 
+### Stage 17 — Inventory & Supply Chain Performance Analysis
+
+**All 606 product keys had positive balances on 30 June 2014, but none recorded an outbound unit in the preceding 90 days through that date.** This makes the last quarter a poor basis for replenishment decisions. The first step is to check when movement reporting stopped and whether the closing balances continued to update.
+
+#### What the 90-day figures mean
+
+| Measure | Result | Interpretation |
+|---|---:|---|
+| Positive balances on 30 June | 606 of 606 | Every observed key had stock on the books. |
+| Keys with recorded outbound units | 0 of 606 | “No issues” in the chart means no units issued from inventory. |
+| Median unit turns | 0.00 | Outbound units were zero for all 606 eligible keys. |
+| Keys with measurable days of cover | 0 of 606 | The daily issue rate was zero, so the 7-, 14- and 30-day thresholds cannot classify any key. |
+
+![Days of cover and unit turnover for the 90 days ending 30 June 2014](assets/figures/17_coverage.png)
+
+Unit turns divide units issued during the window by the mean daily closing balance for each product key. Days of cover divide closing units by average daily issues, including days with no issues. A zero numerator gives zero turns. A zero denominator leaves coverage undefined. The results cannot establish whether replenishment was adequate or whether customer demand disappeared.
+
+#### When did activity change?
+
+![Monthly inventory receipts, issues and the share of negative product records](assets/figures/17_flows.png)
+
+Receipts fluctuated more than issues in early 2013. Both series fell sharply after November, when each was near 15,500 units. They reached roughly 5,500 units in December and 2,000 in January 2014, then stayed at zero from February through June. The share of negative product records peaked near 1.5% in November 2013 and fell to zero by February 2014.
+
+The two changes coincided. Fewer negative balances alone cannot demonstrate better service when movement records have also gone quiet. The chart checks for observations on each calendar date across the dataset. It cannot verify that every movement was captured.
+
+#### Which products warrant review?
+
+Across 776,286 product-date records from 28 December 2010 to 30 June 2014, 3,319 balances were negative (0.4275%). They affected 115 of 606 product keys (18.98%). The first 23 keys ranked by frequency accounted for 2,658 records (80.08%). The first nine alone accounted for 70.92%.
+
+![Frequency and cumulative share of negative inventory records by product key](assets/figures/17_negative_history.png)
+
+| Product key | Negative records | Lowest balance in units | Review priority |
+|---|---:|---:|---|
+| 477 | 360 | −346 | Most frequent negative balance |
+| 480 | 340 | −104 | Second most frequent |
+| 471 | 13 | −494 | Deepest deficit, outside the first 23 |
+
+Start with keys 477 and 480, which together account for 21.09% of negative observations. Include key 471 in the same review because a frequency ranking understates the size of its deficit. A run of negative days can reflect one unresolved discrepancy. These counts do not measure separate stockouts or lost orders. Multiple keys may also represent different versions of one SKU.
+
+#### Checks before setting replenishment levels
+
+1. Compare the last nonzero receipt and issue dates in the source system with the warehouse extract. Check whether balances were carried forward after January 2014.
+2. For consecutive dates, reconcile the previous balance plus receipts less issues to the closing balance. Inspect adjustments and posting dates for the priority keys. Keep gaps separate.
+3. Recalculate 30- and 90-day cover at the last verified active cutoff and disclose that date. Check lead times, open orders and backorders before using the results to set replenishment thresholds.
+
+[Review priorities](reports/tables/17_negative_priority.csv) · [Daily analysis](scripts/17_inventory.py) · [SQL Server cross-check](sql/17_inventory.sql)
+
 ## Business questions
 
 | Reporting area | Question |
@@ -1842,6 +1891,7 @@ The fact tables keep their own grain and share compatible dimensions. Relationsh
 | `scripts/16_detail.py` | Employee and finance comparisons | Stage 02, detailed CSVs or SQL Server and policy files | Audit, eligible results and matrix |
 | `scripts/16_complete.py` | Sales and budget analysis | Snapshot or matched extracts | CSVs, PNGs and offline dashboard |
 | `scripts/16_check_complete.py` | Regression tests | Generated reports | PASS or assertion |
+| `scripts/17_inventory.py` | Inventory movement and coverage | Stage 02 or historical summaries | PNGs, tables and daily report when available |
 | `scripts/16_test.py` | Eligibility and variance tests | Temporary synthetic data | PASS or assertion |
 | `sql/15_monthly_sales.sql` | Optional source check | Stage 04 sales view | Monthly observations |
 | `sql/14_pricing_review.sql` | Optional invoice review | Stage 04 reporting views | Reseller order lines |
@@ -2177,6 +2227,10 @@ The optional warehouse run adds `13_geographic_comparison.csv` and `13_geographi
 
 [Employee-quarter matches](reports/tables/16_quota_coverage.csv) · [Quarterly sales by currency](reports/tables/16_reseller_quarters.csv) · [Finance coverage](reports/tables/16_budget_coverage.csv) · [Dashboard](assets/figures/16_coverage.png)
 
+### Stage 17 — Inventory reports
+
+[Inventory guide](docs/17_inventory.md) · [Negative balance priorities](reports/tables/17_negative_priority.csv)
+
 ### Implementation status
 
 | Stage | Activity | Status |
@@ -2197,6 +2251,7 @@ The optional warehouse run adds `13_geographic_comparison.csv` and `13_geographi
 | 14 | Pricing and discount optimization | CSV analysis complete, 26 checks passed. Invoice review pending. |
 | 15 | Sales forecasting and demand analysis | 35 checks and holdout isolation test passed. Live SQL check pending. |
 | 16 | Sales target and budget variance analysis | Scenario rankings, quarterly attainment and signed budget variances complete. Quota currency unconfirmed. |
+| 17 | Inventory and supply chain performance | Completed. Movement trends and turnover reviewed. Days of cover undefined at the final cutoff. |
 | Future work | Inventory and KPI validation | Planned |
 | 18–20 | Power BI semantic model, management dashboards and business report | Planned |
 
@@ -2276,7 +2331,11 @@ Run `scripts/15_sales_forecasting.py`, then `scripts/15_plot_forecasting.py`. Ru
 
 Run `scripts/16_complete.py` then `scripts/16_check_complete.py`. The optional [detail workflow](docs/16_targets.md) uses the warehouse or equivalent extracts.
 
-### 19. Generate the figures
+### 19. Review inventory movements
+
+Run `scripts/17_inventory.py` and `scripts/17_check_inventory.py`. With `data/processed/FactProductInventory.csv.gz`, the analysis generates `reports/17_results.md`, daily diagnostics and all three charts. With only the Stage 03 and 05 extracts, it reproduces the historical ranking and its chart.
+
+### 20. Generate the figures
 
 Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.py` and `scripts/03_plot_quality_results.py` in PyCharm after their respective CSV reports are available. Each exports three PNG figures to `assets/figures/`; `scripts/04_plot_dimensional_model.py` exports the design matrix and does not require the original data or a SQL Server connection. Run `scripts/05_plot_kpi_results.py` after the successful KPI execution to generate four additional result figures. After Stage 06 passes, run `scripts/06_plot_sales_trends.py` to generate five additional trend figures. Run `scripts/07_plot_growth_seasonality.py` after Stage 07 passes to generate six more growth and seasonality figures. After Stage 08 passes, run `scripts/08_plot_product_performance.py` to generate five additional product figures. After Stage 09 and Stage 10 pass, run their corresponding plot scripts to generate five profitability figures and six buyer-analysis figures. After Stage 11 passes, run its plot script to generate seven retention and lifecycle figures. After Stage 12 passes, run its plot script to generate eight geographic performance figures. The Stage 13 plot script checks the current report set before drawing the channel comparisons.
 
