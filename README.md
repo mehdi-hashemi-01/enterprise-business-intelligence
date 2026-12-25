@@ -49,7 +49,7 @@ Stage 13 compared order economics and product margins across both sales channels
 
 Stage 14 found that 84 of 86 loss-making USD reseller SKUs would remain below cost without discounts. The [pricing review](docs/14_pricing.md) ranks ten candidates for a controlled test.
 
-Stage 18 reconciled 276 organization-date balances. USD net sales increased 9.23% between the last two reporting blocks while operating profit fell 1.89%. [Financial dashboard](assets/figures/18_dashboard.png)
+Stage 18 reconstructed financial statements from the account hierarchy and reconciled **276 of 276 organization-date earnings balances**. Across the five USD organizations, net sales increased 9.23% between the last two reporting blocks, but operating expenses grew 14.44% and operating profit fell 1.89%. Operating margin declined from 27.08% to 24.32%. On matched budget lines, operating profit was 22.99% below budget in USD and 33.93% below budget in CAD. [Financial dashboard](assets/figures/18_dashboard.png) · [Financial analysis](#stage-18--financial-performance--profitability-analysis)
 
 Stage 17 found no recorded outbound units across 606 product keys in the final 90 days. Median unit turns were zero and days of cover could not be calculated. [Inventory findings](docs/17_inventory.md)
 
@@ -108,6 +108,10 @@ Stage 15 tested six forecasting methods. The selected models recorded one-month 
 | Which internet buyers returned most often? | Australia led over all observed history (about 72%). Canada led within eligible 180-day windows (about 36%). | [Repeat by country](assets/figures/12_buyer_country_repeat.png) |
 | How much gross profit did each order earn? | In the shared USD group, internet orders earned 440.36 each and reseller orders earned 199.45. | [Order economics](reports/tables/13_order_economics.csv) |
 | Where should the margin review start? | Reseller bikes generated 83.21% of USD net sales and lost 505,848.19. | [Category mix](reports/tables/13_product_mix.csv) |
+| Did higher financial net sales improve operating profit? | No. USD net sales grew **9.23%**, operating expenses grew 14.44%, and operating profit fell 1.89% from block 2 to block 3. | [Statements](reports/tables/18_statements.csv) |
+| Which costs drove the USD operating expense increase? | Department keys 1 and 6 explain **97.26%** of the net increase; salaries alone rose by 722,414 USD. | [Departments](reports/tables/18_departments.csv) · [Cost drivers](reports/tables/18_cost_drivers.csv) |
+| Did recorded financial operating profit meet budget? | Matched USD and CAD operating profit achieved **77.01%** and **66.07%** of budget, respectively. | [Matched budget](reports/tables/18_budget.csv) |
+| Did the financial statements reconcile? | **276/276** organization-date earnings balances matched to four decimal places; organization, department and budget reconciliations also passed on the supplied extract. | [Earnings check](reports/tables/18_earnings_check.csv) |
 
 ### Source warehouse coverage
 
@@ -1760,26 +1764,40 @@ Start with keys 477 and 480, which together account for 21.09% of negative obser
 
 #### What changed in the five USD organizations?
 
-| USD millions except ratios | Block 1 | Block 2 | Block 3 |
-|---|---:|---:|---:|
-| Net sales | 16.100 | 23.193 | 25.334 |
-| Cost of sales | 5.385 | 7.011 | 7.840 |
-| Gross profit | 10.714 | 16.182 | 17.494 |
-| Operating expenses | 6.429 | 9.901 | 11.331 |
-| Operating profit | 4.285 | 6.281 | 6.162 |
-| Net income | 3.250 | 4.607 | 4.753 |
-| Gross margin | 66.55% | 69.77% | 69.05% |
-| Operating expenses / net sales | 39.93% | 42.69% | 44.73% |
-| Operating margin | 26.62% | 27.08% | 24.32% |
-| Net margin | 20.19% | 19.86% | 18.76% |
+The income statement is reconstructed for nine observed organizations across four recorded currency groups. The following comparison keeps the same five USD organizations and separates reporting blocks from calendar years.
+
+| USD millions except ratios | Block 1 | Block 2 | Block 3 | Change, block 2 → 3 |
+|---|---:|---:|---:|---:|
+| Net sales | 16.100 | 23.193 | 25.334 | +9.23% |
+| Cost of sales | 5.385 | 7.011 | 7.840 | +11.83% |
+| Gross profit | 10.714 | 16.182 | 17.494 | +8.10% |
+| Operating expenses | 6.429 | 9.901 | 11.331 | +14.44% |
+| Operating profit | 4.285 | 6.281 | 6.162 | −1.89% |
+| Net income | 3.250 | 4.607 | 4.753 | +3.17% |
+| Gross margin | 66.55% | 69.77% | 69.05% | −0.72 pp |
+| Operating expenses / net sales | 39.93% | 42.69% | 44.73% | +2.04 pp |
+| Operating margin | 26.62% | 27.08% | 24.32% | −2.76 pp |
+| Net margin | 20.19% | 19.86% | 18.76% | −1.10 pp |
 
 The operating margin lost 2.76 percentage points between blocks 2 and 3. Gross margin fell 0.72 points and the expense ratio rose 2.04 points. Net income still grew 3.17% as recorded taxes fell by $262,917 and other income net of expenses rose by $2,000. The tax change explains why net income and operating profit moved in opposite directions.
+
+The operating profit bridge is particularly useful: +2,140,646 in net sales less 829,479 in additional cost of sales produces +1,311,167 in gross profit. Subtract the 1,429,865.20 increase in operating expenses and the result is **−118,698.20 USD**. The principal issue is therefore expense growth relative to sales growth, compounded by lower gross margin. Higher net income does not establish improved operating efficiency, and the income statement alone cannot establish cash-flow performance.
 
 #### Where to investigate
 
 Department keys 1 and 6 accounted for $747,784 and $642,895 of the USD operating expense increase. Together they explain 97.26% of the net increase. Start with salary and commission postings in those groups and compare staffing and cost allocations across blocks. Departments and account categories are two views of the same spending.
 
-Organization 7 contributed $3.15 million of operating profit, about 51% of the USD result. Organization 4 improved by $838,538, partly offsetting declines at organizations 5 and 3 of $574,435 and $557,124. Organization 6 reported a $62,960 loss in block 3. Review its seven department groups before comparing its overhead with smaller offices.
+Salaries accounted for 67.35% of block 3 USD operating expenses (7.631 million). Commissions (7.64%), payroll taxes (6.98%) and employee benefits (5.18%) are the next large cost groups; telephone represents 2.26%. The salary and commission increases together account for about 64.2% of the net expense increase. These figures support a focused cost review rather than indiscriminate reductions.
+
+| USD organization key | Block 3 operating profit | Block 3 operating margin | Profit change vs. block 2 |
+|---|---:|---:|---:|
+| 7 | 3,150,537 | 38.5% | +182,585 |
+| 4 | 1,584,441 | 27.9% | +838,538 |
+| 5 | 1,343,568 | 28.4% | −574,435 |
+| 3 | 146,643 | 3.8% | −557,124 |
+| 6 | −62,960 | −2.2% | −8,262 |
+
+Organization 7 contributed about 51% of USD operating profit. Organization 4 made the largest positive contribution to the change, partly offsetting deterioration at organizations 5 and 3. Organization 6 had a second consecutive operating loss. Check its functional responsibilities and department-level allocations before interpreting the result as local management performance.
 
 ![Organization operating margins and USD expense composition](assets/figures/18_organizations.png)
 
@@ -1792,7 +1810,9 @@ Organization 7 contributed $3.15 million of operating profit, about 51% of the U
 | EUR | 2 | 6,664,646 | 1,680,557 | 25.22% | 8.94% |
 | AUD | 1 | 3,377,807 | 128,883 | 3.82% | Unavailable |
 
-CAD gross profit increased by only 7,506 while operating expenses increased by 357,632. EUR operating margin rose 16.28 percentage points. AUD has one block of history. Its first posting combined net sales of 52,336 with an operating loss of 192,551, so the very low starting margin deserves a separate check.
+CAD gross profit increased by only 7,506 while operating expenses increased by 357,632. Its operating margin fell 4.05 percentage points. EUR operating margin rose 16.28 percentage points from a much smaller earlier revenue base. AUD has one block of history. Its first posting combined net sales of 52,336 with an operating loss of 192,551 (−367.91% operating margin), so the very low starting margin deserves a separate check. USD and CAD show 36 regular postings, EUR 24 and AUD 12. The absence of earlier EUR or AUD postings is a coverage limitation, not zero revenue.
+
+The trend chart shows that gross margins are generally more stable than operating and net margins. EUR and AUD display pronounced loss-making postings; these can reflect cost timing and small sales denominators. Review large expense entries and the posting calendar before interpreting recurring seasonality. Margin ratios are calculated within each currency group; amounts are never added across currencies.
 
 ![Margins by regular posting sequence for each currency](assets/figures/18_trend.png)
 
@@ -1800,12 +1820,19 @@ CAD gross profit increased by only 7,506 while operating expenses increased by 3
 
 Only 4,846 rows match a budget on date, organization, department, account and currency. All fall between 29 December 2010 and 29 November 2011. Comparing the matched lines avoids treating missing budgets as zero.
 
-| Matched lines | Rows | Actual operating profit | Budget | Gap | Margin gap |
-|---|---:|---:|---:|---:|---:|
-| USD | 4,034 | 4,300,199 | 5,583,900 | −1,283,701 | −4.69 pp |
-| CAD | 812 | 1,792,945 | 2,713,850 | −920,905 | −11.23 pp |
+| Matched lines | Rows | Actual operating profit | Budget | Actual − budget | Attainment | Margin gap |
+|---|---:|---:|---:|---:|---:|---:|
+| USD | 4,034 | 4,300,199 | 5,583,900 | −1,283,701 | 77.01% | −4.69 pp |
+| CAD | 812 | 1,792,945 | 2,713,850 | −920,905 | 66.07% | −11.23 pp |
 
-USD net sales fell $1,686,038 short of budget. Lower cost of sales recovered $551,574, while additional operating expenses cost $149,237. In CAD, expenses exceeded plan by 673,339, slightly more than the sales shortfall of 653,786. No EUR or AUD budget appears in the extract.
+The signed operating profit variance decomposes as follows (amounts in the currency of each row):
+
+| Currency | Net sales impact | Cost of sales impact | Operating expense impact | Total profit gap |
+|---|---:|---:|---:|---:|
+| USD | −1,686,038.00 | +551,574.00 | −149,237.00 | −1,283,701.00 |
+| CAD | −653,785.57 | +406,219.42 | −673,338.70 | −920,904.85 |
+
+The USD shortfall is primarily associated with lower-than-budget net sales. Its matched operating margin was 26.71% versus a 31.40% budget. CAD's expense overrun slightly exceeded its sales shortfall; matched operating margin was 31.33% against a 42.56% budget. Lower cost of sales offsets part of each shortfall arithmetically, but does not establish procurement savings independently of sales volume or mix. No EUR or AUD budget appears in the extract. These comparisons concern the first budget-covered period only, not the latest block.
 
 ![Operating profit differences on matched budget lines](assets/figures/18_budget.png)
 
@@ -1813,10 +1840,24 @@ The complete first block also contains 185 USD and 37 CAD operating entries outs
 
 #### Reporting basis and checks
 
-- The Stage 16 finance extract contains 34,563 actual rows and 4,846 corresponding budgets. It already includes the organization currency key and scenario split. DimAccount supplies the hierarchy. Organization and department labels use numeric keys. Each currency stays separate. Intercompany sales remain included, so the figures describe recorded activity before consolidation.
+- The supplied finance extract contains 34,563 grouped actual rows and 4,846 corresponding budget values, covering nine organizations and four currency keys. It has one row per posting date, organization, department, account and organization currency; the SQL extract pivots Actual and Budget into separate columns. DimAccount supplies the hierarchy. Organization and department labels use numeric keys. Each currency stays separate. Intercompany sales remain included, so the figures describe recorded activity before consolidation.
 - The 36 dates with trade sales include multiple postings in some calendar months. Each analytical block groups 12 consecutive regular dates and the closing entries that follow. Block 1 spans 29 Dec 2010 through 28 Dec 2011, block 2 spans 29 Dec 2011 through 27 Dec 2012, and block 3 spans 28 Dec 2012 through 28 Dec 2013. These are analytical cutoffs. The trend chart shows regular dates only.
 - Each posted leaf inherits the signs along its path to Net Income (47). Trade and intercompany sales less returns and discounts give net sales. Subtract standard cost and cost variances for gross profit, then operating expenses for operating profit. Add net other income and deduct taxes for net income. Ratios divide totals by positive net sales. Balance sheet and statistical entries stay outside the statement.
 - Cumulative net income agreed with Current Retained Earnings (46) at all **276 organization-date checks** to four decimal places. Closing adjustments offset in net income but affect operating expenses. The budget analysis stops at operating profit because the budget does not cover the full income statement.
+- The supplied gzip files were reprocessed using the Stage 18 Python scripts; the 14 regenerated CSV outputs match the previously generated reports, and the reconciliation check passes. The four figures agree with the reported results. The submitted SQL query was inspected but was not rerun against the live SQL Server in this review.
+- The calculated financial gross profit is distinct from product gross profit in the sales facts. Do not combine these measures without a reconciliation of definitions, periods, intercompany activity and currency. No ROA, ROE, liquidity or cash-flow ratios are inferred from the operating statement.
+
+#### Management recommendations
+
+| Priority | Investigation or action | KPI to monitor |
+|:--|:--|:--|
+| 1 | Review departments 1 and 6, starting with salary, commission and staffing allocations. Separate recurring expenses from closing entries and confirm the business drivers before changing spending. | Operating expenses / net sales; expense change by department |
+| 2 | Investigate the profit declines at USD organizations 3 and 5, and the recurring operating loss at organization 6. Compare account-level cost allocations with organizations 4 and 7. | Operating profit; operating margin by organization |
+| 3 | Investigate USD sales shortfalls and CAD expense overruns separately. Extend budget coverage before comparing later blocks or additional currency groups. | Actual vs. budget profit; signed variance; matched-line coverage |
+| 4 | Monitor EUR and AUD posting-level margins, validate small revenue denominators and separate closing adjustments from regular activity. | Gross, operating and net margins by posting date; coverage |
+| 5 | Establish an executive KPI layer that preserves currency, fact-table grain and reporting-period filters. Validate semantic-model measures against the Python and SQL reference outputs. | Reconciliation status; comparable period and budget coverage |
+
+**Management conclusion:** the USD group is expanding recorded sales, but operating expenses are absorbing the additional gross profit. Prioritize sustainable operating profitability and coverage-aware budget control rather than evaluating success by sales growth or net income alone.
 
 [Statements](reports/tables/18_statements.csv) · [Organizations](reports/tables/18_organizations.csv) · [Department detail](reports/tables/18_department_detail.csv) · [Budget drivers](reports/tables/18_budget_drivers.csv) · [Earnings reconciliation](reports/tables/18_earnings_check.csv) · [Posting calendar](reports/tables/18_calendar.csv)
 
@@ -1868,7 +1909,7 @@ Stages 01–11 establish the baseline for sales, profitability, segmentation and
 - **Sales and profit:** `SalesAmount` and `TotalProductCost` are candidate measures. Revenue definitions, discounts, monetary units and the correct currency basis must be validated before publishing totals. Gross margin is calculated from aggregate profit and aggregate sales, not from an unweighted mean of individual line margins.
 - **Order grain:** use the validated sales-order and line identifiers; when unifying channels, retain the channel identifier so orders are not accidentally merged. Stage 05 additionally withholds AOV for a group with partially included or multi-currency orders and reports monetary values by recorded currency key without conversion.
 - **Quota grain:** compare employee-period targets with reseller sales aggregated to the same period only after resolving the repeated employee-quarter target combinations. Do not compare all internet and reseller sales directly with employee quotas.
-- **Financial data:** use the correct account, scenario, organization, reporting period and currency before comparing amounts. Finance and sales fact values are not automatically additive.
+- **Financial data:** use the correct account, scenario, organization, reporting period and currency before comparing amounts. Finance and sales fact values are not automatically additive. Stage 18 uses signed account leaves, keeps organization currencies separate, and includes intercompany activity before consolidation. Financial blocks contain 12 regular postings plus closing adjustments, not necessarily calendar years. Actual versus budget compares only matched eligible lines; unavailable budget values are not treated as zero.
 - **Inventory:** `UnitsIn` and `UnitsOut` are movement quantities, while `UnitsBalance` is a balance. Balances should not be summed across dates. Product-date uniqueness passed the initial audit; period coverage, negative balances and stock movement conventions still require interpretation.
 - **Historical coverage:** stage 02 reports valid minimum and maximum dates, but not continuous daily or monthly coverage. Different fact grains, unequal end dates, incomplete boundary years and missing periods must be accounted for before comparing performance.
 - **Audit scope:** all 39 configured relationships passed, but they are reporting-model assumptions rather than a complete inventory of source SQL constraints. The product profile discrepancy is resolved. The reversed source date intervals remain a configured FAIL and the quota and inventory findings remain REVIEW. The technical load and KPI pass do not change the business-quality status. A pass rate counts configured checks, not clean records.
@@ -2328,9 +2369,9 @@ The optional warehouse run adds `13_geographic_comparison.csv` and `13_geographi
 | 15 | Sales forecasting and demand analysis | 35 checks and holdout isolation test passed. Live SQL check pending. |
 | 16 | Sales target and budget variance analysis | Scenario rankings, quarterly attainment and signed budget variances complete. Quota currency unconfirmed. |
 | 17 | Inventory and supply chain performance | Completed. Movement trends and turnover reviewed. Days of cover undefined at the final cutoff. |
-| 18 | Financial performance and profitability | Completed. Operating statements, matched budgets and earnings reconciliation. |
-| Future work | Inventory and KPI validation | Planned |
-| 18–20 | Power BI semantic model, management dashboards and business report | Planned |
+| 18 | Financial performance and profitability | Complete on supplied extracts; 276 / 276 earnings balances reconciled, 14 CSV reports and four figures reproduced. Live SQL cross-check not rerun in this review. |
+| 19 | Executive KPI and business performance dashboard | Planned; Power BI model, validated DAX measures and interactive reporting. |
+| Future work | Additional coverage checks, consolidation and management reporting | Planned |
 
 ## Run locally
 
@@ -2414,7 +2455,7 @@ Run `scripts/17_inventory.py` and `scripts/17_check_inventory.py`. With `data/pr
 
 ### 20. Rebuild financial reports
 
-Run `scripts/18_finance.py` and `scripts/18_check_finance.py` in PyCharm. The packaged Stage 16 snapshot and account hierarchy support offline reproduction. [Optional SQL extract](sql/18_finance.sql).
+Run `scripts/18_finance.py`, followed by `scripts/18_check_finance.py`, in PyCharm. For offline reproduction, place the finance extract at `data/stage18_inputs/finance.csv.gz` and the account hierarchy at `data/stage18_inputs/DimAccount.csv.gz` (or use the prepared account table under `data/processed/`). The script prefers an uncompressed `finance.csv` in the same folder when present. It writes 14 reports to `reports/tables/` and four PNG figures to `assets/figures/`. The [optional SQL extract](sql/18_finance.sql) supplies a fresh export and a separate operating profit calculation for source verification. Retain blank budget values to distinguish missing coverage from a recorded zero.
 
 ### 21. Generate the figures
 
@@ -2429,7 +2470,7 @@ Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.p
 | `scripts/` | Numbered Python inspection, preparation and plotting scripts |
 | `sql/` | SQL Server warehouse DDL, relationships, indexes, reporting views, KPI queries and reconciliation |
 | `reports/tables/` | Exported CSV summaries and analysis reports |
-| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures, five Stage 08 result figures, five Stage 09 result figures, six Stage 10 result figures, seven Stage 11 result figures, eight Stage 12 figures, twelve Stage 13 figures, five Stage 14 figures, six Stage 15 figures, an optional territory heatmap and future dashboard screenshots |
+| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures, five Stage 08 result figures, five Stage 09 result figures, six Stage 10 result figures, seven Stage 11 result figures, eight Stage 12 figures, twelve Stage 13 figures, five Stage 14 figures, six Stage 15 figures, Stage 16 dashboards, three Stage 17 inventory figures, four Stage 18 financial figures, an optional territory heatmap and future dashboard screenshots |
 | `docs/` | KPI definitions and data-model documentation |
 | `powerbi/` | Semantic model, DAX measures and dashboard files |
 
