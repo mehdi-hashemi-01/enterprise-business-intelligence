@@ -1,0 +1,23 @@
+// Run in DAX query view after the model refresh. PASS requires all tests to pass.
+EVALUATE
+VAR Tests =
+    UNION(
+        ROW("Test", "USD default net sales", "Observed", [Net sales], "Expected", 71321352.4819, "Tolerance", 0.01),
+        ROW("Test", "USD gross profit", "Observed", [Product gross profit], "Expected", 6140541.266, "Tolerance", 0.01),
+        ROW("Test", "USD orders", "Observed", [Orders], "Expected", 15382, "Tolerance", 0),
+        ROW("Test", "USD units", "Observed", [Units sold], "Expected", 173288, "Tolerance", 0),
+        ROW("Test", "Online sales share", "Observed", CALCULATE([Channel sales share], 'Channel'[Channel] = "Internet"), "Expected", 0.1906, "Tolerance", 0.00005),
+        ROW("Test", "Online profit share", "Observed", CALCULATE([Channel profit share], 'Channel'[Channel] = "Internet"), "Expected", 0.9146, "Tolerance", 0.00005),
+        ROW("Test", "Finance block 3 USD", "Observed", [Latest operating profit], "Expected", 6162228.9, "Tolerance", 0.01),
+        ROW("Test", "USD matched budget gap", "Observed", [Profit variance], "Expected", -1283701, "Tolerance", 0.01),
+        ROW("Test", "CAD matched budget gap", "Observed", CALCULATE([Profit variance], 'Currency'[Currency] = "CAD"), "Expected", -920904.85, "Tolerance", 0.01),
+        ROW("Test", "EUR budget unavailable", "Observed", IF(ISBLANK(CALCULATE([Profit variance], 'Currency'[Currency]="EUR")),1,0), "Expected", 1, "Tolerance", 0),
+        ROW("Test", "USD scenario groups", "Observed", [Eligible employee quarters], "Expected", 72, "Tolerance", 0),
+        ROW("Test", "All historical buyers", "Observed", [Observed buyers], "Expected", 19119, "Tolerance", 0),
+        ROW("Test", "Negative inventory rows", "Observed", [Negative records], "Expected", 3319, "Tolerance", 0),
+        ROW("Test", "Last 90 days", "Observed", [Final 90-day units out], "Expected", 0, "Tolerance", 0),
+        ROW("Test", "USD pilot count", "Observed", [Pilot candidates], "Expected", 10, "Tolerance", 0)
+    )
+RETURN
+    ADDCOLUMNS(Tests, "Status", IF(NOT ISBLANK([Observed]) && ABS([Observed] - [Expected]) <= [Tolerance], "PASS", "CHECK"))
+ORDER BY [Test]

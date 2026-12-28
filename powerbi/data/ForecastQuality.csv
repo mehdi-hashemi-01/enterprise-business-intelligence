@@ -1,0 +1,5 @@
+Channel,Metric,Model,WAPEPercent,TestMonths
+Internet,Units,Last month,6.316554,4
+Internet,USD sales,Mean 3,12.832124,4
+Reseller,Units,Seasonal AR,15.807020,4
+Reseller,USD sales,Last year,10.632680,4

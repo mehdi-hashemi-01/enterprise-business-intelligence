@@ -1,0 +1,14 @@
+{
+  "name": "Enterprise BI",
+  "dataColors": [
+    "#087F81",
+    "#17354A",
+    "#CA9843",
+    "#AC4B55",
+    "#8CA8B4",
+    "#556E7E"
+  ],
+  "background": "#F1F5F7",
+  "foreground": "#17354A",
+  "tableAccent": "#087F81"
+}

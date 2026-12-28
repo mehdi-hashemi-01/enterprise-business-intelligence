@@ -1,0 +1,86 @@
+Page,Scope,Test,Status
+overview,1440px,Rendered,PASS
+commercial,1440px,Rendered,PASS
+customers,1440px,Rendered,PASS
+geo,1440px,Rendered,PASS
+finance,1440px,Rendered,PASS
+budget,1440px,Rendered,PASS
+inventory,1440px,Rendered,PASS
+planning,1440px,Rendered,PASS
+overview,390px,Rendered,PASS
+commercial,390px,Rendered,PASS
+customers,390px,Rendered,PASS
+geo,390px,Rendered,PASS
+finance,390px,Rendered,PASS
+budget,390px,Rendered,PASS
+inventory,390px,Rendered,PASS
+planning,390px,Rendered,PASS
+overview,full,USD All channels,PASS
+overview,full,USD Internet,PASS
+overview,full,USD Reseller,PASS
+overview,full,CAD All channels,PASS
+overview,full,CAD Internet,PASS
+overview,full,CAD Reseller,PASS
+overview,full,AUD All channels,PASS
+overview,full,AUD Internet,PASS
+overview,full,AUD Reseller,PASS
+overview,full,EUR All channels,PASS
+overview,full,EUR Internet,PASS
+overview,full,EUR Reseller,PASS
+overview,full,GBP All channels,PASS
+overview,full,GBP Internet,PASS
+overview,full,GBP Reseller,PASS
+overview,full,DEM All channels,PASS
+overview,full,DEM Internet,PASS
+overview,full,DEM Reseller,PASS
+overview,full,FRF All channels,PASS
+overview,full,FRF Internet,PASS
+overview,full,FRF Reseller,PASS
+overview,2012,USD All channels,PASS
+overview,2012,USD Internet,PASS
+overview,2012,USD Reseller,PASS
+overview,2012,CAD All channels,PASS
+overview,2012,CAD Internet,PASS
+overview,2012,CAD Reseller,PASS
+overview,2012,AUD All channels,PASS
+overview,2012,AUD Internet,PASS
+overview,2012,AUD Reseller,PASS
+overview,2012,EUR All channels,PASS
+overview,2012,EUR Internet,PASS
+overview,2012,EUR Reseller,PASS
+overview,2012,GBP All channels,PASS
+overview,2012,GBP Internet,PASS
+overview,2012,GBP Reseller,PASS
+overview,2012,DEM All channels,PASS
+overview,2012,DEM Internet,PASS
+overview,2012,DEM Reseller,PASS
+overview,2012,FRF All channels,PASS
+overview,2012,FRF Internet,PASS
+overview,2012,FRF Reseller,PASS
+overview,2013,USD All channels,PASS
+overview,2013,USD Internet,PASS
+overview,2013,USD Reseller,PASS
+overview,2013,CAD All channels,PASS
+overview,2013,CAD Internet,PASS
+overview,2013,CAD Reseller,PASS
+overview,2013,AUD All channels,PASS
+overview,2013,AUD Internet,PASS
+overview,2013,AUD Reseller,PASS
+overview,2013,EUR All channels,PASS
+overview,2013,EUR Internet,PASS
+overview,2013,EUR Reseller,PASS
+overview,2013,GBP All channels,PASS
+overview,2013,GBP Internet,PASS
+overview,2013,GBP Reseller,PASS
+overview,2013,DEM All channels,PASS
+overview,2013,DEM Internet,PASS
+overview,2013,DEM Reseller,PASS
+overview,2013,FRF All channels,PASS
+overview,2013,FRF Internet,PASS
+overview,2013,FRF Reseller,PASS
+overview,Trend selection,GrossProfit,PASS
+overview,Trend selection,Units,PASS
+overview,Trend selection,Orders,PASS
+overview,Trend selection,NetSales,PASS
+budget,EUR,Missing budget,PASS
+overview,USD,Reset,PASS

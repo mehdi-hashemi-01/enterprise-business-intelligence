@@ -1,0 +1,30 @@
+Check,Status
+Internet source row count,PASS
+Internet order line key unique,PASS
+Reseller source row count,PASS
+Reseller order line key unique,PASS
+common period count,PASS
+all sales product keys match,PASS
+all sales territory keys match,PASS
+currency/channel population identical to Stage 05,PASS
+Stage 05 sales_lines,PASS
+Stage 05 order_count,PASS
+Stage 05 units_sold,PASS
+Stage 05 net_sales,PASS
+Stage 05 product_cost,PASS
+Stage 05 gross_profit,PASS
+Stage 05 discount_amount,PASS
+Stage 08 category keys,PASS
+Stage 08 category revenue/profit,PASS
+all currency keys match,PASS
+Stage 10 buyer coverage,PASS
+Stage 11 horizons,PASS
+Stage 18 organization rows,PASS
+Stage 18 organization profit,PASS
+Stage 18 earnings reconciliation,PASS
+budget variance reconciles,PASS
+Stage 16 conditional quotas,PASS
+inventory keys,PASS
+Stage 05 inventory controls,PASS
+Stage 17 90-day final turnover,PASS
+Stage 17 negative priority,PASS

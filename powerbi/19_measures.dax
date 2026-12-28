@@ -1,0 +1,223 @@
+// Stage 19 measures. Add each to the indicated home table.
+
+// Home table: Budget | Format: #,0.00;(#,0.00);0.00
+Matched actual profit = IF(HASONEVALUE('Currency'[CurrencyKey]), SUM('Budget'[ActualProfit]), IF(NOT ISFILTERED('Currency'), CALCULATE(SUM('Budget'[ActualProfit]), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Budget | Format: #,0.00;(#,0.00);0.00
+Matched budget profit = IF(HASONEVALUE('Currency'[CurrencyKey]), SUM('Budget'[BudgetProfit]), IF(NOT ISFILTERED('Currency'), CALCULATE(SUM('Budget'[BudgetProfit]), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Budget | Format: #,0.00;(#,0.00);0.00
+Profit variance = IF(HASONEVALUE('Currency'[CurrencyKey]), SUM('Budget'[ProfitGap]), IF(NOT ISFILTERED('Currency'), CALCULATE(SUM('Budget'[ProfitGap]), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Budget | Format: 0.00%;(0.00%);0.00%
+Budget attainment = DIVIDE([Matched actual profit],[Matched budget profit])
+
+// Home table: BudgetImpact | Format: #,0.00;(#,0.00);0.00
+Profit impact = IF(HASONEVALUE('Currency'[CurrencyKey]), SUM('BudgetImpact'[Impact]), IF(NOT ISFILTERED('Currency'), CALCULATE(SUM('BudgetImpact'[Impact]), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Buyers | Format: #,0;(#,0);0
+Observed buyers = SUM('Buyers'[ObservedBuyers])
+
+// Home table: Buyers | Format: #,0;(#,0);0
+Repeat buyers = SUM('Buyers'[RepeatBuyers])
+
+// Home table: Buyers | Format: 0.00%;(0.00%);0.00%
+Observed repeat rate = DIVIDE([Repeat buyers],[Observed buyers])
+
+// Home table: Currency | Format: 
+Selected currency = IF(HASONEVALUE('Currency'[CurrencyKey]), SELECTEDVALUE('Currency'[Currency]), IF(NOT ISFILTERED('Currency'), "USD", "Select one currency"))
+
+// Home table: Department | Format: #,0.00;(#,0.00);0.00
+Latest department expense = IF(HASONEVALUE('Currency'[CurrencyKey]), CALCULATE(SUM('Department'[Expense]), 'Department'[Block]=3), IF(NOT ISFILTERED('Currency'), CALCULATE(CALCULATE(SUM('Department'[Expense]), 'Department'[Block]=3), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Finance | Format: #,0.00;(#,0.00);0.00
+Financial net sales = IF(HASONEVALUE('Currency'[CurrencyKey]), SUM('Finance'[NetSales]), IF(NOT ISFILTERED('Currency'), CALCULATE(SUM('Finance'[NetSales]), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Finance | Format: #,0.00;(#,0.00);0.00
+Latest financial net sales = CALCULATE([Financial net sales], 'Finance'[Block]=3)
+
+// Home table: Finance | Format: #,0.00;(#,0.00);0.00
+Financial gross profit = IF(HASONEVALUE('Currency'[CurrencyKey]), SUM('Finance'[GrossProfit]), IF(NOT ISFILTERED('Currency'), CALCULATE(SUM('Finance'[GrossProfit]), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Finance | Format: #,0.00;(#,0.00);0.00
+Latest financial gross profit = CALCULATE([Financial gross profit], 'Finance'[Block]=3)
+
+// Home table: Finance | Format: #,0.00;(#,0.00);0.00
+Operating expenses = IF(HASONEVALUE('Currency'[CurrencyKey]), SUM('Finance'[OperatingExpenses]), IF(NOT ISFILTERED('Currency'), CALCULATE(SUM('Finance'[OperatingExpenses]), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Finance | Format: #,0.00;(#,0.00);0.00
+Latest operating expenses = CALCULATE([Operating expenses], 'Finance'[Block]=3)
+
+// Home table: Finance | Format: #,0.00;(#,0.00);0.00
+Operating profit = IF(HASONEVALUE('Currency'[CurrencyKey]), SUM('Finance'[OperatingProfit]), IF(NOT ISFILTERED('Currency'), CALCULATE(SUM('Finance'[OperatingProfit]), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Finance | Format: #,0.00;(#,0.00);0.00
+Latest operating profit = CALCULATE([Operating profit], 'Finance'[Block]=3)
+
+// Home table: Finance | Format: #,0.00;(#,0.00);0.00
+Net income = IF(HASONEVALUE('Currency'[CurrencyKey]), SUM('Finance'[NetIncome]), IF(NOT ISFILTERED('Currency'), CALCULATE(SUM('Finance'[NetIncome]), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Finance | Format: #,0.00;(#,0.00);0.00
+Latest net income = CALCULATE([Net income], 'Finance'[Block]=3)
+
+// Home table: Finance | Format: 0.00%;(0.00%);0.00%
+Operating margin = DIVIDE([Operating profit],[Financial net sales])
+
+// Home table: Finance | Format: 0.00%;(0.00%);0.00%
+Latest operating margin = CALCULATE([Operating margin], 'Finance'[Block]=3)
+
+// Home table: Finance | Format: 0.00%;(0.00%);0.00%
+Net margin = DIVIDE([Net income],[Financial net sales])
+
+// Home table: Finance | Format: 0.00%;(0.00%);0.00%
+Expense ratio = DIVIDE([Operating expenses],[Financial net sales])
+
+// Home table: Forecast | Format: #,0;(#,0);0
+Projected units = IF(HASONEVALUE('Forecast'[Channel]) && HASONEVALUE('Forecast'[Month]), CALCULATE(SUM('Forecast'[Forecast]), 'Forecast'[Metric]="Units"))
+
+// Home table: Forecast | Format: #,0.00;(#,0.00);0.00
+Projected USD sales = IF(HASONEVALUE('Forecast'[Channel]) && HASONEVALUE('Forecast'[Month]), CALCULATE(SUM('Forecast'[Forecast]), 'Forecast'[Metric]="USD sales"))
+
+// Home table: ForecastQuality | Format: 0.00%;(0.00%);0.00%
+Holdout WAPE = IF(HASONEVALUE('ForecastQuality'[Channel]) && HASONEVALUE('ForecastQuality'[Metric]), DIVIDE(MAX('ForecastQuality'[WAPEPercent]),100))
+
+// Home table: Inventory | Format: #,0;(#,0);0
+Inventory observations = SUM('Inventory'[Records])
+
+// Home table: Inventory | Format: #,0;(#,0);0
+Negative records = SUM('Inventory'[NegativeRecords])
+
+// Home table: Inventory | Format: #,0;(#,0);0
+Positive snapshot balances = SUM('Inventory'[PositiveBalances])
+
+// Home table: Inventory | Format: #,0;(#,0);0
+Snapshot products = SUM('Inventory'[SnapshotProducts])
+
+// Home table: Inventory | Format: #,0;(#,0);0
+Affected product keys = SUM('Inventory'[AffectedKeys])
+
+// Home table: Inventory | Format: #,0;(#,0);0
+Final 90-day units out = SUM('Inventory'[Final90UnitsOut])
+
+// Home table: Inventory | Format: #,0.00
+Median 90-day turns = SUM('Inventory'[Final90MedianTurns])
+
+// Home table: Inventory | Format: 0.00%;(0.00%);0.00%
+Negative observation rate = DIVIDE([Negative records],[Inventory observations])
+
+// Home table: InventoryMonth | Format: #,0;(#,0);0
+Received units = SUM('InventoryMonth'[UnitsIn])
+
+// Home table: InventoryMonth | Format: #,0;(#,0);0
+Issued units = SUM('InventoryMonth'[UnitsOut])
+
+// Home table: InventoryMonth | Format: 0.00%;(0.00%);0.00%
+Monthly negative rate = DIVIDE(SUM('InventoryMonth'[NegativeRecords]),SUM('InventoryMonth'[Records]))
+
+// Home table: InventoryPriority | Format: #,0;(#,0);0
+Negative history = SUM('InventoryPriority'[NegativeRecords])
+
+// Home table: InventoryPriority | Format: #,0;(#,0);0
+Top 10 exception counts = CALCULATE([Negative history], KEEPFILTERS('InventoryPriority'[Rank] <= 10))
+
+// Home table: PricingPilot | Format: #,0.00;(#,0.00);0.00
+Modeled minimum gain = IF(HASONEVALUE('Currency'[CurrencyKey]), SUM('PricingPilot'[MinGain]), IF(NOT ISFILTERED('Currency'), CALCULATE(SUM('PricingPilot'[MinGain]), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: PricingPilot | Format: #,0;(#,0);0
+Pilot candidates = IF(HASONEVALUE('Currency'[CurrencyKey]), COUNTROWS('PricingPilot'), IF(NOT ISFILTERED('Currency'), CALCULATE(COUNTROWS('PricingPilot'), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Quota | Format: #,0.00;(#,0.00);0.00
+Conditional actual = IF(HASONEVALUE('Currency'[CurrencyKey]), SUM('Quota'[Actual]), IF(NOT ISFILTERED('Currency'), CALCULATE(SUM('Quota'[Actual]), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Quota | Format: #,0.00;(#,0.00);0.00
+Conditional quota = IF(HASONEVALUE('Currency'[CurrencyKey]), SUM('Quota'[Quota]), IF(NOT ISFILTERED('Currency'), CALCULATE(SUM('Quota'[Quota]), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Quota | Format: 0.00%;(0.00%);0.00%
+Conditional attainment = DIVIDE([Conditional actual],[Conditional quota])
+
+// Home table: Quota | Format: #,0;(#,0);0
+Eligible employee quarters = IF(HASONEVALUE('Currency'[CurrencyKey]), COUNTROWS('Quota'), IF(NOT ISFILTERED('Currency'), CALCULATE(COUNTROWS('Quota'), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Quota | Format: #,0;(#,0);0
+Met employee quarters = IF(HASONEVALUE('Currency'[CurrencyKey]), SUM('Quota'[Met]), IF(NOT ISFILTERED('Currency'), CALCULATE(SUM('Quota'[Met]), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Repeat | Format: #,0;(#,0);0
+Eligible buyers = SUM('Repeat'[Eligible])
+
+// Home table: Repeat | Format: #,0;(#,0);0
+Second orders = SUM('Repeat'[Repeat])
+
+// Home table: Repeat | Format: 0.00%;(0.00%);0.00%
+Eligible repeat rate = IF(HASONEVALUE('Repeat'[HorizonDays]),DIVIDE([Second orders],[Eligible buyers]),BLANK())
+
+// Home table: Repeat | Format: 0.00%;(0.00%);0.00%
+180-day repeat rate = CALCULATE([Eligible repeat rate], 'Repeat'[HorizonDays]=180)
+
+// Home table: Sales | Format: #,0.00;(#,0.00);0.00
+Net sales = IF(HASONEVALUE('Currency'[CurrencyKey]), SUM('Sales'[NetSales]), IF(NOT ISFILTERED('Currency'), CALCULATE(SUM('Sales'[NetSales]), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Sales | Format: #,0.00;(#,0.00);0.00
+Product cost = IF(HASONEVALUE('Currency'[CurrencyKey]), SUM('Sales'[ProductCost]), IF(NOT ISFILTERED('Currency'), CALCULATE(SUM('Sales'[ProductCost]), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Sales | Format: #,0.00;(#,0.00);0.00
+Product gross profit = IF(HASONEVALUE('Currency'[CurrencyKey]), SUM('Sales'[GrossProfit]), IF(NOT ISFILTERED('Currency'), CALCULATE(SUM('Sales'[GrossProfit]), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Sales | Format: #,0;(#,0);0
+Units sold = IF(HASONEVALUE('Currency'[CurrencyKey]), SUM('Sales'[Units]), IF(NOT ISFILTERED('Currency'), CALCULATE(SUM('Sales'[Units]), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Sales | Format: #,0.00;(#,0.00);0.00
+Discount amount = IF(HASONEVALUE('Currency'[CurrencyKey]), SUM('Sales'[Discount]), IF(NOT ISFILTERED('Currency'), CALCULATE(SUM('Sales'[Discount]), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Sales | Format: #,0.00;(#,0.00);0.00
+Extended sales = IF(HASONEVALUE('Currency'[CurrencyKey]), SUM('Sales'[Extended]), IF(NOT ISFILTERED('Currency'), CALCULATE(SUM('Sales'[Extended]), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Sales | Format: #,0;(#,0);0
+Orders = IF(HASONEVALUE('Currency'[CurrencyKey]), DISTINCTCOUNT('Sales'[OrderKey]), IF(NOT ISFILTERED('Currency'), CALCULATE(DISTINCTCOUNT('Sales'[OrderKey]), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Sales | Format: #,0;(#,0);0
+Active channel-buyers = IF(HASONEVALUE('Currency'[CurrencyKey]), DISTINCTCOUNT('Sales'[BuyerKey]), IF(NOT ISFILTERED('Currency'), CALCULATE(DISTINCTCOUNT('Sales'[BuyerKey]), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Sales | Format: #,0;(#,0);0
+Sales lines = IF(HASONEVALUE('Currency'[CurrencyKey]), COUNTROWS('Sales'), IF(NOT ISFILTERED('Currency'), CALCULATE(COUNTROWS('Sales'), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Sales | Format: 0.00%;(0.00%);0.00%
+Product gross margin = DIVIDE([Product gross profit],[Net sales])
+
+// Home table: Sales | Format: #,0.00;(#,0.00);0.00
+Order value = DIVIDE([Net sales],[Orders])
+
+// Home table: Sales | Format: #,0.00;(#,0.00);0.00
+Profit per order = DIVIDE([Product gross profit],[Orders])
+
+// Home table: Sales | Format: #,0.00;(#,0.00);0.00
+Average selling price = DIVIDE([Net sales],[Units sold])
+
+// Home table: Sales | Format: #,0.00
+Units per order = DIVIDE([Units sold],[Orders])
+
+// Home table: Sales | Format: 0.00%;(0.00%);0.00%
+Discount rate = DIVIDE([Discount amount],[Extended sales])
+
+// Home table: Sales | Format: #,0.00;(#,0.00);0.00
+Monthly net sales = CALCULATE([Net sales], KEEPFILTERS('Date'[FullMonth] = 1))
+
+// Home table: Sales | Format: #,0;(#,0);0
+Monthly units = CALCULATE([Units sold], KEEPFILTERS('Date'[FullMonth] = 1))
+
+// Home table: Sales | Format: 0.00%;(0.00%);0.00%
+Channel sales share = DIVIDE([Net sales], CALCULATE([Net sales], REMOVEFILTERS('Channel')))
+
+// Home table: Sales | Format: 0.00%;(0.00%);0.00%
+Channel profit share = VAR AllGP = CALCULATE([Product gross profit], REMOVEFILTERS('Channel')) RETURN IF(AllGP > 0, DIVIDE([Product gross profit], AllGP))
+
+// Home table: Segment | Format: #,0;(#,0);0
+Buyer currency profiles = IF(HASONEVALUE('Currency'[CurrencyKey]), SUM('Segment'[Profiles]), IF(NOT ISFILTERED('Currency'), CALCULATE(SUM('Segment'[Profiles]), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Segment | Format: #,0.00;(#,0.00);0.00
+Lifetime recorded sales = IF(HASONEVALUE('Currency'[CurrencyKey]), SUM('Segment'[NetSales]), IF(NOT ISFILTERED('Currency'), CALCULATE(SUM('Segment'[NetSales]), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Segment | Format: #,0.00;(#,0.00);0.00
+Lifetime product profit = IF(HASONEVALUE('Currency'[CurrencyKey]), SUM('Segment'[GrossProfit]), IF(NOT ISFILTERED('Currency'), CALCULATE(SUM('Segment'[GrossProfit]), 'Currency'[Currency] = "USD"), BLANK()))
+
+// Home table: Validation | Format: #,0;(#,0);0
+Passed checks = COUNTROWS(FILTER('Validation','Validation'[Status]="PASS"))

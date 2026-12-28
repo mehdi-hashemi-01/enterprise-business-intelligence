@@ -1,0 +1,95 @@
+Page,Title,Visual ID,Visual type,Field bindings,X,Y,Width,Height
+overview,Executive overview,7a14ff298c315c30a728,textbox,,24,10,1390,50
+overview,29 Dec 2010 – 29 Nov 2013 | Default USD | Channel shares use both channels within the selected period and currency.,3b4c894542615d59b66f,textbox,,24,64,1390,44
+overview,Recorded currency,8a834301576153a0a0a0,slicer,Values = Currency[Currency],24,114,270,62
+overview,Currency in use,91e9bc76df1e52258747,card,Values = Currency[Selected currency],310,114,270,62
+overview,Sales channel,efed77c88e13503db9c3,slicer,Values = Channel[Channel],600,114,270,62
+overview,Sales window (clear for full period),63ae11a5a6ee55e295fd,slicer,Values = Date[SalesWindow],900,114,514,62
+overview,Recorded net sales,b903309e912c58ad8473,card,Values = Sales[Net sales],24,178,330,118
+overview,Product gross profit,22a67609d7925f5a9d9c,card,Values = Sales[Product gross profit],374,178,330,118
+overview,Product gross margin,8ea7acf615df55eba16e,card,Values = Sales[Product gross margin],724,178,330,118
+overview,Distinct orders,2ffc42dcac975ba3be68,card,Values = Sales[Orders],1074,178,330,118
+overview,Net sales • complete shared months only,3be5b1627184552686bb,lineChart,Category = Date[Month] | Y = Sales[Monthly net sales] | Series = Channel[Channel],24,310,900,330
+overview,Product profit by channel,332275b053725d4aa1a7,clusteredBarChart,Category = Channel[Channel] | Y = Sales[Product gross profit],944,310,470,330
+overview,Channel scorecard,048f46537d8959c99512,tableEx,"Values = Channel[Channel], Sales[Net sales], Sales[Channel sales share], Sales[Units sold], Sales[Orders], Sales[Product gross profit], Sales[Product gross margin], Sales[Channel profit share]",24,658,1390,218
+commercial,Commercial performance,a09fc9c4060e5b40acc4,textbox,,24,10,1390,50
+commercial,"Shared-period transaction grain | Filter channel, currency, product or month. Distinct order counts remain valid.",8206a2217eb255b8a9e6,textbox,,24,64,1390,44
+commercial,Recorded currency,92798ba44aa25c0bad2a,slicer,Values = Currency[Currency],24,114,270,62
+commercial,Currency in use,45a2fb4d03505eb4b023,card,Values = Currency[Selected currency],310,114,270,62
+commercial,Sales channel,9dadb8a6ac8d5991a7ae,slicer,Values = Channel[Channel],600,114,270,62
+commercial,Category,e3e51481084b5562a91a,slicer,Values = Product[Category],900,114,245,62
+commercial,Month,2b27af445c765646b91a,slicer,Values = Date[Month],1160,114,254,62
+commercial,Units sold,8de2d44c61b7587ab61f,card,Values = Sales[Units sold],24,178,330,118
+commercial,Average selling price,13f93ccacd98582ba7c5,card,Values = Sales[Average selling price],374,178,330,118
+commercial,Profit per order,3d2ce80134145ec5b97a,card,Values = Sales[Profit per order],724,178,330,118
+commercial,Discount rate,df8ac773688a5c6e9a0a,card,Values = Sales[Discount rate],1074,178,330,118
+commercial,Sales by category,c594bf05a4b65c469d58,clusteredBarChart,Category = Product[Category] | Y = Sales[Net sales] | Series = Channel[Channel],24,310,680,330
+commercial,Product gross profit by category,8dfe551d9db65d709c4f,clusteredBarChart,Category = Product[Category] | Y = Sales[Product gross profit] | Series = Channel[Channel],724,310,690,330
+commercial,Product scorecard,dbe402b79b765291afd5,tableEx,"Values = Product[SKU], Product[Product], Sales[Net sales], Sales[Units sold], Sales[Product gross profit], Sales[Product gross margin]",24,658,1390,218
+customers,Customer performance,19eb7e91b7dc5f26bb3e,textbox,,24,10,1390,50
+customers,All observed channel history | Buyer counts and repeat rates ignore currency; RFM profiles use the selected currency.,80414aa7a832546e8f20,textbox,,24,64,1390,44
+customers,Recorded currency,bcd7a3c1940f5bc881a5,slicer,Values = Currency[Currency],24,114,270,62
+customers,Currency in use,f9ba4bbbb341577dbada,card,Values = Currency[Selected currency],310,114,270,62
+customers,Sales channel,ab8ade9ce239534e833a,slicer,Values = Channel[Channel],600,114,270,62
+customers,Observed buyers,93d056a796485bb6acf4,card,Values = Buyers[Observed buyers],24,178,330,118
+customers,Repeat buyers,57d1fe02614a5c71a4e0,card,Values = Buyers[Repeat buyers],374,178,330,118
+customers,Observed repeat rate,d34ad852303c5300a65e,card,Values = Buyers[Observed repeat rate],724,178,330,118
+customers,Eligible 180-day repeat,5b021863855b576eafa1,card,Values = Repeat[180-day repeat rate],1074,178,330,118
+customers,Second purchase within eligible window,73fb149b9507551383cc,lineChart,Category = Repeat[HorizonDays] | Y = Repeat[Eligible repeat rate] | Series = Channel[Channel],24,310,690,330
+customers,RFM segment gross profit • recorded currency,8e26c30337f35bf8a3e9,clusteredBarChart,Category = Segment[Segment] | Y = Segment[Lifetime product profit] | Series = Channel[Channel],734,310,680,330
+customers,Buyer-currency profile results,536fd7518ffc5dfb956c,tableEx,"Values = Segment[Segment], Channel[Channel], Segment[Buyer currency profiles], Segment[Lifetime recorded sales], Segment[Lifetime product profit]",24,658,1390,218
+geography,Geographic performance,dd03f1b40a4953ea93af,textbox,,24,10,1390,50
+geography,"Shared sales period | Transaction territory, not shipping destination. Currency default is USD.",c4ba286d76f858858492,textbox,,24,64,1390,44
+geography,Recorded currency,ee8544f2a6de5d2ab86f,slicer,Values = Currency[Currency],24,114,270,62
+geography,Currency in use,3d52e900b9b9503cbcb7,card,Values = Currency[Selected currency],310,114,270,62
+geography,Sales channel,3bcd57ab79f45b37b8ff,slicer,Values = Channel[Channel],600,114,270,62
+geography,Country,8dac69045c9959169d10,slicer,Values = Territory[Country],900,114,245,62
+geography,Territory,89528c519e6e5da08968,slicer,Values = Territory[Territory],1160,114,254,62
+geography,Net sales,27ebe58753d3560c931d,card,Values = Sales[Net sales],24,178,330,118
+geography,Product gross profit,1648e6b0135d5f27bf0a,card,Values = Sales[Product gross profit],374,178,330,118
+geography,Units sold,39875424809354f8b6b1,card,Values = Sales[Units sold],724,178,330,118
+geography,Active channel-buyers,f4f5b0880a6c5b3186d5,card,Values = Sales[Active channel-buyers],1074,178,330,118
+geography,Recorded sales by country,cbaf1f3b65cc5f9a967b,clusteredBarChart,Category = Territory[Country] | Y = Sales[Net sales] | Series = Channel[Channel],24,310,690,330
+geography,Product gross margin by territory,51089a2ea7965c629eab,clusteredBarChart,Category = Territory[Territory] | Y = Sales[Product gross margin] | Series = Channel[Channel],734,310,680,330
+geography,Territory drill-down,d3b84c6af57d5aaa843f,tableEx,"Values = Territory[Territory], Channel[Channel], Sales[Net sales], Sales[Units sold], Sales[Product gross profit], Sales[Product gross margin]",24,658,1390,218
+finance,Financial performance,22350bbcff435b16af13,textbox,,24,10,1390,50
+finance,"Financial posting blocks, not calendar years | Cards and cost view: Block 3 (28 Dec 2012 – 28 Dec 2013).",e97d63f800765251a54e,textbox,,24,64,1390,44
+finance,Recorded currency,0a13e8e5ba1c5fb09726,slicer,Values = Currency[Currency],24,114,270,62
+finance,Currency in use,9c92be2ba86a5ceba643,card,Values = Currency[Selected currency],310,114,270,62
+finance,Latest financial net sales,7315674705695d359eab,card,Values = Finance[Latest financial net sales],24,178,330,118
+finance,Latest operating profit,ab06d6b5e2dd55df9fba,card,Values = Finance[Latest operating profit],374,178,330,118
+finance,Latest operating margin,1680958e3dff519faa80,card,Values = Finance[Latest operating margin],724,178,330,118
+finance,Latest net income,8d5f9cfc3cbf5f77addf,card,Values = Finance[Latest net income],1074,178,330,118
+finance,Operating and net margin by block,3036ab86e3c25d548537,lineChart,"Category = Finance[Block] | Y = Finance[Operating margin], Finance[Net margin]",24,310,680,330
+finance,Latest operating profit by organization,d5b1d4821607549f82d1,clusteredBarChart,Category = Finance[OrganizationName] | Y = Finance[Latest operating profit],724,310,690,330
+finance,Latest operating expense by department,8008c18466405872ac6e,clusteredBarChart,Category = Department[DepartmentGroupName] | Y = Department[Latest department expense],24,655,680,220
+finance,Financial statement by block,d7b2679c92675185bf0a,tableEx,"Values = Finance[Block], Finance[Financial net sales], Finance[Financial gross profit], Finance[Operating expenses], Finance[Operating profit], Finance[Net income]",724,655,690,220
+targets,Budget and sales targets,cd13e7a4159e50c49433,textbox,,24,10,1390,50
+targets,"Budget: matched lines, 29 Dec 2010 – 29 Nov 2011. Quota: conditional latest quota, assumed same currency (not certified).",0b4321f70dd05bd48f9f,textbox,,24,64,1390,44
+targets,Recorded currency,869a0cbe16445c8ca0a6,slicer,Values = Currency[Currency],24,114,270,62
+targets,Currency in use,0f4f3d299fa05f69ac13,card,Values = Currency[Selected currency],310,114,270,62
+targets,Matched actual profit,0b83503a4362584aac7f,card,Values = Budget[Matched actual profit],24,178,330,118
+targets,Matched budget profit,584d5e568daf52ffb4d6,card,Values = Budget[Matched budget profit],374,178,330,118
+targets,Operating profit gap,c83c989b4a335d2c820e,card,Values = Budget[Profit variance],724,178,330,118
+targets,Budget attainment,66056fdfc5485f329925,card,Values = Budget[Budget attainment],1074,178,330,118
+targets,Signed operating profit budget variance,492124dfb0655b3c8ebe,clusteredBarChart,Category = BudgetImpact[Component] | Y = BudgetImpact[Profit impact],24,310,680,330
+targets,Conditional reseller quota attainment,892d151c714d500b9ff1,lineChart,Category = Quota[Quarter] | Y = Quota[Conditional attainment],724,310,690,330
+targets,Conditional employee-quarter details,d0c62f9dd09c56968cdb,tableEx,"Values = Quota[Quarter], Quota[EmployeeKey], Quota[Conditional actual], Quota[Conditional quota], Quota[Conditional attainment]",24,658,1390,218
+inventory,Inventory performance,79f0ce7448425a4380c1,textbox,,24,10,1390,50
+inventory,All observed inventory history | Snapshot: 30 Jun 2014 | Final 90 days: no recorded outbound units; cover undefined.,351b1434249d5d919408,textbox,,24,64,1390,44
+inventory,Positive snapshot balances,e6f4bff9ecd9573fbaa0,card,Values = Inventory[Positive snapshot balances],24,178,330,118
+inventory,Historical negative records,2524c2091dc056abb89b,card,Values = Inventory[Negative records],374,178,330,118
+inventory,Affected product keys,31aa2b4f4c6d525986ec,card,Values = Inventory[Affected product keys],724,178,330,118
+inventory,Median 90-day turns,fd2e0d20f8c652c38463,card,Values = Inventory[Median 90-day turns],1074,178,330,118
+inventory,Monthly movement • complete calendar months,0c9d4685d42556348528,lineChart,"Category = InventoryMonth[Month] | Y = InventoryMonth[Received units], InventoryMonth[Issued units]",24,310,900,330
+inventory,Top 10 negative record counts,0a4d27a5845b54d2960b,clusteredBarChart,Category = InventoryPriority[ProductKey] | Y = InventoryPriority[Top 10 exception counts],944,310,470,330
+inventory,Negative inventory record rate by month,e5ecc8a6860d5657a557,lineChart,Category = InventoryMonth[Month] | Y = InventoryMonth[Monthly negative rate],24,658,1390,218
+planning,Forecasting and pricing,b54d43dac05154f5aa38,textbox,,24,10,1390,50
+planning,"Historical forecast cutoffs differ by channel. Pricing test gains are modeled scenarios, not realized profit.",f201e15e9fc85afaa6f9,textbox,,24,64,1390,44
+planning,Recorded currency,915f77b067cb54b5a0d1,slicer,Values = Currency[Currency],24,114,270,62
+planning,Currency in use,ddff1bc9a2bf57b8918a,card,Values = Currency[Selected currency],310,114,270,62
+planning,Sales channel,ac07b4b3ced353d8a34f,slicer,Values = Channel[Channel],600,114,270,62
+planning,Units forecast • 3 months after each origin,2d14c6162f845be8b5d6,lineChart,Category = Forecast[Month] | Y = Forecast[Projected units] | Series = Channel[Channel],24,190,680,320
+planning,USD sales forecast • historic planning,30979f42a1e15538b2fd,lineChart,Category = Forecast[Month] | Y = Forecast[Projected USD sales] | Series = Channel[Channel],724,190,690,320
+planning,Selected models: four holdout months,eb0671cf74a3529fa402,tableEx,"Values = ForecastQuality[Channel], ForecastQuality[Metric], ForecastQuality[Model], ForecastQuality[Holdout WAPE]",24,525,680,350
+planning,Pricing pilot: minimum modeled gross profit improvement,b9b438662aa45935be2c,clusteredBarChart,Category = PricingPilot[SKU] | Y = PricingPilot[Modeled minimum gain],724,525,690,350

@@ -1,0 +1,166 @@
+Check,Status
+Budget: manifest,PASS
+Budget: embedded M payload,PASS
+BudgetImpact: manifest,PASS
+BudgetImpact: embedded M payload,PASS
+Buyers: manifest,PASS
+Buyers: embedded M payload,PASS
+Channel: manifest,PASS
+Channel: embedded M payload,PASS
+Currency: manifest,PASS
+Currency: embedded M payload,PASS
+Date: manifest,PASS
+Date: embedded M payload,PASS
+Department: manifest,PASS
+Department: embedded M payload,PASS
+Finance: manifest,PASS
+Finance: embedded M payload,PASS
+Forecast: manifest,PASS
+Forecast: embedded M payload,PASS
+ForecastQuality: manifest,PASS
+ForecastQuality: embedded M payload,PASS
+Inventory: manifest,PASS
+Inventory: embedded M payload,PASS
+InventoryMonth: manifest,PASS
+InventoryMonth: embedded M payload,PASS
+InventoryPriority: manifest,PASS
+InventoryPriority: embedded M payload,PASS
+PricingPilot: manifest,PASS
+PricingPilot: embedded M payload,PASS
+Product: manifest,PASS
+Product: embedded M payload,PASS
+Quota: manifest,PASS
+Quota: embedded M payload,PASS
+Repeat: manifest,PASS
+Repeat: embedded M payload,PASS
+Sales: manifest,PASS
+Sales: embedded M payload,PASS
+Segment: manifest,PASS
+Segment: embedded M payload,PASS
+Territory: manifest,PASS
+Territory: embedded M payload,PASS
+Validation: manifest,PASS
+Validation: embedded M payload,PASS
+Sales -> Currency: unique parent and no orphan keys,PASS
+Segment -> Currency: unique parent and no orphan keys,PASS
+Finance -> Currency: unique parent and no orphan keys,PASS
+Department -> Currency: unique parent and no orphan keys,PASS
+Budget -> Currency: unique parent and no orphan keys,PASS
+BudgetImpact -> Currency: unique parent and no orphan keys,PASS
+Quota -> Currency: unique parent and no orphan keys,PASS
+PricingPilot -> Currency: unique parent and no orphan keys,PASS
+Sales -> Channel: unique parent and no orphan keys,PASS
+Buyers -> Channel: unique parent and no orphan keys,PASS
+Repeat -> Channel: unique parent and no orphan keys,PASS
+Segment -> Channel: unique parent and no orphan keys,PASS
+Forecast -> Channel: unique parent and no orphan keys,PASS
+ForecastQuality -> Channel: unique parent and no orphan keys,PASS
+PricingPilot -> Channel: unique parent and no orphan keys,PASS
+Sales -> Date: unique parent and no orphan keys,PASS
+Sales -> Territory: unique parent and no orphan keys,PASS
+Sales -> Product: unique parent and no orphan keys,PASS
+Historical source reconciliation checks,PASS
+USD shared-period net sales,PASS
+USD shared-period gross profit,PASS
+USD shared-period distinct orders and units,PASS
+Quota scenario groups,PASS
+Inventory final 90-day throughput,PASS
+Eight report pages,PASS
+Visual catalog matches all report files,PASS
+Unique measure names,PASS
+USD reseller pricing pilot,PASS
+USD channel contributions,PASS
+overview/048f46537d8959c99512: bounds and fields,PASS
+overview/22a67609d7925f5a9d9c: bounds and fields,PASS
+overview/2ffc42dcac975ba3be68: bounds and fields,PASS
+overview/332275b053725d4aa1a7: bounds and fields,PASS
+overview/3b4c894542615d59b66f: bounds and fields,PASS
+overview/3be5b1627184552686bb: bounds and fields,PASS
+overview/63ae11a5a6ee55e295fd: bounds and fields,PASS
+overview/7a14ff298c315c30a728: bounds and fields,PASS
+overview/8a834301576153a0a0a0: bounds and fields,PASS
+overview/8ea7acf615df55eba16e: bounds and fields,PASS
+overview/91e9bc76df1e52258747: bounds and fields,PASS
+overview/b903309e912c58ad8473: bounds and fields,PASS
+overview/efed77c88e13503db9c3: bounds and fields,PASS
+commercial/13f93ccacd98582ba7c5: bounds and fields,PASS
+commercial/2b27af445c765646b91a: bounds and fields,PASS
+commercial/3d2ce80134145ec5b97a: bounds and fields,PASS
+commercial/45a2fb4d03505eb4b023: bounds and fields,PASS
+commercial/8206a2217eb255b8a9e6: bounds and fields,PASS
+commercial/8de2d44c61b7587ab61f: bounds and fields,PASS
+commercial/8dfe551d9db65d709c4f: bounds and fields,PASS
+commercial/92798ba44aa25c0bad2a: bounds and fields,PASS
+commercial/9dadb8a6ac8d5991a7ae: bounds and fields,PASS
+commercial/a09fc9c4060e5b40acc4: bounds and fields,PASS
+commercial/c594bf05a4b65c469d58: bounds and fields,PASS
+commercial/dbe402b79b765291afd5: bounds and fields,PASS
+commercial/df8ac773688a5c6e9a0a: bounds and fields,PASS
+commercial/e3e51481084b5562a91a: bounds and fields,PASS
+customers/19eb7e91b7dc5f26bb3e: bounds and fields,PASS
+customers/536fd7518ffc5dfb956c: bounds and fields,PASS
+customers/57d1fe02614a5c71a4e0: bounds and fields,PASS
+customers/5b021863855b576eafa1: bounds and fields,PASS
+customers/73fb149b9507551383cc: bounds and fields,PASS
+customers/80414aa7a832546e8f20: bounds and fields,PASS
+customers/8e26c30337f35bf8a3e9: bounds and fields,PASS
+customers/93d056a796485bb6acf4: bounds and fields,PASS
+customers/ab8ade9ce239534e833a: bounds and fields,PASS
+customers/bcd7a3c1940f5bc881a5: bounds and fields,PASS
+customers/d34ad852303c5300a65e: bounds and fields,PASS
+customers/f9ba4bbbb341577dbada: bounds and fields,PASS
+geography/1648e6b0135d5f27bf0a: bounds and fields,PASS
+geography/27ebe58753d3560c931d: bounds and fields,PASS
+geography/39875424809354f8b6b1: bounds and fields,PASS
+geography/3bcd57ab79f45b37b8ff: bounds and fields,PASS
+geography/3d52e900b9b9503cbcb7: bounds and fields,PASS
+geography/51089a2ea7965c629eab: bounds and fields,PASS
+geography/89528c519e6e5da08968: bounds and fields,PASS
+geography/8dac69045c9959169d10: bounds and fields,PASS
+geography/c4ba286d76f858858492: bounds and fields,PASS
+geography/cbaf1f3b65cc5f9a967b: bounds and fields,PASS
+geography/d3b84c6af57d5aaa843f: bounds and fields,PASS
+geography/dd03f1b40a4953ea93af: bounds and fields,PASS
+geography/ee8544f2a6de5d2ab86f: bounds and fields,PASS
+geography/f4f5b0880a6c5b3186d5: bounds and fields,PASS
+finance/0a13e8e5ba1c5fb09726: bounds and fields,PASS
+finance/1680958e3dff519faa80: bounds and fields,PASS
+finance/22350bbcff435b16af13: bounds and fields,PASS
+finance/3036ab86e3c25d548537: bounds and fields,PASS
+finance/7315674705695d359eab: bounds and fields,PASS
+finance/8008c18466405872ac6e: bounds and fields,PASS
+finance/8d5f9cfc3cbf5f77addf: bounds and fields,PASS
+finance/9c92be2ba86a5ceba643: bounds and fields,PASS
+finance/ab06d6b5e2dd55df9fba: bounds and fields,PASS
+finance/d5b1d4821607549f82d1: bounds and fields,PASS
+finance/d7b2679c92675185bf0a: bounds and fields,PASS
+finance/e97d63f800765251a54e: bounds and fields,PASS
+targets/0b4321f70dd05bd48f9f: bounds and fields,PASS
+targets/0b83503a4362584aac7f: bounds and fields,PASS
+targets/0f4f3d299fa05f69ac13: bounds and fields,PASS
+targets/492124dfb0655b3c8ebe: bounds and fields,PASS
+targets/584d5e568daf52ffb4d6: bounds and fields,PASS
+targets/66056fdfc5485f329925: bounds and fields,PASS
+targets/869a0cbe16445c8ca0a6: bounds and fields,PASS
+targets/892d151c714d500b9ff1: bounds and fields,PASS
+targets/c83c989b4a335d2c820e: bounds and fields,PASS
+targets/cd13e7a4159e50c49433: bounds and fields,PASS
+targets/d0c62f9dd09c56968cdb: bounds and fields,PASS
+inventory/0a4d27a5845b54d2960b: bounds and fields,PASS
+inventory/0c9d4685d42556348528: bounds and fields,PASS
+inventory/2524c2091dc056abb89b: bounds and fields,PASS
+inventory/31aa2b4f4c6d525986ec: bounds and fields,PASS
+inventory/351b1434249d5d919408: bounds and fields,PASS
+inventory/79f0ce7448425a4380c1: bounds and fields,PASS
+inventory/e5ecc8a6860d5657a557: bounds and fields,PASS
+inventory/e6f4bff9ecd9573fbaa0: bounds and fields,PASS
+inventory/fd2e0d20f8c652c38463: bounds and fields,PASS
+planning/2d14c6162f845be8b5d6: bounds and fields,PASS
+planning/30979f42a1e15538b2fd: bounds and fields,PASS
+planning/915f77b067cb54b5a0d1: bounds and fields,PASS
+planning/ac07b4b3ced353d8a34f: bounds and fields,PASS
+planning/b54d43dac05154f5aa38: bounds and fields,PASS
+planning/b9b438662aa45935be2c: bounds and fields,PASS
+planning/ddff1bc9a2bf57b8918a: bounds and fields,PASS
+planning/eb0671cf74a3529fa402: bounds and fields,PASS
+planning/f201e15e9fc85afaa6f9: bounds and fields,PASS

@@ -1,0 +1,12 @@
+TerritoryKey,Region,Country,Group,Territory
+1,Northwest,United States,North America,United States | Northwest
+2,Northeast,United States,North America,United States | Northeast
+3,Central,United States,North America,United States | Central
+4,Southwest,United States,North America,United States | Southwest
+5,Southeast,United States,North America,United States | Southeast
+6,Canada,Canada,North America,Canada | Canada
+7,France,France,Europe,France | France
+8,Germany,Germany,Europe,Germany | Germany
+9,Australia,Australia,Pacific,Australia | Australia
+10,United Kingdom,United Kingdom,Europe,United Kingdom | United Kingdom
+11,,,,

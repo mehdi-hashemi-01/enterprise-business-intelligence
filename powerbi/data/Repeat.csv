@@ -1,0 +1,11 @@
+Channel,HorizonDays,Eligible,Repeat
+Internet,30,17925,366
+Internet,60,16788,630
+Internet,90,15654,891
+Internet,180,12489,1342
+Internet,365,5657,1480
+Reseller,30,506,5
+Reseller,60,429,5
+Reseller,90,429,14
+Reseller,180,427,376
+Reseller,365,225,211

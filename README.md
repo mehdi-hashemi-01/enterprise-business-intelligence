@@ -7,11 +7,11 @@
 ![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-Data_Profiling-150458?logo=pandas&logoColor=white)
 ![SQL Server](https://img.shields.io/badge/SQL_Server-Reporting_Model-CC2927?logo=microsoftsqlserver&logoColor=white)
-![Power BI](https://img.shields.io/badge/Power_BI-Planned-F2C811?logo=powerbi&logoColor=black)
+![Power BI](https://img.shields.io/badge/Power_BI-PBIP_Source_Ready-F2C811?logo=powerbi&logoColor=black)
 [![Dataset](https://img.shields.io/badge/Dataset-AdventureWorksDW-087E8B)](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure)
-![Status](https://img.shields.io/badge/Analysis-Stage_18_Completed-158A87)
+![Status](https://img.shields.io/badge/Analysis-Stage_19_Source_Ready-158A87)
 
-[Overview](#overview) · [Financial results](docs/18_finance.md) · [Inventory](#stage-17--inventory--supply-chain-performance-analysis) · [Targets and budget](docs/16_targets.md) · [Results](#results) · [Channel analysis](#stage-13--sales-channel-performance-analysis) · [Geographic analysis](#stage-12--sales-territory-and-geographic-performance-analysis) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
+[Overview](#overview) · [Executive dashboard](#stage-19--executive-kpi--business-performance-dashboard) · [Financial results](docs/18_finance.md) · [Inventory](#stage-17--inventory--supply-chain-performance-analysis) · [Targets and budget](docs/16_targets.md) · [Results](#results) · [Channel analysis](#stage-13--sales-channel-performance-analysis) · [Geographic analysis](#stage-12--sales-territory-and-geographic-performance-analysis) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
 </div>
 
@@ -19,7 +19,7 @@
 
 Sales, finance and inventory reports are only useful when their numbers refer to the same business definitions. A sales report can be correct on its own and still disagree with another report if currencies, date filters or relationships are handled differently. I wanted to explore how these problems can be addressed through a dimensional reporting model rather than building a collection of unrelated charts.
 
-This project uses Microsoft's AdventureWorksDW sample data warehouse. It covers online and reseller sales, financial accounts and scenarios, employee sales quotas, exchange rates and product inventory. Python is used for source inspection and data preparation. The SQL Server dimensional model and first business KPI queries have been executed and validated against the local warehouse. Power BI is the planned semantic-model layer.
+This project uses Microsoft's AdventureWorksDW sample data warehouse. It covers online and reseller sales, financial accounts and scenarios, employee sales quotas, exchange rates and product inventory. Python is used for source inspection and data preparation. The SQL Server dimensional model and first business KPI queries have been executed and validated against the local warehouse. Stage 19 now provides a Power BI project and a separate offline dashboard; native Desktop execution remains to be checked.
 
 The first two stages are complete. Source inspection covered **21 tables, 282 column definitions and 976,065 source records**. Data preparation retained all rows, excluded three unused binary image columns and produced 21 compressed reporting tables with 279 analytical columns. All 21 tables passed the preparation checks, with zero reported conversion errors. Six CSV reports and six figures document the first two stages.
 
@@ -56,6 +56,8 @@ Stage 17 found no recorded outbound units across 606 product keys in the final 9
 Stage 16 found that reseller USD sales rose 13.90% year over year across Q1–Q3 2013, even as units fell 45.38% from Q1 to Q3. The [dashboard](reports/stage16_analysis/employee/16_dashboard.html) covers 106 conditional quota comparisons and 4,846 matched finance records.
 
 Stage 15 tested six forecasting methods. The selected models recorded one-month unit WAPE of 6.32% online and 15.81% through resellers over four test months each. See the [forecast review](docs/15_forecasting.md).
+
+Stage 19 integrates the earlier results in eight executive pages, 21 reporting tables, 74 DAX measures and 18 relationships. The common USD-key group records **71.32M net sales, 6.14M product gross profit and 8.61% product gross margin**. The portable PBIP source, offline preview and generated figures are included. [Executive guide](docs/19_executive_dashboard.md) · [Dashboard preview](powerbi/preview/ExecutiveDashboard.html). Native Power BI Desktop loading and DAX execution remain unverified.
 
 ## Results
 
@@ -1861,6 +1863,36 @@ The complete first block also contains 185 USD and 37 CAD operating entries outs
 
 [Statements](reports/tables/18_statements.csv) · [Organizations](reports/tables/18_organizations.csv) · [Department detail](reports/tables/18_department_detail.csv) · [Budget drivers](reports/tables/18_budget_drivers.csv) · [Earnings reconciliation](reports/tables/18_earnings_check.csv) · [Posting calendar](reports/tables/18_calendar.csv)
 
+### Stage 19 — Executive KPI & Business Performance Dashboard
+
+**Why sales and profit need separate views.** In the USD group, reseller net sales rose from 17.74M to 19.94M between January–October 2012 and the same months of 2013. Over those periods, product gross profit fell from about 731k to a loss of 207k. Select the two matching windows on the overview page to review the change. In the USD pricing scenario, eight of ten selected products reach break-even. The ten modeled gains total approximately 466k under the historical test assumptions. This amount is a scenario estimate, separate from recorded gross profit.
+
+
+![Executive overview — independent analytical figure](assets/figures/19_overview.png)
+
+[Executive guide](docs/19_executive_dashboard.md) · [Power BI project](powerbi/EnterpriseBI.pbip) · [Offline dashboard](powerbi/preview/ExecutiveDashboard.html) · [Model validation](reports/tables/19_model_quality.csv)
+
+The executive reporting layer brings together commercial, product, customer, geographic, finance, target, inventory and planning KPIs without combining currencies or mismatched periods. The model preserves sales order-line grain and separates other reporting facts. Its 8 pages contain 94 visual definitions, 21 import tables, 74 DAX measures and 18 single-direction relationships.
+
+| KPI | Result |
+|:--|:--|
+| Shared-period USD-key recorded net sales | 71,321,352.48 |
+| USD-key product gross profit | 6,140,541.27 |
+| Weighted product gross margin | 8.61% |
+| USD-key distinct orders / units | 15,382 / 173,288 |
+| Internet / reseller share of product gross profit | 91.46% / 8.54% |
+| Full-history repeat rates | Internet 37.14%; reseller 95.28% |
+| Latest USD financial operating margin | 24.32% (Block 3) |
+| Matched operating profit budget gap | USD −1,283,701; CAD −920,904.85 |
+| Conditional quota results | 35 of 106 groups met; assumed currency compatibility |
+| Inventory exceptions | 3,319 negative records across 115 product keys |
+| Final inventory snapshot | 606 positive balances; cover undefined, no final-90-day outbound units |
+| Selected one-month unit WAPE | Internet 6.32%; reseller 15.81% |
+
+Management priorities: review loss-making products and pricing in the reseller channel; improve eligible repeat purchasing online; investigate operating-expense growth and verify quota currency before performance decisions; investigate inventory exception concentration and inactive observation windows. Forecasts and pricing gains are historical scenarios, not realized outcomes.
+
+Validation: 29 source-data checks, 165 offline model/data checks and 108 Microsoft JSON-schema checks passed. All 85 [browser checks](reports/tables/19_browser_checks.csv) passed in Chromium at desktop and mobile widths, including 63 currency, channel and period combinations. No native Power BI Desktop execution, refresh or DAX evaluation was performed; the independently generated PNGs are not native report screenshots. First opening the PBIP requires a model refresh. See the [guide](docs/19_executive_dashboard.md) for scope and rebuild instructions.
+
 ## Business questions
 
 | Reporting area | Question |
@@ -1958,6 +1990,15 @@ flowchart TD
 The fact tables keep their own grain and share compatible dimensions. Relationship cardinality, referential integrity, the exact date paths and history handling need to be verified before the model is finalized.
 
 ## Script guide
+
+| Stage 19 script | Purpose |
+|:--|:--|
+| scripts/19_prepare_dashboard.py | Prepare and reconcile 21 model tables |
+| scripts/19_build_powerbi.py | Build PBIP, report pages, semantic model, M and DAX files |
+| scripts/19_build_preview.py | Build self-contained offline HTML |
+| scripts/19_export_figures.py | Render 8 independent executive figures |
+| scripts/19_check_dashboard.py | Validate model, payloads, relationships and report bindings |
+
 
 | Script | What to learn | Input | Result to inspect |
 |:--|:--|:--|:--|
@@ -2348,6 +2389,10 @@ The optional warehouse run adds `13_geographic_comparison.csv` and `13_geographi
 
 [Financial review](docs/18_finance.md) · [Dashboard](assets/figures/18_dashboard.png) · [Budget](reports/tables/18_budget.csv) · [Account mapping](reports/tables/18_account_map.csv)
 
+### Stage 19 — Executive reports
+
+[Executive dashboard guide](docs/19_executive_dashboard.md) · [Offline HTML](powerbi/preview/ExecutiveDashboard.html) · [Power BI project](powerbi/EnterpriseBI.pbip) · [DAX measures](powerbi/19_measures.dax) · [Model checks](reports/tables/19_model_quality.csv)
+
 ### Implementation status
 
 | Stage | Activity | Status |
@@ -2370,10 +2415,15 @@ The optional warehouse run adds `13_geographic_comparison.csv` and `13_geographi
 | 16 | Sales target and budget variance analysis | Scenario rankings, quarterly attainment and signed budget variances complete. Quota currency unconfirmed. |
 | 17 | Inventory and supply chain performance | Completed. Movement trends and turnover reviewed. Days of cover undefined at the final cutoff. |
 | 18 | Financial performance and profitability | Complete on supplied extracts; 276 / 276 earnings balances reconciled, 14 CSV reports and four figures reproduced. Live SQL cross-check not rerun in this review. |
-| 19 | Executive KPI and business performance dashboard | Planned; Power BI model, validated DAX measures and interactive reporting. |
+| 19 | Executive KPI and business performance dashboard | PBIP source and offline dashboard built; 29 source checks, 165 offline checks and 108 schema checks passed. Native Desktop refresh and DAX runtime pending. |
 | Future work | Additional coverage checks, consolidation and management reporting | Planned |
 
 ## Run locally
+
+### Stage 19 — Open the dashboard
+
+Open powerbi/EnterpriseBI.pbip with Power BI Desktop and select Refresh. Keep its Report and SemanticModel folders together. The model contains embedded prepared data, so no SQL Server connection is needed. Run [15 Desktop checks](powerbi/19_acceptance.dax) in DAX query view after refresh. Alternatively open powerbi/preview/ExecutiveDashboard.html directly in a browser. The PNG figures are independent analytical summaries. To regenerate, run the five scripts listed in the [Stage 19 guide](docs/19_executive_dashboard.md).
+
 
 ### 1. Download the source
 
@@ -2470,7 +2520,7 @@ Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.p
 | `scripts/` | Numbered Python inspection, preparation and plotting scripts |
 | `sql/` | SQL Server warehouse DDL, relationships, indexes, reporting views, KPI queries and reconciliation |
 | `reports/tables/` | Exported CSV summaries and analysis reports |
-| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures, five Stage 08 result figures, five Stage 09 result figures, six Stage 10 result figures, seven Stage 11 result figures, eight Stage 12 figures, twelve Stage 13 figures, five Stage 14 figures, six Stage 15 figures, Stage 16 dashboards, three Stage 17 inventory figures, four Stage 18 financial figures, an optional territory heatmap and future dashboard screenshots |
+| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures, five Stage 08 result figures, five Stage 09 result figures, six Stage 10 result figures, seven Stage 11 result figures, eight Stage 12 figures, twelve Stage 13 figures, five Stage 14 figures, six Stage 15 figures, Stage 16 dashboards, three Stage 17 inventory figures, four Stage 18 financial figures, an optional territory heatmap and eight Stage 19 analytical figures |
 | `docs/` | KPI definitions and data-model documentation |
 | `powerbi/` | Semantic model, DAX measures and dashboard files |
 
