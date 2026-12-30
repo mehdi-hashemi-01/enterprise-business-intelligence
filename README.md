@@ -19,9 +19,9 @@
 
 Sales, finance and inventory reports are only useful when their numbers refer to the same business definitions. A sales report can be correct on its own and still disagree with another report if currencies, date filters or relationships are handled differently. I wanted to explore how these problems can be addressed through a dimensional reporting model rather than building a collection of unrelated charts.
 
-This project uses Microsoft's AdventureWorksDW sample data warehouse. It covers online and reseller sales, financial accounts and scenarios, employee sales quotas, exchange rates and product inventory. Python is used for source inspection and data preparation. The SQL Server dimensional model and first business KPI queries have been executed and validated against the local warehouse. Stage 19 now provides a Power BI project and a separate offline dashboard; native Desktop execution remains to be checked.
+This project uses Microsoft's AdventureWorksDW sample data warehouse. It covers online and reseller sales, financial accounts and scenarios, employee sales quotas, exchange rates and product inventory. Python is used for source inspection and data preparation. The SQL Server dimensional model and first business KPI queries have been executed and validated against the local warehouse. Stage 19 provides a Power BI project and an offline dashboard. Native Desktop validation remains open.
 
-The first two stages are complete. Source inspection covered **21 tables, 282 column definitions and 976,065 source records**. Data preparation retained all rows, excluded three unused binary image columns and produced 21 compressed reporting tables with 279 analytical columns. All 21 tables passed the preparation checks, with zero reported conversion errors. Six CSV reports and six figures document the first two stages.
+Source inspection covered **21 tables, 282 column definitions and 976,065 source records**. Data preparation retained all rows, excluded three unused binary image columns and produced 21 compressed reporting tables with 279 analytical columns. All 21 tables passed the preparation checks, with zero reported conversion errors. Six CSV reports and six figures document the first two stages.
 
 Of 9,694,775 inspected fields, **191,657 (1.98%)** are empty or contain only whitespace. Nearly 96% of these occur in the internet sales and customer tables. In the internet sales table, the empty fields are confined to two reference attributes; the recorded sales amounts, quantities, costs and main date and join fields are populated. Product classification and several product attributes require more careful treatment when the reporting model is built.
 
@@ -57,7 +57,7 @@ Stage 16 found that reseller USD sales rose 13.90% year over year across Q1–Q3
 
 Stage 15 tested six forecasting methods. The selected models recorded one-month unit WAPE of 6.32% online and 15.81% through resellers over four test months each. See the [forecast review](docs/15_forecasting.md).
 
-Stage 19 integrates the earlier results in eight executive pages, 21 reporting tables, 74 DAX measures and 18 relationships. The common USD-key group records **71.32M net sales, 6.14M product gross profit and 8.61% product gross margin**. The portable PBIP source, offline preview and generated figures are included. [Executive guide](docs/19_executive_dashboard.md) · [Dashboard preview](powerbi/preview/ExecutiveDashboard.html). Native Power BI Desktop loading and DAX execution remain unverified.
+The [Stage 19 executive dashboard](#stage-19--executive-kpi--business-performance-dashboard) brings together eight views. On USD 71.32M in shared-period sales, internet orders contributed **19.06% of sales and 91.46% of product gross profit**. Reseller bikes lost USD 505,848, making them the first priority for pricing review. [Offline preview](powerbi/preview/ExecutiveDashboard.html) · [Power BI guide](docs/19_executive_dashboard.md)
 
 ## Results
 
@@ -114,6 +114,9 @@ Stage 19 integrates the earlier results in eight executive pages, 21 reporting t
 | Which costs drove the USD operating expense increase? | Department keys 1 and 6 explain **97.26%** of the net increase; salaries alone rose by 722,414 USD. | [Departments](reports/tables/18_departments.csv) · [Cost drivers](reports/tables/18_cost_drivers.csv) |
 | Did recorded financial operating profit meet budget? | Matched USD and CAD operating profit achieved **77.01%** and **66.07%** of budget, respectively. | [Matched budget](reports/tables/18_budget.csv) |
 | Did the financial statements reconcile? | **276/276** organization-date earnings balances matched to four decimal places; organization, department and budget reconciliations also passed on the supplied extract. | [Earnings check](reports/tables/18_earnings_check.csv) |
+| Which category masks a channel loss? | Online bikes earned USD 5.35M in product gross profit. Reseller bikes lost USD 505,848. | [Commercial performance](#2-commercial-performance) |
+| Is the highest territory margin scalable? | The 53.03% UK margin covers just three USD orders worth 206.93 in total. | [Geographic performance](#4-geographic-performance) |
+| Where should the inventory review start? | 23 product keys account for 80.08% of all negative records. | [Inventory performance](#7-inventory-performance) |
 
 ### Source warehouse coverage
 
@@ -1865,33 +1868,168 @@ The complete first block also contains 185 USD and 37 CAD operating entries outs
 
 ### Stage 19 — Executive KPI & Business Performance Dashboard
 
-**Why sales and profit need separate views.** In the USD group, reseller net sales rose from 17.74M to 19.94M between January–October 2012 and the same months of 2013. Over those periods, product gross profit fell from about 731k to a loss of 207k. Select the two matching windows on the overview page to review the change. In the USD pricing scenario, eight of ten selected products reach break-even. The ten modeled gains total approximately 466k under the historical test assumptions. This amount is a scenario estimate, separate from recorded gross profit.
+**The first pricing review should focus on reseller bikes.** Resellers generated 80.94% of recorded USD net sales but only 8.54% of product gross profit. Within that channel, bikes lost **USD 505,848** on USD 48.03M in sales. The combined bike total hides this loss because online bikes earned USD 5.35M in product gross profit.
 
+[Power BI project](powerbi/EnterpriseBI.pbip) · [Offline dashboard](powerbi/preview/ExecutiveDashboard.html) · [Setup and definitions](docs/19_executive_dashboard.md) · [تحلیل فارسی](docs/19_executive_analysis_fa.md) · [DAX measures](powerbi/19_measures.dax)
 
-![Executive overview — independent analytical figure](assets/figures/19_overview.png)
+#### 1. Executive overview
 
-[Executive guide](docs/19_executive_dashboard.md) · [Power BI project](powerbi/EnterpriseBI.pbip) · [Offline dashboard](powerbi/preview/ExecutiveDashboard.html) · [Model validation](reports/tables/19_model_quality.csv)
+The shared window runs from **29 December 2010 to 29 November 2013**. The first, second and fourth pages use transactions recorded under USD key 100 without currency conversion. The trend chart uses only complete months from January 2011 through October 2013. The cards include the partial endpoints.
 
-The executive reporting layer brings together commercial, product, customer, geographic, finance, target, inventory and planning KPIs without combining currencies or mismatched periods. The model preserves sales order-line grain and separates other reporting facts. Its 8 pages contain 94 visual definitions, 21 import tables, 74 DAX measures and 18 single-direction relationships.
+| Channel | Net sales (USD) | Sales share | Product gross profit (USD) | Profit share | Gross margin | Orders | Units |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| Internet | 13,596,561.01 | 19.06% | 5,616,389.78 | 91.46% | 41.31% | 12,754 | 28,264 |
+| Reseller | 57,724,791.47 | 80.94% | 524,151.48 | 8.54% | 0.91% | 2,628 | 145,024 |
+| **Total** | **71,321,352.48** | **100%** | **6,140,541.27** | **100%** | **8.61%** | **15,382** | **173,288** |
 
-| KPI | Result |
-|:--|:--|
-| Shared-period USD-key recorded net sales | 71,321,352.48 |
-| USD-key product gross profit | 6,140,541.27 |
-| Weighted product gross margin | 8.61% |
-| USD-key distinct orders / units | 15,382 / 173,288 |
-| Internet / reseller share of product gross profit | 91.46% / 8.54% |
-| Full-history repeat rates | Internet 37.14%; reseller 95.28% |
-| Latest USD financial operating margin | 24.32% (Block 3) |
-| Matched operating profit budget gap | USD −1,283,701; CAD −920,904.85 |
-| Conditional quota results | 35 of 106 groups met; assumed currency compatibility |
-| Inventory exceptions | 3,319 negative records across 115 product keys |
-| Final inventory snapshot | 606 positive balances; cover undefined, no final-90-day outbound units |
-| Selected one-month unit WAPE | Internet 6.32%; reseller 15.81% |
+Totals use unrounded amounts, so displayed components can differ by one cent. Product gross profit deducts product costs only. Dividing total gross profit by total net sales gives the weighted margin. An online order earned **USD 440.36** on average, compared with **USD 199.45** for a reseller order.
 
-Management priorities: review loss-making products and pricing in the reseller channel; improve eligible repeat purchasing online; investigate operating-expense growth and verify quota currency before performance decisions; investigate inventory exception concentration and inactive observation windows. Forecasts and pricing gains are historical scenarios, not realized outcomes.
+![Executive overview with monthly net sales and product gross profit by channel](assets/figures/19_overview.png)
 
-Validation: 29 source-data checks, 165 offline model/data checks and 108 Microsoft JSON-schema checks passed. All 85 [browser checks](reports/tables/19_browser_checks.csv) passed in Chromium at desktop and mobile widths, including 63 currency, channel and period combinations. No native Power BI Desktop execution, refresh or DAX evaluation was performed; the independently generated PNGs are not native report screenshots. First opening the PBIP requires a model refresh. See the [guide](docs/19_executive_dashboard.md) for scope and rebuild instructions.
+To check whether reseller growth improved profitability, select **Reseller** and compare **January–October 2012** with **January–October 2013** in the [offline dashboard](powerbi/preview/ExecutiveDashboard.html). Net sales rose 12.42%, from USD 17.74M to USD 19.94M. Product gross profit fell from USD 730,675 to a loss of USD 207,174. Margin moved from 4.12% to −1.04%. A sales target alone would have rewarded growth through a loss-making period.
+
+#### 2. Commercial performance
+
+Across both channels, each unit generated **USD 411.58** in net sales and each distinct channel order earned **USD 399.20** in product gross profit. Discounts represented 0.48% of sales before discounts.
+
+| Category | Net sales (USD M) | Product gross profit (USD M) | Gross margin |
+|:--|--:|--:|--:|
+| Bikes | 61.14 | 4.84 | 7.92% |
+| Components | 8.21 | 0.75 | 9.14% |
+| Clothing | 1.30 | 0.23 | 17.45% |
+| Accessories | 0.67 | 0.32 | 48.03% |
+
+Bikes supplied **85.73% of net sales**. Accessories earned more gross profit than clothing on roughly half the sales. Test accessory offers with online bike orders and measure incremental profit per order after the offer cost. The category margin alone cannot predict customer response.
+
+<details>
+<summary>View sales and product profit by category</summary>
+
+![Commercial dashboard comparing category sales and product gross profit](assets/figures/19_commercial.png)
+
+</details>
+
+#### 3. Customer performance
+
+Across all recorded currencies and the full history of each channel, **7,470 of 19,119 channel buyers** ordered more than once. The geographic page counts 10,551 active buyers because it uses the shorter shared window and USD transactions only.
+
+| Channel | Observed buyers | Repeat buyers | Full-history repeat rate | Second order within 180 days |
+|:--|--:|--:|--:|--:|
+| Internet | 18,484 | 6,865 | 37.14% | 1,342 of 12,489 (10.75%) |
+| Reseller | 635 | 605 | 95.28% | 376 of 427 (88.06%) |
+
+Only buyers with enough follow-up time enter each purchase window. For online customers, test a post-purchase offer against a control group and track 180-day repeat purchasing and profit per eligible buyer. For resellers, review account margins alongside reorders. In the USD recency, frequency and monetary value (RFM) analysis, the **High Value** reseller group lost USD 380,879 in product gross profit despite USD 12.06M in sales. The combined segment chart hides that loss behind profitable online profiles.
+
+<details>
+<summary>View eligible repeat rates and USD profit by RFM segment</summary>
+
+![Customer dashboard with second-purchase windows and RFM product gross profit](assets/figures/19_customers.png)
+
+</details>
+
+#### 4. Geographic performance
+
+The United States accounted for **USD 62.33M (87.39%)** of shared-period USD sales and 67.77% of gross profit. Its Southwest territory led sales at USD 23.78M with a 9.19% margin. The Northeast earned a 1.15% margin on USD 6.94M. Check channel mix and product costs before attributing the difference to local performance.
+
+The United Kingdom led the displayed margin ranking at **53.03%**, based on only **three orders totaling USD 206.93**. Review order count and profit dollars beside the percentage. Geography follows the recorded transaction territory. Sales under other currency keys fall outside this view.
+
+<details>
+<summary>View country sales and territory margins</summary>
+
+![Geographic dashboard showing USD sales by country alongside territory margins](assets/figures/19_geo.png)
+
+</details>
+
+#### 5. Financial performance
+
+The five USD organizations reported **USD 25.33M in financial net sales**, **USD 6.16M in operating profit** and **USD 4.75M in net income** in Block 3 (28 December 2012 to 28 December 2013). These accounts include intercompany postings and closing adjustments. Keep them separate from transaction sales and product gross profit.
+
+| USD financial measure | Block 2 | Block 3 | Change |
+|:--|--:|--:|--:|
+| Net sales | 23.19M | 25.33M | +9.23% |
+| Gross profit | 16.18M | 17.49M | +1.31M |
+| Operating expenses | 9.90M | 11.33M | +1.43M |
+| Operating profit | 6.28M | 6.16M | −1.89% |
+| Operating margin | 27.08% | 24.32% | −2.76 percentage points |
+| Net margin | 19.86% | 18.76% | −1.10 percentage points |
+
+Operating expenses grew **USD 118,698** more than gross profit. Corporate and Research and Development together accounted for 97.26% of the expense increase. Review these departments' allocations first. Southwest earned USD 3.15M in operating profit, while Southeast recorded a USD 62,960 operating loss. Check the overhead each division carries before comparing managers.
+
+<details>
+<summary>View posting-block margins and divisional operating profit</summary>
+
+![Financial dashboard showing the operating margin decline and Southeast operating loss](assets/figures/19_finance.png)
+
+</details>
+
+#### 6. Budget and targets
+
+**Budget.** On matched finance lines from 29 December 2010 to 29 November 2011, actual USD operating profit of **4,300,199** reached **77.01%** of the **5,583,900** budget. This comparison covers an earlier period than Block 3.
+
+| Source of variance | Effect on operating profit (USD) |
+|:--|--:|
+| Lower net sales | −1,686,038 |
+| Lower cost of sales | +551,574 |
+| Higher operating expenses | −149,237 |
+| **Actual less budget** | **−1,283,701** |
+
+Lower cost of sales offset about one-third of the revenue shortfall. Investigate the sales gap before assigning the entire variance to spending. The separate CAD gap was −920,904.85 CAD. AUD and EUR had no comparable budget lines.
+
+**Reseller quotas.** Under the same-currency assumption, 22 of 72 eligible USD employee-quarter groups met their targets. Across currency groups, 35 of 106 did so. The quarterly chart divides summed actual sales by summed quotas within USD. That ratio fell from 103.32% in 2013 Q2 to 79.42% in Q3. The count of groups meeting quota answers a different question. Confirm the currency and treatment of repeated quotas before using either measure in employee evaluation.
+
+<details>
+<summary>View the budget variance and quarterly quota scenario</summary>
+
+![Budget dashboard separating signed profit effects from conditional quota attainment](assets/figures/19_budget.png)
+
+</details>
+
+#### 7. Inventory performance
+
+All **606** product keys had positive balances on 30 June 2014. The full history contains **3,319 negative records** across 115 keys, or 0.4275% of 776,286 observations. The first 23 keys account for **80.08%** of those negative records. Start with keys 477 and 480, which account for 700 records together. Reconcile receipt dates, issue dates and adjustments before classifying any event as a stockout.
+
+The final 90 days show no recorded outbound units. Median unit turns were **0.00** and days of cover were **undefined** because the outbound rate was zero. Confirm the movement feed is complete before setting replenishment levels.
+
+<details>
+<summary>View inventory movements and recurring negative balances</summary>
+
+![Inventory dashboard showing the final period without movements and the ten most frequent exceptions](assets/figures/19_inventory.png)
+
+</details>
+
+#### 8. Forecasting and pricing
+
+The historical backtest measured one-month unit forecast error over four held-out months per channel. Weighted absolute percentage error (WAPE) divides the sum of absolute errors by the sum of actual units. Lower values indicate smaller errors.
+
+| Channel | Selected method | Test months | Unit WAPE | Three-month planning window |
+|:--|:--|:--|--:|:--|
+| Internet | Previous month | Sep–Dec 2013 | 6.32% | Jan–Mar 2014 |
+| Reseller | Seasonal autoregression | Jul–Oct 2013 | 15.81% | Nov 2013–Jan 2014 |
+
+The higher reseller error warrants a wider range of volume assumptions. The two forecast paths share only January 2014. Recheck accuracy as new observations arrive before relying on the point estimates.
+
+For the ten USD reseller candidates, **eight reach break-even** under the tested price limits. The sum of the minimum modeled gains per SKU is **USD 466,218.63** with net price increases up to 5% and volume declines from 0% to 20%. The model assumes independent volume changes and no substitution. The projected gain is separate from recorded earnings. Start a controlled test with `BK-R89B-44` and `BK-R89B-48`. Review costs separately for `BK-R79Y-48` and `BK-R79Y-40`, which remain below break-even.
+
+<details>
+<summary>View historical unit forecasts and modeled pricing gains</summary>
+
+![Planning dashboard with channel-specific forecast dates and ten USD price test candidates](assets/figures/19_planning.png)
+
+</details>
+
+#### Management priorities
+
+| Priority | Owner | Decision and measure |
+|:--|:--|:--|
+| 1 | Commercial and pricing | Test the two leading bike SKUs with comparable accounts. Expand only if gross profit rises after accounting for lost units and changes to other purchases. |
+| 2 | Customer marketing | Compare incremental 180-day profit per eligible buyer against a holdout group before expanding the online offer. |
+| 3 | Finance | Reconcile Corporate and R&D costs to headcount and allocations. Track operating expense growth alongside gross profit growth. |
+| 4 | Sales operations and inventory control | Resolve quota currency and review the 23 recurring inventory keys. Track unresolved records before using these figures for compensation or replenishment. |
+
+#### Model and verification
+
+The Power BI project contains **8 pages, 94 visual definitions, 21 import tables, 74 DAX measures and 18 single-direction relationships**. Sales retains one row per order line. Each other fact table keeps its own reporting period and level of detail. Currency filters apply to compatible measures. The figures above are independent Python exports.
+
+The saved reports show all [29 data checks](powerbi/data/Validation.csv), [165 offline model checks](reports/tables/19_model_quality.csv), [108 schema checks](reports/tables/19_schema_validation.json) and [85 browser checks](reports/tables/19_browser_checks.csv) passed. Browser checks included 63 currency, channel and period combinations at desktop and mobile widths. **Native Power BI Desktop refresh and DAX execution remain unverified.** Open the project, select **Refresh**, then run the [15 acceptance checks](powerbi/19_acceptance.dax) in DAX query view.
 
 ## Business questions
 
@@ -2391,7 +2529,7 @@ The optional warehouse run adds `13_geographic_comparison.csv` and `13_geographi
 
 ### Stage 19 — Executive reports
 
-[Executive dashboard guide](docs/19_executive_dashboard.md) · [Offline HTML](powerbi/preview/ExecutiveDashboard.html) · [Power BI project](powerbi/EnterpriseBI.pbip) · [DAX measures](powerbi/19_measures.dax) · [Model checks](reports/tables/19_model_quality.csv)
+[Eight-page analysis](#stage-19--executive-kpi--business-performance-dashboard) · [Executive dashboard guide](docs/19_executive_dashboard.md) · [Offline HTML](powerbi/preview/ExecutiveDashboard.html) · [Power BI project](powerbi/EnterpriseBI.pbip) · [DAX measures](powerbi/19_measures.dax) · [Model checks](reports/tables/19_model_quality.csv)
 
 ### Implementation status
 
@@ -2415,14 +2553,14 @@ The optional warehouse run adds `13_geographic_comparison.csv` and `13_geographi
 | 16 | Sales target and budget variance analysis | Scenario rankings, quarterly attainment and signed budget variances complete. Quota currency unconfirmed. |
 | 17 | Inventory and supply chain performance | Completed. Movement trends and turnover reviewed. Days of cover undefined at the final cutoff. |
 | 18 | Financial performance and profitability | Complete on supplied extracts; 276 / 276 earnings balances reconciled, 14 CSV reports and four figures reproduced. Live SQL cross-check not rerun in this review. |
-| 19 | Executive KPI and business performance dashboard | PBIP source and offline dashboard built; 29 source checks, 165 offline checks and 108 schema checks passed. Native Desktop refresh and DAX runtime pending. |
+| 19 | Executive KPI and business performance dashboard | Eight pages analyzed. All 29 source, 165 model, 108 schema and 85 browser checks passed. Desktop refresh and DAX checks pending. |
 | Future work | Additional coverage checks, consolidation and management reporting | Planned |
 
 ## Run locally
 
 ### Stage 19 — Open the dashboard
 
-Open powerbi/EnterpriseBI.pbip with Power BI Desktop and select Refresh. Keep its Report and SemanticModel folders together. The model contains embedded prepared data, so no SQL Server connection is needed. Run [15 Desktop checks](powerbi/19_acceptance.dax) in DAX query view after refresh. Alternatively open powerbi/preview/ExecutiveDashboard.html directly in a browser. The PNG figures are independent analytical summaries. To regenerate, run the five scripts listed in the [Stage 19 guide](docs/19_executive_dashboard.md).
+Open `powerbi/EnterpriseBI.pbip` with Power BI Desktop and select **Refresh**. Keep its Report and SemanticModel folders together. The model contains embedded prepared data, so no SQL Server connection is needed. Run [15 Desktop checks](powerbi/19_acceptance.dax) in DAX query view after refresh. For the offline version, open the local file `powerbi/preview/ExecutiveDashboard.html` in a browser. The PNG figures are independent analytical summaries. To regenerate, run the five scripts listed in the [Stage 19 guide](docs/19_executive_dashboard.md).
 
 
 ### 1. Download the source
