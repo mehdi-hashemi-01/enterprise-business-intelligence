@@ -9,13 +9,15 @@
 ![SQL Server](https://img.shields.io/badge/SQL_Server-Reporting_Model-CC2927?logo=microsoftsqlserver&logoColor=white)
 ![Power BI](https://img.shields.io/badge/Power_BI-PBIP_Source_Ready-F2C811?logo=powerbi&logoColor=black)
 [![Dataset](https://img.shields.io/badge/Dataset-AdventureWorksDW-087E8B)](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure)
-![Status](https://img.shields.io/badge/Analysis-Stage_19_Source_Ready-158A87)
+![Status](https://img.shields.io/badge/Analysis-Stage_20_Validated-158A87)
 
-[Overview](#overview) · [Executive dashboard](#stage-19--executive-kpi--business-performance-dashboard) · [Financial results](docs/18_finance.md) · [Inventory](#stage-17--inventory--supply-chain-performance-analysis) · [Targets and budget](docs/16_targets.md) · [Results](#results) · [Channel analysis](#stage-13--sales-channel-performance-analysis) · [Geographic analysis](#stage-12--sales-territory-and-geographic-performance-analysis) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
+[Overview](#overview) · [Strategy review](#stage-20--business-insights--strategic-recommendations) · [Executive report](reports/20_executive_report.md) · [Executive dashboard](#stage-19--executive-kpi--business-performance-dashboard) · [Financial results](docs/18_finance.md) · [Inventory](#stage-17--inventory--supply-chain-performance-analysis) · [Targets and budget](docs/16_targets.md) · [Results](#results) · [Channel analysis](#stage-13--sales-channel-performance-analysis) · [Geographic analysis](#stage-12--sales-territory-and-geographic-performance-analysis) · [Business questions](#business-questions) · [Definitions and limitations](#definitions-and-limitations) · [Dataset](#dataset) · [Script guide](#script-guide) · [Run locally](#run-locally)
 
 </div>
 
 ## Overview
+
+**Where should the next sales dollar come from?** In matched January–October periods, online growth added USD 1.92M in product gross profit. Reseller declines absorbed 48.88% of that gain. The [executive report](reports/20_executive_report.md) connects these results to a two-SKU price test, a regional growth experiment and an inventory audit. Download the [bilingual scenario report](reports/20_strategy.html) and open it locally to change the assumptions.
 
 Sales, finance and inventory reports are only useful when their numbers refer to the same business definitions. A sales report can be correct on its own and still disagree with another report if currencies, date filters or relationships are handled differently. I wanted to explore how these problems can be addressed through a dimensional reporting model rather than building a collection of unrelated charts.
 
@@ -60,6 +62,12 @@ Stage 15 tested six forecasting methods. The selected models recorded one-month 
 The [Stage 19 executive dashboard](#stage-19--executive-kpi--business-performance-dashboard) brings together eight views. On USD 71.32M in shared-period sales, internet orders contributed **19.06% of sales and 91.46% of product gross profit**. Reseller bikes lost USD 505,848, making them the first priority for pricing review. [Offline preview](powerbi/preview/ExecutiveDashboard.html) · [Power BI guide](docs/19_executive_dashboard.md)
 
 ## Results
+
+| Stage 20 decision | Evidence | Review |
+|:--|:--|:--|
+| Where should margin recovery start? | Bikes accounted for 82.92% of the reseller gross profit decline. | [Category changes](reports/tables/20_categories.csv) |
+| Could a checkout offer pay for itself? | At an assumed cost of USD 0.50 per bike order, attachment needs to rise by 2.11 percentage points. | [Offer scenarios](reports/tables/20_attachment_cases.csv) |
+| Where should inventory control begin? | 23 product keys account for 2,658 negative observations. | [Review list](reports/tables/20_inventory_review.csv) |
 
 | Business question | Result | Detail |
 |:--|:--|:--|
@@ -2031,6 +2039,57 @@ The Power BI project contains **8 pages, 94 visual definitions, 21 import tables
 
 The saved reports show all [29 data checks](powerbi/data/Validation.csv), [165 offline model checks](reports/tables/19_model_quality.csv), [108 schema checks](reports/tables/19_schema_validation.json) and [85 browser checks](reports/tables/19_browser_checks.csv) passed. Browser checks included 63 currency, channel and period combinations at desktop and mobile widths. **Native Power BI Desktop refresh and DAX execution remain unverified.** Open the project, select **Refresh**, then run the [15 acceptance checks](powerbi/19_acceptance.dax) in DAX query view.
 
+### Stage 20 — Business Insights & Strategic Recommendations
+
+[Executive report](reports/20_executive_report.md) · [تحلیل فارسی](docs/20_strategy_fa.md) · [Interactive scenarios](reports/20_strategy.html) · [Methods and source tables](docs/20_business_insights.md) · [Validation](reports/tables/20_validation.csv)
+
+**Test two reseller bike prices and audit inventory movements first.** For growth, start with the online Southwest business. Compare profit after acquisition and service costs before committing more budget.
+
+![Sales and product gross profit in the two matched periods](assets/figures/20_scorecard.png)
+
+#### What changed across the channels?
+
+For the same ten months of 2012 and 2013, combined USD sales increased 33.97% and product gross profit rose 60.31%. The overall improvement concealed a reseller loss. Internet profit increased USD 1,918,569 while reseller profit fell USD 937,849. These figures use recorded currency key 100 and exclude operating expenses.
+
+| Decision | Recorded evidence | Proposed test or control |
+|:--|:--|:--|
+| Price reseller bikes | Bikes explain USD 777,636 of the decline. Even without discounts, 84 of 86 loss-making reseller SKUs remain below cost in the full shared window. | Start with BK-R89B-44 and BK-R89B-48. Compare total account profit against similar accounts. |
+| Grow online sales | Southwest internet profit rose USD 809,065. In the Northwest, reseller sales rose USD 1.91M as profit fell USD 201,437. | Vary acquisition spend in matched areas and measure contribution after marketing and delivery costs. |
+| Improve repeat purchase | Among eligible internet buyers, 10.75% placed a second order within 180 days. | Randomize post-purchase outreach and retain a control group for the full horizon. |
+| Review expenses | Corporate and R&D explain 97.26% of the operating expense increase across the final two USD accounting blocks. | Separate staffing, project costs and allocations before approving cuts. |
+| Verify inventory | The top 23 keys account for 80.08% of all negative records. No outbound units appear in the final 90 days. | Check the movement feed and posting dates before changing reorder levels. |
+
+#### What would make the tests worth running?
+
+- **Prices.** At a maximum 5% net price increase and a 5% target margin, eight of ten selected bikes reach break-even. Combining the least favorable tested volume change per SKU gives a modeled gain of USD 466,219. The first two bikes account for USD 126,675 of that amount.
+- **Accessories.** In January–October 2013, 971 of 4,050 online bike orders had no accessories. At an assumed USD 0.50 cost on every bike order, a one-point lift in attachment loses USD 1,064. A three-point lift adds USD 857 after offer costs.
+- **Costs.** Reducing the two departments' Block 3 expenses by 2% at fixed sales and gross profit raises operating margin from 24.32% to 25.11%. It remains below the preceding block's 27.08%.
+
+These are separate historical scenarios. Their gains cannot be added together. The [action register](reports/tables/20_actions.csv) assigns owners and review criteria. The [risk register](reports/tables/20_risks.csv) records the proposed scores.
+
+![Thirty, sixty and ninety day plan by decision owner](assets/figures/20_roadmap.png)
+
+<details>
+<summary>Explore the seven supporting figures</summary>
+
+![Geographic growth opportunities](assets/figures/20_opportunity.png)
+
+![Reseller gross profit by category](assets/figures/20_profit_bridge.png)
+
+![Eligible repeat purchase](assets/figures/20_retention.png)
+
+![Operating expense growth](assets/figures/20_costs.png)
+
+![Proposed risk assessment](assets/figures/20_risk_heatmap.png)
+
+![Price-test waterfall and volume scenarios](assets/figures/20_pricing_scenarios.png)
+
+![Impact and effort ratings](assets/figures/20_impact_effort.png)
+
+</details>
+
+The Stage 20 workflow reproduced the same 26 CSVs and nine PNGs from the Stage 19 model tables and the packaged snapshot. **All 84 historical checks passed.** Field tests and native Power BI execution remain outside these checks.
+
 ## Business questions
 
 | Reporting area | Question |
@@ -2128,6 +2187,15 @@ flowchart TD
 The fact tables keep their own grain and share compatible dimensions. Relationship cardinality, referential integrity, the exact date paths and history handling need to be verified before the model is finalized.
 
 ## Script guide
+
+| Stage 20 script | Purpose |
+|:--|:--|
+| [20_run.py](scripts/20_run.py) | Run the four analytical steps in order |
+| [20_business_insights.py](scripts/20_business_insights.py) | Build matched comparisons and reconcile product, buyer, expense and stock records |
+| [20_strategic_recommendations.py](scripts/20_strategic_recommendations.py) | Calculate decision scenarios, owner plans and risk scores |
+| [20_plot_business_insights.py](scripts/20_plot_business_insights.py) | Export nine management figures |
+| [20_validate_results.py](scripts/20_validate_results.py) | Check historical controls and decision outputs |
+| [20_build_html.py](scripts/20_build_html.py) | Optional publishing step for the bilingual report with Pandoc |
 
 | Stage 19 script | Purpose |
 |:--|:--|
@@ -2531,6 +2599,10 @@ The optional warehouse run adds `13_geographic_comparison.csv` and `13_geographi
 
 [Eight-page analysis](#stage-19--executive-kpi--business-performance-dashboard) · [Executive dashboard guide](docs/19_executive_dashboard.md) · [Offline HTML](powerbi/preview/ExecutiveDashboard.html) · [Power BI project](powerbi/EnterpriseBI.pbip) · [DAX measures](powerbi/19_measures.dax) · [Model checks](reports/tables/19_model_quality.csv)
 
+### Stage 20 — Management decisions
+
+[Executive report](reports/20_executive_report.md) · [Opportunity matrix](reports/tables/20_opportunity.csv) · [Scenario assumptions](docs/20_business_insights.md) · [Owner plan](reports/tables/20_actions.csv)
+
 ### Implementation status
 
 | Stage | Activity | Status |
@@ -2554,9 +2626,14 @@ The optional warehouse run adds `13_geographic_comparison.csv` and `13_geographi
 | 17 | Inventory and supply chain performance | Completed. Movement trends and turnover reviewed. Days of cover undefined at the final cutoff. |
 | 18 | Financial performance and profitability | Complete on supplied extracts; 276 / 276 earnings balances reconciled, 14 CSV reports and four figures reproduced. Live SQL cross-check not rerun in this review. |
 | 19 | Executive KPI and business performance dashboard | Eight pages analyzed. All 29 source, 165 model, 108 schema and 85 browser checks passed. Desktop refresh and DAX checks pending. |
+| 20 | Business insights and strategic recommendations | Complete on the historical snapshot. All 84 checks passed. Includes nine figures, three scenario analyses and a 90-day action plan. |
 | Future work | Additional coverage checks, consolidation and management reporting | Planned |
 
 ## Run locally
+
+### Stage 20 — Reproduce the review
+
+Open the downloaded [offline report](reports/20_strategy.html) in a browser. To regenerate the CSV and PNG outputs, install [Stage 20 dependencies](requirements-stage20.txt) and run `python scripts/20_run.py`. The loader accepts the full set of required Stage 19 tables or the bundled snapshot. See the [run guide](docs/20_business_insights.md).
 
 ### Stage 19 — Open the dashboard
 
@@ -2654,11 +2731,12 @@ Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.p
 | Folder | Contents |
 |:--|:--|
 | `dataset/` | Original warehouse CSV files and SQL definitions, downloaded separately |
+| `data/stage20_inputs/` | Sixteen compressed historical input tables for offline Stage 20 reproduction |
 | `data/processed/` | 21 compressed prepared data tables (local only) |
 | `scripts/` | Numbered Python inspection, preparation and plotting scripts |
 | `sql/` | SQL Server warehouse DDL, relationships, indexes, reporting views, KPI queries and reconciliation |
 | `reports/tables/` | Exported CSV summaries and analysis reports |
-| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures, five Stage 08 result figures, five Stage 09 result figures, six Stage 10 result figures, seven Stage 11 result figures, eight Stage 12 figures, twelve Stage 13 figures, five Stage 14 figures, six Stage 15 figures, Stage 16 dashboards, three Stage 17 inventory figures, four Stage 18 financial figures, an optional territory heatmap and eight Stage 19 analytical figures |
+| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures, five Stage 08 result figures, five Stage 09 result figures, six Stage 10 result figures, seven Stage 11 result figures, eight Stage 12 figures, twelve Stage 13 figures, five Stage 14 figures, six Stage 15 figures, Stage 16 dashboards, three Stage 17 inventory figures, four Stage 18 financial figures, an optional territory heatmap eight Stage 19 analytical figures and nine Stage 20 decision figures |
 | `docs/` | KPI definitions and data-model documentation |
 | `powerbi/` | Semantic model, DAX measures and dashboard files |
 

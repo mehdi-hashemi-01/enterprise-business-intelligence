@@ -1,0 +1,85 @@
+Check,Actual,Expected,Status
+USD order lines,70147,70147,PASS
+Shared endpoints,True,True,PASS
+Unique channel order lines,True,True,PASS
+Sales residual within one tick,True,True,PASS
+Lines with a rounding residual,234,234,PASS
+Net residual in ten-thousandths of USD,234,234,PASS
+Product GP identity,True,True,PASS
+USD net sales,71321352.4819,71321352.48,PASS
+USD product GP,6140541.266000001,6140541.27,PASS
+Units,173288,173288,PASS
+Distinct orders,15382,15382,PASS
+channel Sales,71321352.4819,71321352.4819,PASS
+channel GP,6140541.266,6140541.266000001,PASS
+channel Units,173288,173288,PASS
+portfolio Sales,71321352.4819,71321352.4819,PASS
+portfolio GP,6140541.266,6140541.266000001,PASS
+portfolio Units,173288,173288,PASS
+Internet Sales 12,2174150.0643,2174150.0642999997,PASS
+Internet GP 12,895433.151,895433.151,PASS
+Reseller Sales 12,17735804.7431,17735804.743100002,PASS
+Reseller GP 12,730674.8394,730674.8393999999,PASS
+Scorecard margin 12,8.16731131,8.167311307987593,PASS
+Internet Sales 13,6735911.23,6735911.229999999,PASS
+Internet GP 13,2814002.3911,2814002.3911,PASS
+Reseller Sales 13,19938305.938,19938305.938,PASS
+Reseller GP 13,-207173.7963,-207173.7963,PASS
+Scorecard margin 13,9.77284011,9.772840111414064,PASS
+Reseller category waterfall,-937848.6357000001,-937848.6357,PASS
+Profit bridge net change,980720.6044,980720.6,PASS
+Matched market pairs,10,10,PASS
+Withhold incomplete comparisons,True,True,PASS
+Loss-making USD SKUs,86,86,PASS
+Negative even at full price,84,84,PASS
+Basket count,4050,4050,PASS
+Accessory baskets,3079,3079,PASS
+Basket split,4050,4050,PASS
+Aggregate regional count,4050,4050,PASS
+Net offer cost,True,True,PASS
+Basket threshold,2.10773802,2.107738,PASS
+Buyers,19119,19119,PASS
+Repeat bounds,True,True,PASS
+Repeat base,7470,7470,PASS
+Forecast evaluation,True,True,PASS
+Operating identity,True,True,PASS
+Expense bridge,1429865.2,1429865.1999999993,PASS
+Block 3 profit,6162228.9,6162228.9,PASS
+Cost scenario baseline,6162228.9,6162228.9,PASS
+Budget reconciliation 19,-920904.8499999999,-920904.8500000001,PASS
+Budget reconciliation 100,-1283701.0,-1283701.0,PASS
+Quota groups,106,106,PASS
+Conditional quota met,35,35,PASS
+Priority set minimal,True,True,PASS
+Negative records,3319,3319,PASS
+Priority count,23,23,PASS
+No final outbound,0,0,PASS
+Cover undefined,True,True,PASS
+Break-even by SKU,True,True,PASS
+Number covering cost,8,8,PASS
+Minimum gain,466218.626632,466218.63,PASS
+Price cap,True,True,PASS
+Profit after repricing,True,True,PASS
+Top two gain at 0,134160.97681,134160.97681,PASS
+Top two gain at 5,132289.5165795,132289.5165795,PASS
+Top two gain at 10,130418.056349,130418.056349,PASS
+Top two gain at 20,126675.135888,126675.135888,PASS
+Top two independent minima,126675.135888,126675.135888,PASS
+All ten gain at 0,503774.91062,503774.91062,PASS
+All ten gain at 5,497641.061174,497641.061174,PASS
+All ten gain at 10,491507.211728,491507.211728,PASS
+All ten gain at 20,479239.512836,479239.512836,PASS
+All ten independent minima,466218.626632,466218.626632,PASS
+Owners and milestones,True,True,PASS
+Evidence links,True,True,PASS
+Priority formula,True,True,PASS
+Risk formula,True,True,PASS
+scorecard PNG,True,True,PASS
+opportunity PNG,True,True,PASS
+profit_bridge PNG,True,True,PASS
+retention PNG,True,True,PASS
+costs PNG,True,True,PASS
+risk_heatmap PNG,True,True,PASS
+pricing_scenarios PNG,True,True,PASS
+impact_effort PNG,True,True,PASS
+roadmap PNG,True,True,PASS
