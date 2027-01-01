@@ -17,7 +17,7 @@
 
 ## Overview
 
-**Where should the next sales dollar come from?** In matched January–October periods, online growth added USD 1.92M in product gross profit. Reseller declines absorbed 48.88% of that gain. The [executive report](reports/20_executive_report.md) connects these results to a two-SKU price test, a regional growth experiment and an inventory audit. Download the [bilingual scenario report](reports/20_strategy.html) and open it locally to change the assumptions.
+**Where should the next sales dollar come from?** From January–October 2012 to the same months of 2013, recorded USD sales grew **33.97%** and product gross profit grew **60.31%**. Online sales added $1.92M in gross profit. The decline in reseller profit absorbed 48.88% of that gain. The [executive report](reports/20_executive_report.md) connects these results to a two-SKU price test, a regional growth experiment and an inventory audit. Download the [bilingual scenario report](reports/20_strategy.html) and open it locally to change the assumptions.
 
 Sales, finance and inventory reports are only useful when their numbers refer to the same business definitions. A sales report can be correct on its own and still disagree with another report if currencies, date filters or relationships are handled differently. I wanted to explore how these problems can be addressed through a dimensional reporting model rather than building a collection of unrelated charts.
 
@@ -67,6 +67,7 @@ The [Stage 19 executive dashboard](#stage-19--executive-kpi--business-performanc
 |:--|:--|:--|
 | Where should margin recovery start? | Bikes accounted for 82.92% of the reseller gross profit decline. | [Category changes](reports/tables/20_categories.csv) |
 | Could a checkout offer pay for itself? | At an assumed cost of USD 0.50 per bike order, attachment needs to rise by 2.11 percentage points. | [Offer scenarios](reports/tables/20_attachment_cases.csv) |
+| What could a price trial recover? | The ten-bike scenario improves gross profit by $466,219 to $85,121 under the least favorable tested volume for each SKU. | [Price scenarios](reports/tables/20_pricing_cases.csv) |
 | Where should inventory control begin? | 23 product keys account for 2,658 negative observations. | [Review list](reports/tables/20_inventory_review.csv) |
 
 | Business question | Result | Detail |
@@ -2041,54 +2042,119 @@ The saved reports show all [29 data checks](powerbi/data/Validation.csv), [165 o
 
 ### Stage 20 — Business Insights & Strategic Recommendations
 
-[Executive report](reports/20_executive_report.md) · [تحلیل فارسی](docs/20_strategy_fa.md) · [Interactive scenarios](reports/20_strategy.html) · [Methods and source tables](docs/20_business_insights.md) · [Validation](reports/tables/20_validation.csv)
+[Executive report](reports/20_executive_report.md) · [تحلیل فارسی](docs/20_strategy_fa.md) · [Interactive scenarios](reports/20_strategy.html) · [Methods and sources](docs/20_business_insights.md) · [Validation](reports/tables/20_validation.csv)
 
-**Test two reseller bike prices and audit inventory movements first.** For growth, start with the online Southwest business. Compare profit after acquisition and service costs before committing more budget.
+**Resellers generated 74.75% of recorded USD sales in January–October 2013 and lost $207,174 on the products they sold.** The first pricing test should focus on two bike SKUs. In parallel, Inventory Control should verify the movement history before changing replenishment rules.
 
-![Sales and product gross profit in the two matched periods](assets/figures/20_scorecard.png)
+#### 01 · Where did the extra profit come from?
 
-#### What changed across the channels?
+The comparison covers January through October in both years. It includes sales recorded in USD under currency key 100, with no currency conversion. Product gross profit deducts product costs and excludes operating expenses.
 
-For the same ten months of 2012 and 2013, combined USD sales increased 33.97% and product gross profit rose 60.31%. The overall improvement concealed a reseller loss. Internet profit increased USD 1,918,569 while reseller profit fell USD 937,849. These figures use recorded currency key 100 and exclude operating expenses.
+![Sales rose 33.97% and product gross profit rose 60.31% across the two channels](assets/figures/20_scorecard.png)
 
-| Decision | Recorded evidence | Proposed test or control |
-|:--|:--|:--|
-| Price reseller bikes | Bikes explain USD 777,636 of the decline. Even without discounts, 84 of 86 loss-making reseller SKUs remain below cost in the full shared window. | Start with BK-R89B-44 and BK-R89B-48. Compare total account profit against similar accounts. |
-| Grow online sales | Southwest internet profit rose USD 809,065. In the Northwest, reseller sales rose USD 1.91M as profit fell USD 201,437. | Vary acquisition spend in matched areas and measure contribution after marketing and delivery costs. |
-| Improve repeat purchase | Among eligible internet buyers, 10.75% placed a second order within 180 days. | Randomize post-purchase outreach and retain a control group for the full horizon. |
-| Review expenses | Corporate and R&D explain 97.26% of the operating expense increase across the final two USD accounting blocks. | Separate staffing, project costs and allocations before approving cuts. |
-| Verify inventory | The top 23 keys account for 80.08% of all negative records. No outbound units appear in the final 90 days. | Check the movement feed and posting dates before changing reorder levels. |
+| [Performance measure](reports/tables/20_scorecard.csv) | Jan–Oct 2012 | Jan–Oct 2013 | Change |
+|:--|--:|--:|--:|
+| Net sales | $19.91M | $26.67M | +33.97% |
+| Product gross profit | $1,626,108 | $2,606,829 | +$980,721 |
+| Gross margin | 8.17% | 9.77% | +1.61 pp |
+| Internet product gross profit | $895,433 | $2,814,002 | +$1,918,569 |
+| Reseller product gross profit | $730,675 | −$207,174 | −$937,849 |
 
-#### What would make the tests worth running?
+Changes use unrounded values. Rounding each row separately can cause a one-dollar difference in the totals. Margin changes are in percentage points (pp).
 
-- **Prices.** At a maximum 5% net price increase and a 5% target margin, eight of ten selected bikes reach break-even. Combining the least favorable tested volume change per SKU gives a modeled gain of USD 466,219. The first two bikes account for USD 126,675 of that amount.
-- **Accessories.** In January–October 2013, 971 of 4,050 online bike orders had no accessories. At an assumed USD 0.50 cost on every bike order, a one-point lift in attachment loses USD 1,064. A three-point lift adds USD 857 after offer costs.
-- **Costs.** Reducing the two departments' Block 3 expenses by 2% at fixed sales and gross profit raises operating margin from 24.32% to 25.11%. It remains below the preceding block's 27.08%.
+The reseller decline absorbed **48.88% of the online profit gain**. Reseller sales grew by $2.20M while product costs rose by $3.14M. That pushed the channel margin from 4.12% to −1.04% despite 12.42% sales growth.
 
-These are separate historical scenarios. Their gains cannot be added together. The [action register](reports/tables/20_actions.csv) assigns owners and review criteria. The [risk register](reports/tables/20_risks.csv) records the proposed scores.
+Online orders rose from 1,241 to 9,048, while average gross profit per order fell from $721.54 to $311.01. The [channel comparison](reports/tables/20_growth.csv) shows why a campaign that wins more orders can still disappoint. Check how much profit remains per acquired buyer after marketing and delivery costs before increasing spend.
 
-![Thirty, sixty and ninety day plan by decision owner](assets/figures/20_roadmap.png)
+#### 02 · Where should the next sales test run?
 
-<details>
-<summary>Explore the seven supporting figures</summary>
+The US Northwest illustrates the risk of allocating budget by revenue growth alone. Online sales increased by **$1.05M** and product gross profit rose **$448,518**. Resellers added **$1.91M** in sales in the same territory, yet their gross profit fell **$201,437**. France showed a similar split, with reseller sales up $1.49M and gross profit down $105,406.
 
-![Geographic growth opportunities](assets/figures/20_opportunity.png)
+![Sales and gross profit changes by territory and channel, with opposite profit trends in the Northwest](assets/figures/20_opportunity.png)
 
-![Reseller gross profit by category](assets/figures/20_profit_bridge.png)
+The **US Southwest** had the largest online profit gain among the [eligible territories](reports/tables/20_territory.csv), up $809,065 on $1.93M of additional sales. Test a limited increase in acquisition spend there against comparable areas. Measure the change in contribution across both channels to catch purchases that merely shifted online. The chart includes only channel and territory combinations with sales in all ten months of both periods. It shows historical performance and cannot establish untapped demand.
 
-![Eligible repeat purchase](assets/figures/20_retention.png)
+#### 03 · Which products took resellers below break-even?
 
-![Operating expense growth](assets/figures/20_costs.png)
+Bike sales grew by $1.68M, but their product costs rose by $2.45M. Bikes went from **$257,031 in gross profit to a $520,605 loss**. The resulting $777,636 decline explains **82.92%** of the reseller channel's net deterioration.
 
-![Proposed risk assessment](assets/figures/20_risk_heatmap.png)
+![Reseller gross profit moves from a $730,675 profit to a $207,174 loss as bike costs outpace sales](assets/figures/20_profit_bridge.png)
 
-![Price-test waterfall and volume scenarios](assets/figures/20_pricing_scenarios.png)
+[Components and clothing](reports/tables/20_categories.csv) remained profitable, although their gross profit fell by $147,043 and $59,870 respectively. Accessories offset $46,700 of the decline. Start with bike prices and unit costs. Review the product mix and supplier terms for components separately.
 
-![Impact and effort ratings](assets/figures/20_impact_effort.png)
+Across the longer shared period from 29 December 2010 to 29 November 2013, [84 of 86 loss-making USD reseller SKUs](reports/tables/20_losses.csv) would still have lost money if all recorded discounts had been removed at unchanged quantities and costs. A blanket discount cut would leave most of the problem unresolved.
 
-</details>
+#### 04 · When should a second purchase be expected?
 
-The Stage 20 workflow reproduced the same 26 CSVs and nine PNGs from the Stage 19 model tables and the packaged snapshot. **All 84 historical checks passed.** Field tests and native Power BI execution remain outside these checks.
+Among buyers with at least 180 days of follow-up, **1,342 of 12,489 online customers (10.75%)** and **376 of 427 reseller accounts (88.06%)** placed a second order. The [purchase histories](reports/tables/20_retention.csv) cover all recorded currencies. Each window has its own eligible buyers.
+
+![Second purchases at 30, 60, 90, 180 and 365 days for eligible internet customers and reseller accounts](assets/figures/20_retention.png)
+
+Only 3.26% of eligible resellers reordered within 90 days. A 90-day inactivity rule could flag many accounts before their usual reorder date. Subtracting the 90-day rate from the 180-day rate would mix different populations. For online customers, randomize follow-up after the first order and compare profit per eligible buyer after contact costs. Keep the control group intact through day 180.
+
+**A separate checkout test** could address smaller online baskets. Of 4,050 online USD bike orders in January–October 2013, 971 had no accessories. At an assumed cost of $0.50 on every bike order, the share with accessories would need to rise from 76.02% to about **78.13%** to cover the cost. A one-point increase would lose $1,064 and a three-point increase would add $857. The [calculation](reports/tables/20_attachment_cases.csv) assumes that additional accessory baskets earn the historical average. Track checkout completion alongside basket profit.
+
+#### 05 · Why did operating margin fall?
+
+The finance comparison covers five USD organizations. Block 2 ran from 29 December 2011 to 27 December 2012 and Block 3 from 28 December 2012 to 28 December 2013. These totals include closing adjustments and intercompany activity. They cover different dates and accounts from the sales scorecard.
+
+[Financial gross profit](reports/tables/20_finance.csv) rose $1.31M and operating expenses rose $1.43M. The difference reduced operating profit by **$118,698**. Operating margin fell from **27.08% to 24.32%**.
+
+![Corporate expenses rose $747,784 and Research and Development expenses rose $642,895](assets/figures/20_costs.png)
+
+[Corporate and R&D](reports/tables/20_costs.csv) accounted for **97.26% of the net expense increase**. Finance should separate changes in staffing and project activity from reallocations and one-time entries. A [2% reduction](reports/tables/20_cost_cases.csv) in their combined Block 3 expense base would save about $199,829 at unchanged sales and gross profit. Operating margin would reach 25.11%, still below Block 2. Verify which costs are controllable and what the change would mean for service and delivery.
+
+#### 06 · Which risks need management attention?
+
+Losses on bikes and growth that erodes profit both score **20 out of 25**. The [risk register](reports/tables/20_risks.csv) multiplies proposed severity and exposure ratings on a 1–5 scale. Exposure describes how widely an issue affects the business. The scores do not estimate loss probabilities.
+
+![Risk ratings for eight issues, led by bike losses and growth that reduces profit](assets/figures/20_risk_heatmap.png)
+
+- **Inventory movements (16).** Just [23 product keys](reports/tables/20_inventory_review.csv) account for 2,658 of 3,319 negative balance records (80.08%). Start with keys 477 and 480. All 606 balances were positive on 30 June 2014, but the preceding 90 days had no recorded outbound units. Verify the feed before estimating days of cover. A recurring negative balance alone cannot establish a stockout.
+- **Sales quotas (12).** Confirm currency, duplicate targets and eligible employee-quarters before using [conditional attainment](reports/tables/20_quota.csv) to rank employees or award incentives.
+- **Forecast error (9).** One-month unit forecast WAPE was 6.32% online and 15.81% for resellers across four held-out months per channel. Repeat the [backtests](reports/tables/20_forecast.csv) against a previous-month baseline and monitor systematic overestimation before making purchasing commitments.
+
+#### 07 · How much could a price change recover?
+
+The pricing exercise uses ten loss-making reseller bikes over the longer shared USD period. For each SKU, the model raises the net unit price toward a 5% gross margin and caps the increase at 5%. Unit costs stay fixed. Eight bikes cover cost under the modeled prices.
+
+![Ten-bike price simulation comparing the least favorable case for each bike with uniform volume declines](assets/figures/20_pricing_scenarios.png)
+
+| [Volume assumption for the ten bikes](reports/tables/20_pricing_cases.csv) | Resulting gross profit | Change from recorded profit |
+|:--|--:|--:|
+| Recorded prices and quantities | −$381,098 | — |
+| New prices, unchanged volume | $122,677 | +$503,775 |
+| 5% decline on every bike | $116,543 | +$497,641 |
+| 10% decline on every bike | $110,409 | +$491,507 |
+| 20% decline on every bike | $98,142 | +$479,240 |
+| Least favorable tested volume for each bike | **$85,121** | **+$466,219** |
+
+The last row produces a lower profit than a uniform 20% decline because selling fewer units reduces losses on the two bikes still below cost. The model assigns those two bikes unchanged volume and the eight profitable bikes a 20% decline. **$466,219 is the improvement from the recorded loss. The resulting profit is $85,121.**
+
+Start with [BK-R89B-44 and BK-R89B-48](reports/tables/20_pilot.csv). Together they account for $126,675 of the modeled improvement in the last row. Review costs and contract terms for BK-R79Y-48 and BK-R79Y-40, which remain below cost. The scenarios exclude product substitution and pilot expenses. The pricing, checkout and finance scenarios use different populations and periods, so their gains should be evaluated separately.
+
+#### 08 · What should start first?
+
+The proposed priority score gives twice the weight to impact and then subtracts effort. The [eight actions](reports/tables/20_actions.csv) use 1–5 ratings for both inputs. Pricing and the inventory audit tie at **7** for different reasons. Pricing has greater potential impact, while the inventory check needs less effort and can prevent decisions based on incomplete records.
+
+![Proposed impact and effort scores for all eight initiatives](assets/figures/20_impact_effort.png)
+
+Start both in parallel. Finance and Sales Operations can then review costs and quota controls (6 each). Territory tests (5), repeat purchase and checkout experiments (4 each) and forecast review (3) follow. Confirm staffing and contract constraints with each owner before committing resources.
+
+#### 09 · What decision should each team make by day 90?
+
+![Eight teams and their proposed milestones for days 30, 60 and 90](assets/figures/20_roadmap.png)
+
+| Milestone | Work and decision |
+|:--|:--|
+| Day 30 | Pricing verifies product versions, costs and account terms. Inventory checks the movement feed. Finance and Sales Operations reconcile allocations and quota units. Agree on comparison groups and success measures before launch. |
+| Day 60 | Test both bike prices against comparable reseller accounts. Review all 23 inventory keys. Track regional offers, checkout completion and customer outreach separately to avoid overlapping tests. |
+| Day 90 | Expand pricing only if total account profit improves after pilot costs and substitution. Expand regional and checkout offers only if incremental contribution is positive and service holds up. Keep rankings on hold if quota units remain unresolved. |
+| Day 180 | Complete the retention comparison. Use incremental profit per eligible buyer and the second-order rate to decide whether to continue outreach. |
+
+**Recommendation.** Approve the two-bike trial and the inventory audit. Revisit broader price changes and acquisition spending when the pilots show how much profit remains after costs.
+
+The Stage 20 workflow produced 26 CSVs and nine PNGs from both the Stage 19 tables and the packaged snapshot. [All 84 historical checks passed](reports/tables/20_validation.csv). These checks cover the calculations and outputs. The proposed interventions still require field tests.
 
 ## Business questions
 
@@ -2736,7 +2802,7 @@ Run `scripts/01_plot_dataset_summary.py`, `scripts/02_plot_preparation_results.p
 | `scripts/` | Numbered Python inspection, preparation and plotting scripts |
 | `sql/` | SQL Server warehouse DDL, relationships, indexes, reporting views, KPI queries and reconciliation |
 | `reports/tables/` | Exported CSV summaries and analysis reports |
-| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures, five Stage 08 result figures, five Stage 09 result figures, six Stage 10 result figures, seven Stage 11 result figures, eight Stage 12 figures, twelve Stage 13 figures, five Stage 14 figures, six Stage 15 figures, Stage 16 dashboards, three Stage 17 inventory figures, four Stage 18 financial figures, an optional territory heatmap eight Stage 19 analytical figures and nine Stage 20 decision figures |
+| `assets/figures/` | Nine stage 01–03 result figures, one Stage 04 design figure, four Stage 05 result figures, five Stage 06 result figures, six Stage 07 result figures, five Stage 08 result figures, five Stage 09 result figures, six Stage 10 result figures, seven Stage 11 result figures, eight Stage 12 figures, twelve Stage 13 figures, five Stage 14 figures, six Stage 15 figures, Stage 16 dashboards, three Stage 17 inventory figures, four Stage 18 financial figures, an optional territory heatmap, eight Stage 19 analytical figures and nine Stage 20 decision figures |
 | `docs/` | KPI definitions and data-model documentation |
 | `powerbi/` | Semantic model, DAX measures and dashboard files |
 
